@@ -5,14 +5,16 @@ Web estàtica de marca amb dos locals i la carta viva integrada. Català a l'arr
 ## Estructura publicada
 
 ```
-/                 portada de marca (dos locals, la casa, carta viva, reserves)
-/matadepera/      fitxa del local: horari en directe, com arribar, contacte, espais (amb dades estructurades per a Google)
-/terrassa/        pre-obertura: compte enrere i llista d'avís
-/reservar/        sol·licitud de reserva (WhatsApp, email o telèfon) fins que hi hagi sistema de reserves
-/legal/           avís legal, privacitat i cookies (plantilla: falta omplir dades del titular)
-/carta/           la carta viva (QR de les taules). Accepta ?lang=ca|es|en
-/es/...           el mateix en castellà
-sitemap.xml, robots.txt
+/                          portada de marca: cuina, els dos locals, imprescindibles, l'espai, carta viva, reserves
+/matadepera/               pàgina del local (la que va a Google Business Profile): foto, info, carta, galeria, horari, FAQ
+/matadepera/carta/         carta per capítols (HTML estàtic indexable + fitxa de cada plat, filtre d'al·lèrgens, CA/ES/EN)
+/matadepera/carta-viva/    carta en vídeo a pantalla completa  ->  URL del QR dinàmic de les taules de Matadepera
+/terrassa/ ...             el mateix per a Terrassa (pre-obertura)
+/terrassa/carta-viva/      URL del QR dinàmic de Terrassa
+/reservar/                 sol·licitud de reserva (WhatsApp, email o telèfon) fins que hi hagi sistema de reserves
+/legal/                    avís legal, privacitat i cookies (plantilla)
+/carta/                    redirigeix a /matadepera/carta/
+/es/...                    tot en castellà
 ```
 
 ## Editar i generar
@@ -20,7 +22,7 @@ sitemap.xml, robots.txt
 - Textos: `src/pages/*.html`, amb `[[català||castellano]]`.
 - Capçalera i peu: `src/partials/`.
 - Estils i scripts: `static/assets/`.
-- Carta: `static/carta/data/menu.js`.
+- Carta (tots dos locals): `static/assets/data/menu.js` i `menu-en.js`.
 - Domini definitiu: variable `DOMAIN` a `build.py`.
 
 ```

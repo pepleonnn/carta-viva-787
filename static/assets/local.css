@@ -1,0 +1,33 @@
+/* pàgina de local */
+.hero.soon>.pend{background:#16191b}
+.hero.soon>.pend::before{opacity:.35;background-size:110px auto}
+.hero.soon>.pend figcaption{left:auto;right:var(--g);bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));color:rgba(255,255,255,.55)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.facts>div{padding:30px 24px 30px 0}
+.facts>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts .fl{font:400 14px var(--jost);color:var(--mute);margin-bottom:8px}
+.facts p{font-size:16px;color:var(--ink)}
+.facts a{border-bottom:1px solid var(--line)}
+.facts a:hover{border-bottom-color:currentColor}
+@media (max-width:860px){.facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){padding-left:0;border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}.facts>div,.facts>div+div{padding:22px 0;border-left:0}.facts>div+div{border-top:1px solid var(--line)}}
+.carta-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.carta-p .txt{margin-top:22px}
+.chs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chs a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif);transition:padding .5s var(--ease),color .3s}
+.chs a::after{content:"";width:9px;height:9px;flex:none;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:.5}
+.chs a:hover{padding-left:10px;color:var(--gold)}
+@media (max-width:860px){.carta-p{grid-template-columns:1fr}}
+.local{padding-top:0}
+.sp{margin:0;aspect-ratio:auto!important}
+.sp .pic,.sp .pend{aspect-ratio:4/5}
+.sp figcaption{font:400 15px var(--jost);color:var(--mute);padding-top:14px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);border-top:1px solid var(--line)}
+.grp{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.grp h3{font-size:30px;margin-bottom:12px}
+@media (max-width:860px){.info{grid-template-columns:1fr}}
+.faqs{border-top:1px solid var(--line);max-width:980px}
+.optin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.optin form{display:grid;gap:22px}
+.optin .btn{justify-self:start}
+@media (max-width:860px){.optin{grid-template-columns:1fr}}

@@ -5,17 +5,17 @@
  */
 (() => {
   const EN = {
-    amanides:  { name: "Salads", kicker: "To start", intro: "Fresh, generous and made for the centre of the table." },
-    classics:  { name: "7vuit7 classics", kicker: "To share", intro: "The ones that can't be missing. In the middle, for everyone to try." },
-    platets:   { name: "Small plates for dipping bread", kicker: "With sauce", intro: "Sauces that call for bread. Don't hold back." },
-    carns:     { name: "Meats", kicker: "Charcoal grill", intro: "The grill is the heart of the house. The fire does the rest.",
+    amanides:  { name: "Salads", kicker: "To start", intro: "Fresh, seasonal produce." },
+    classics:  { name: "7vuit7 classics", kicker: "To share", intro: "The house classics, to share." },
+    platets:   { name: "Small plates for dipping bread", kicker: "With sauce", intro: "Dishes with sauce, best with bread." },
+    carns:     { name: "Meats", kicker: "Charcoal grill", intro: "Over the charcoal grill.",
                  note: "Choose a side for the secreto, the fillet and the entrecôte: french fries, ember-roasted potatoes or green salad." },
-    peixos:    { name: "Fish", kicker: "From the sea", intro: "Fish cooked to the point, with sides that complement it without covering it." },
-    arrossos:  { name: "Rice dishes", kicker: "Our speciality", intro: "The pan in the middle of the table, and everyone dips in.",
+    peixos:    { name: "Fish", kicker: "From the sea", intro: "From the sea, cooked to the point." },
+    arrossos:  { name: "Rice dishes", kicker: "Our speciality", intro: "At lunchtime, for two or more.",
                  note: "Lunchtime only · minimum 2 people · price per person." },
-    pans:      { name: "Bread", kicker: "For dipping", intro: "Essential. Especially if you ordered small plates." },
-    postres:   { name: "Desserts", kicker: "The finale", intro: "So the memory of dinner is a sweet one." },
-    vins:      { name: "Recommended dessert wines", kicker: "With dessert", intro: "A small glass to round off dinner properly." }
+    pans:      { name: "Bread", kicker: "For dipping", intro: "To accompany." },
+    postres:   { name: "Desserts", kicker: "The finale", intro: "To finish." },
+    vins:      { name: "Recommended dessert wines", kicker: "With dessert", intro: "A glass with dessert." }
   };
   const D = {
     "amanida-tomaquet":   ["Tomato salad", "With spring onion and tuna belly."],

@@ -1,104 +1,100 @@
 path: terrassa/
-title: [[7vuit7 Terrassa · Obrim al gener de 2027||7vuit7 Terrassa · Abrimos en enero de 2027]]
-desc: [[El 7vuit7 obre a Terrassa el gener de 2027: cuina catalana de proximitat, brasa i arrossos. Apunta't per saber-ho primer i reservar per als primers dies.||El 7vuit7 abre en Terrassa en enero de 2027: cocina catalana de proximidad, brasa y arroces. Apúntate para saberlo primero y reservar para los primeros días.]]
-nav: terrassa
+title: [[7vuit7 Terrassa · Restaurant de brasa i arrossos · Obertura gener 2027||7vuit7 Terrassa · Restaurante de brasa y arroces · Apertura enero 2027]]
+desc: [[El 7vuit7 obre a Terrassa el gener de 2027: cuina catalana de proximitat, carns a la brasa i arrossos per compartir. Apunta't per saber el dia d'obertura i reservar abans que ningú.||El 7vuit7 abre en Terrassa en enero de 2027: cocina catalana de proximidad, carnes a la brasa y arroces para compartir. Apúntate para saber el día de apertura y reservar antes que nadie.]]
+body: over
+loc: Terrassa
 
 {> head}
-<style>
-.th{background:var(--night);color:#f2eee6;position:relative;overflow:hidden}
-.th .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
-.th .kick{color:#d2b574}
-.th h1 em{font-style:italic;color:#d2b574}
-.th .lede{color:#cdc8be;margin-top:20px}
-.cd{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-.cd div{min-width:84px;padding:14px 16px;border:1px solid rgba(242,238,230,.18);border-radius:18px;text-align:center}
-.cd b{display:block;font:500 40px/1 var(--serif);color:#f2eee6}
-.cd span{font:500 13px var(--jost);color:#a9a49a}
-.th .mk{width:min(300px,100%);justify-self:center}
-@media (max-width:760px){.th .in{grid-template-columns:1fr}.th .mk{width:160px;justify-self:start;order:-1}}
-.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin-top:36px}
-.plan div{padding-top:22px;border-top:1px solid var(--ink)}
-.plan p{color:var(--ink-2);margin-top:8px}
-.optin{background:var(--sand)}
-.optin .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
-form{display:grid;gap:14px;background:var(--paper);border:1px solid var(--hair);border-radius:26px;padding:clamp(22px,3vw,34px)}
-label{display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
-input[type=text],input[type=email],input[type=tel]{font:16px var(--sans);min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--hair);background:var(--bg);color:var(--ink)}
-input:focus{outline:2px solid var(--gold);outline-offset:1px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-.chk input{width:20px;height:20px;margin-top:2px;accent-color:#161b1d;flex:none}
-.out{font-size:15px;padding:12px 14px;border-radius:12px;background:var(--sand);color:var(--ink)}
-@media (max-width:760px){.optin .in{grid-template-columns:1fr}}
-</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","@id":"{DOMAIN}/terrassa/#restaurant","name":"7vuit7 Terrassa","url":"{DOMAIN}/terrassa/","servesCuisine":["Catalana","Brasa","Arrossos"],"hasMenu":"{DOMAIN}/terrassa/carta/","address":{"@type":"PostalAddress","addressLocality":"Terrassa","addressRegion":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.instagram.com/7vuit7/"]}
+</script>
+<link rel="stylesheet" href="{R}assets/local.css">
 </head>
-<body>
+<body class="over">
 {> header}
 <main id="main">
-<section class="band th">
-  <div class="in">
+
+<section class="hero soon" aria-labelledby="h1">
+  <figure class="pend"><figcaption>[[Foto pendent · Façana del 7vuit7 Terrassa||Foto pendiente · Fachada del 7vuit7 Terrassa]]</figcaption></figure>
+  <div class="hero-in">
     <div>
-      <span class="kick rise">[[Obertura · gener de 2027||Apertura · enero de 2027]]</span>
-      <h1 class="rise d1">[[El 7vuit7 arriba a <em>Terrassa</em>||El 7vuit7 llega a <em>Terrassa</em>]]</h1>
-      <p class="lede rise d2">[[La mateixa cuina que a Matadepera: producte de proximitat, carns a la brasa i arrossos per compartir. Nova casa, mateixa manera de fer.||La misma cocina que en Matadepera: producto de proximidad, carnes a la brasa y arroces para compartir. Nueva casa, misma forma de hacer.]]</p>
-      <div class="cd rise d3" id="cd" aria-label="[[Compte enrere fins a l'1 de gener de 2027||Cuenta atrás hasta el 1 de enero de 2027]]">
-        <div><b data-k="d">0</b><span>[[dies||días]]</span></div>
-        <div><b data-k="h">0</b><span>[[hores||horas]]</span></div>
-      </div>
-      <p class="small rise d3" style="color:#a9a49a;margin-top:12px">[[Compte enrere orientatiu fins a l'inici de gener. Data exacta, molt aviat.||Cuenta atrás orientativa hasta el inicio de enero. Fecha exacta, muy pronto.]]</p>
-      <div class="btns rise d3">
-        <a class="btn solid" href="#avisa" style="background:#f2eee6;color:#121617;border-color:#f2eee6">[[Avisa'm quan obri||Avísame cuando abra]]</a>
-        <a class="btn line" href="https://www.instagram.com/7vuit7/" rel="noopener" style="color:#f2eee6;border-color:rgba(242,238,230,.45)">Instagram</a>
+      <span class="eye rise">[[7vuit7 Terrassa · obertura gener de 2027||7vuit7 Terrassa · apertura enero de 2027]]</span>
+      <h1 id="h1" class="rise d1">[[La brasa i els arrossos <em>arriben a Terrassa</em>||La brasa y los arroces <em>llegan a Terrassa</em>]]</h1>
+      <p class="rise d2">[[La cuina de Matadepera, en una casa nova. Apunta't i et direm el dia d'obertura abans que a ningú.||La cocina de Matadepera, en una casa nueva. Apúntate y te diremos el día de apertura antes que a nadie.]]</p>
+      <div class="acts rise d3">
+        <a class="btn w" href="#avisa">[[Avisa'm de l'obertura||Avísame de la apertura]]</a>
+        <a class="btn wo" href="{L}terrassa/carta/">[[La carta||La carta]]</a>
       </div>
     </div>
-    <img class="mk" src="{R}assets/img/mark.webp" alt="" width="240" height="212">
-  </div>
-</section>
-
-<section class="band">
-  <div class="in">
-    <span class="kick">[[Què hi trobaràs||Qué encontrarás]]</span>
-    <h2>[[El que ja coneixes, a prop de casa||Lo que ya conoces, cerca de casa]]</h2>
-    <div class="plan">
-      <div><h3>[[La brasa||La brasa]]</h3><p>[[Les carns de sempre, fetes al foc.||Las carnes de siempre, hechas al fuego.]]</p></div>
-      <div><h3>[[Els arrossos||Los arroces]]</h3><p>[[Del senyoret, de muntanya, negre i fideuà, per compartir.||Del senyoret, de montaña, negro y fideuá, para compartir.]]</p></div>
-      <div><h3>[[La carta viva||La carta viva]]</h3><p>[[Cada taula amb el seu QR: la carta en vídeo, plat a plat.||Cada mesa con su QR: la carta en vídeo, plato a plato.]]</p></div>
+    <div class="hero-meta rise d3">
+      <span id="cd" data-target="2027-01-01">[[Gener de 2027||Enero de 2027]]</span>
+      <span>[[Adreça i horari, molt aviat||Dirección y horario, muy pronto]]</span>
+      <a href="https://www.instagram.com/7vuit7/" rel="noopener">Instagram · @7vuit7</a>
     </div>
   </div>
 </section>
 
-<section class="band optin" id="avisa">
-  <div class="in">
-    <div>
-      <span class="kick">[[Llista d'obertura||Lista de apertura]]</span>
-      <h2>[[Sigues dels primers||Sé de los primeros]]</h2>
-      <p class="lede" style="margin-top:18px">[[Et direm el dia exacte d'obertura i podràs reservar abans que ningú per als primers dies.||Te diremos el día exacto de apertura y podrás reservar antes que nadie para los primeros días.]]</p>
+<section class="sec wrap optin" id="avisa" aria-labelledby="hAvisa">
+  <div>
+    <span class="eye">[[Llista d'obertura||Lista de apertura]]</span>
+    <h2 id="hAvisa" class="h2">[[Sigues dels primers a seure-hi||Sé de los primeros en sentarte]]</h2>
+    <p class="txt" style="margin-top:22px">[[T'escriurem amb el dia exacte d'obertura i podràs reservar per als primers dies abans que s'obrin les reserves.||Te escribiremos con el día exacto de apertura y podrás reservar para los primeros días antes de que se abran las reservas.]]</p>
+  </div>
+  <form data-optin data-endpoint=""
+    data-demo="[[Formulari de mostra: encara no està connectat i no s'ha enviat cap dada.||Formulario de muestra: todavía no está conectado y no se ha enviado ningún dato.]]"
+    data-ok="[[Fet. T'avisarem abans que ningú.||Hecho. Te avisaremos antes que nadie.]]"
+    data-err="[[No s'ha pogut enviar. Prova-ho de nou o escriu-nos a 7vuit7@gmail.com.||No se ha podido enviar. Inténtalo de nuevo o escríbenos a 7vuit7@gmail.com.]]">
+    <label class="f" for="f-nom">[[Nom||Nombre]]<input id="f-nom" name="nom" type="text" autocomplete="given-name" required></label>
+    <label class="f" for="f-mail">Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+    <label class="f" for="f-tel">[[Mòbil (opcional)||Móvil (opcional)]]<input id="f-tel" name="mobil" type="tel" autocomplete="tel"></label>
+    <label class="chk" for="f-ok"><input id="f-ok" name="consent" type="checkbox" required><span>[[Accepto rebre l'avís d'obertura i comunicacions del 7vuit7. <a href="{L}legal/#privacitat">Privacitat</a>||Acepto recibir el aviso de apertura y comunicaciones del 7vuit7. <a href="{L}legal/#privacitat">Privacidad</a>]]</span></label>
+    <button class="btn" type="submit">[[Apunta'm||Apúntame]]</button>
+    <p class="out" role="status" hidden></p>
+  </form>
+</section>
+
+<section class="sec wrap carta-p" aria-labelledby="hCarta">
+  <div>
+    <span class="eye">[[La carta||La carta]]</span>
+    <h2 id="hCarta" class="h2">[[La cuina de sempre||La cocina de siempre]]</h2>
+    <p class="txt">[[Terrassa obrirà amb la carta del 7vuit7: platets per compartir, carns a la brasa, peix i arrossos. La carta definitiva de Terrassa es confirmarà abans de l'obertura.||Terrassa abrirá con la carta del 7vuit7: platillos para compartir, carnes a la brasa, pescado y arroces. La carta definitiva de Terrassa se confirmará antes de la apertura.]]</p>
+    <div class="acts">
+      <a class="btn" href="{L}terrassa/carta/">[[Veure la carta||Ver la carta]]</a>
+      <a class="btn o" href="{L}terrassa/carta-viva/">[[Carta viva||Carta viva]]</a>
     </div>
-    <form data-optin data-endpoint=""
-      data-demo="[[Formulari de mostra: encara no està connectat i no s'ha enviat cap dada.||Formulario de muestra: todavía no está conectado y no se ha enviado ningún dato.]]"
-      data-ok="[[Fet. T'avisarem abans que ningú.||Hecho. Te avisaremos antes que nadie.]]"
-      data-err="[[No s'ha pogut enviar. Prova-ho de nou o escriu-nos a 7vuit7@gmail.com.||No se ha podido enviar. Inténtalo de nuevo o escríbenos a 7vuit7@gmail.com.]]">
-      <label for="f-nom">[[Nom||Nombre]]<input id="f-nom" name="nom" type="text" autocomplete="given-name" required></label>
-      <label for="f-mail">Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-tel">[[Mòbil (opcional, per WhatsApp)||Móvil (opcional, por WhatsApp)]]<input id="f-tel" name="mobil" type="tel" autocomplete="tel"></label>
-      <label class="chk" for="f-ok"><input id="f-ok" name="consent" type="checkbox" required><span>[[Accepto rebre l'avís d'obertura i comunicacions del 7vuit7. Pots donar-te de baixa quan vulguis. <a href="{L}legal/#privacitat" style="text-decoration:underline">Privacitat</a>||Acepto recibir el aviso de apertura y comunicaciones del 7vuit7. Puedes darte de baja cuando quieras. <a href="{L}legal/#privacitat" style="text-decoration:underline">Privacidad</a>]]</span></label>
-      <button class="btn solid" type="submit">[[Apunta'm||Apúntame]]</button>
-      <p class="out" role="status" hidden></p>
-    </form>
+  </div>
+  <ol class="chs">
+    <li><a href="{L}terrassa/carta/#c-classics">[[Els clàssics del 7vuit7||Los clásicos del 7vuit7]]</a></li>
+    <li><a href="{L}terrassa/carta/#c-carns">[[Les carns||Las carnes]]</a></li>
+    <li><a href="{L}terrassa/carta/#c-peixos">[[Els peixos||Los pescados]]</a></li>
+    <li><a href="{L}terrassa/carta/#c-arrossos">[[Els arrossos||Los arroces]]</a></li>
+    <li><a href="{L}terrassa/carta/#c-postres">[[Les postres||Los postres]]</a></li>
+  </ol>
+</section>
+
+<section class="sec local" id="local" aria-labelledby="hLocal" data-gal>
+  <div class="wrap gal-h">
+    <div><span class="eye">[[El local||El local]]</span><h2 id="hLocal" class="h2">[[La casa nova||La casa nueva]]</h2></div>
+    <div class="arr"><button data-dir="-1" aria-label="[[Anterior||Anterior]]"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-dir="1" aria-label="[[Següent||Siguiente]]"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="gal">
+    <figure class="sp"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption>[[La sala||La sala]]</figcaption></figure>
+    <figure class="sp"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption>[[La barra||La barra]]</figcaption></figure>
+    <figure class="sp"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption>[[La brasa||La brasa]]</figcaption></figure>
+    <figure class="sp"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption>[[La façana||La fachada]]</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec wrap faqs" aria-labelledby="hFaq">
+  <span class="eye">[[Preguntes freqüents||Preguntas frecuentes]]</span>
+  <h2 id="hFaq" class="h2" style="margin-bottom:40px">[[Sobre l'obertura||Sobre la apertura]]</h2>
+  <div class="faq">
+    <details><summary>[[Quan obre el 7vuit7 Terrassa?||¿Cuándo abre el 7vuit7 Terrassa?]]</summary><p>[[Al gener de 2027. La data exacta l'enviarem primer a la llista d'obertura i després a Instagram.||En enero de 2027. La fecha exacta la enviaremos primero a la lista de apertura y después en Instagram.]]</p></details>
+    <details><summary>[[Ja es pot reservar?||¿Ya se puede reservar?]]</summary><p>[[Encara no. Apunta't a la llista i et direm quan s'obren les reserves.||Todavía no. Apúntate a la lista y te diremos cuándo se abren las reservas.]]</p></details>
+    <details><summary>[[Tindrà la mateixa carta que Matadepera?||¿Tendrá la misma carta que Matadepera?]]</summary><p>[[La mateixa cuina i els plats de la casa. La carta definitiva es confirmarà abans d'obrir.||La misma cocina y los platos de la casa. La carta definitiva se confirmará antes de abrir.]]</p></details>
   </div>
 </section>
 </main>
-<script>
-{
-  const cd = document.getElementById("cd");
-  if (cd) {
-    const target = new Date(2027, 0, 1, 0, 0, 0);
-    const tick = () => {
-      const ms = Math.max(0, target - new Date());
-      cd.querySelector('[data-k="d"]').textContent = Math.floor(ms / 864e5);
-      cd.querySelector('[data-k="h"]').textContent = Math.floor(ms / 36e5) % 24;
-    };
-    tick(); setInterval(tick, 60000);
-  }
-}
-</script>
 {> footer}
+</body>
+</html>

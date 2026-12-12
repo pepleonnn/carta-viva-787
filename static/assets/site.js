@@ -1,76 +1,102 @@
-/* 7vuit7 · web: horari en directe, menú mòbil, formulari d'avís d'obertura */
+/* 7vuit7 · comportament comú: capçalera, menú, horari en directe, galeries i formularis */
 {
   const lang = document.documentElement.lang === "es" ? "es" : "ca";
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // Font: web 787matadepera.cat. 0 = diumenge. "25:00" = 01:00 de l'endemà.
-  const LOCALS = {
+  /* capçalera: transparent sobre la foto, blanca en fer scroll */
+  const hd = $("#hd"), body = document.body;
+  if (hd && body.classList.contains("over")) {
+    const hero = $(".hero");
+    const set = () => hd.classList.toggle("sol", !hero || hero.getBoundingClientRect().bottom < 80);
+    set(); addEventListener("scroll", set, { passive: true });
+  }
+
+  /* menú */
+  const mb = $("#mb"), mn = $("#mn");
+  let last;
+  function openMenu() {
+    last = document.activeElement;
+    mn.hidden = false; body.classList.add("menu-on", "lock"); mb.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => mn.classList.add("on"));
+    const f = $("a", mn); f && f.focus({ preventScroll: true });
+  }
+  function closeMenu() {
+    mn.classList.remove("on"); body.classList.remove("menu-on", "lock"); mb.setAttribute("aria-expanded", "false");
+    setTimeout(() => { if (!mn.classList.contains("on")) mn.hidden = true; }, 400);
+    last && last.focus && last.focus({ preventScroll: true });
+  }
+  if (mb && mn) {
+    mb.addEventListener("click", () => (mn.hidden ? openMenu() : closeMenu()));
+    mn.addEventListener("click", e => { const a = e.target.closest("a"); if (a) { body.classList.remove("menu-on", "lock"); mn.classList.remove("on"); mn.hidden = true; mb.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", e => {
+      if (mn.hidden) return;
+      if (e.key === "Escape") closeMenu();
+      if (e.key === "Tab") { // focus dins el menú
+        const f = [mb, ...$$("a", mn)], i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+
+  /* horari en directe. Font: web 787matadepera.cat. 0 = diumenge; "25:00" = 01:00 de l'endemà */
+  const HOURS = {
     matadepera: {
-      hours: { 0: [["12:00","17:00"]], 1: [], 2: [["19:00","24:00"]], 3: [["19:30","24:00"]], 4: [["19:00","24:00"]],
-               5: [["13:00","16:00"],["19:30","25:00"]], 6: [["12:00","17:00"],["19:30","25:00"]] },
-      august: { 0: [], 1: [["19:00","24:00"]], 2: [["19:00","24:00"]], 3: [["19:00","24:00"]], 4: [["19:00","24:00"]], 5: [["19:00","24:00"]], 6: [["19:00","24:00"]] }
+      std: { 0: [["12:00","17:00"]], 1: [], 2: [["19:00","24:00"]], 3: [["19:30","24:00"]], 4: [["19:00","24:00"]], 5: [["13:00","16:00"],["19:30","25:00"]], 6: [["12:00","17:00"],["19:30","25:00"]] },
+      aug: { 0: [], 1: [["19:00","24:00"]], 2: [["19:00","24:00"]], 3: [["19:00","24:00"]], 4: [["19:00","24:00"]], 5: [["19:00","24:00"]], 6: [["19:00","24:00"]] }
     }
   };
+  window.HOURS787 = HOURS;
   const T = {
-    ca: { open: "Obert ara", closed: "Tancat ara", opens: "obre", today: "avui", tomorrow: "demà", at: "a les", closedDay: "Tancat",
-          days: ["Diumenge","Dilluns","Dimarts","Dimecres","Dijous","Divendres","Dissabte"], until: "fins a les" },
-    es: { open: "Abierto ahora", closed: "Cerrado ahora", opens: "abre", today: "hoy", tomorrow: "mañana", at: "a las", closedDay: "Cerrado",
-          days: ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"], until: "hasta las" }
+    ca: { open: "Obert ara", closed: "Tancat", until: "fins a les", opens: "obre", today: "avui", tomorrow: "demà", at: "a les", none: "Tancat",
+          days: ["Diumenge","Dilluns","Dimarts","Dimecres","Dijous","Divendres","Dissabte"] },
+    es: { open: "Abierto ahora", closed: "Cerrado", until: "hasta las", opens: "abre", today: "hoy", tomorrow: "mañana", at: "a las", none: "Cerrado",
+          days: ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"] }
   }[lang];
-
   const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
   const fmt = s => { const [h, m] = s.split(":").map(Number); return `${String(h % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`; };
-  const table = (L, d) => (d.getMonth() === 7 ? L.august : L.hours);
-
+  const tbl = (L, d) => (d.getMonth() === 7 ? L.aug : L.std);
   function status(L, now = new Date()) {
-    const t = table(L, now), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
-    for (const [a, b] of t[day] || []) if (mins >= toMin(a) && mins < toMin(b)) return { on: true, txt: `${T.open} · ${T.until} ${fmt(b)}` };
-    for (const [, b] of t[(day + 6) % 7] || []) if (toMin(b) > 1440 && mins < toMin(b) - 1440) return { on: true, txt: `${T.open} · ${T.until} ${fmt(b)}` };
-    for (const [a] of t[day] || []) if (toMin(a) > mins) return { on: false, txt: `${T.closed} · ${T.opens} ${T.today} ${T.at} ${fmt(a)}` };
+    const t = tbl(L, now), day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    for (const [a, b] of t[day] || []) if (mins >= toMin(a) && mins < toMin(b)) return [true, `${T.open} · ${T.until} ${fmt(b)}`];
+    for (const [, b] of t[(day + 6) % 7] || []) if (toMin(b) > 1440 && mins < toMin(b) - 1440) return [true, `${T.open} · ${T.until} ${fmt(b)}`];
+    for (const [a] of t[day] || []) if (toMin(a) > mins) return [false, `${T.closed} · ${T.opens} ${T.today} ${T.at} ${fmt(a)}`];
     for (let k = 1; k < 8; k++) {
-      const dd = new Date(now); dd.setDate(now.getDate() + k);
-      const s = (table(L, dd)[dd.getDay()] || [])[0];
-      if (s) return { on: false, txt: `${T.closed} · ${T.opens} ${k === 1 ? T.tomorrow : T.days[dd.getDay()].toLowerCase()} ${T.at} ${fmt(s[0])}` };
+      const d = new Date(now); d.setDate(now.getDate() + k);
+      const s = (tbl(L, d)[d.getDay()] || [])[0];
+      if (s) return [false, `${T.closed} · ${T.opens} ${k === 1 ? T.tomorrow : T.days[d.getDay()].toLowerCase()} ${T.at} ${fmt(s[0])}`];
     }
-    return { on: false, txt: T.closed };
+    return [false, T.closed];
   }
-
-  document.querySelectorAll("[data-live]").forEach(el => {
-    const L = LOCALS[el.dataset.live]; if (!L) return;
-    const s = status(L);
-    el.classList.toggle("on", s.on);
-    el.innerHTML = "<i></i>";
-    el.append(s.txt);
+  $$("[data-live]").forEach(el => {
+    const L = HOURS[el.dataset.live]; if (!L) return;
+    const [on, txt] = status(L);
+    el.classList.toggle("on", on); el.innerHTML = "<i></i>"; el.append(txt);
+  });
+  $$("[data-hours]").forEach(el => {
+    const L = HOURS[el.dataset.hours]; if (!L) return;
+    const now = new Date(), t = tbl(L, now);
+    el.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<div class="${d === now.getDay() ? "today" : ""}"><span>${T.days[d]}</span><span>${(t[d] || []).map(([a, b]) => `${fmt(a)} – ${fmt(b)}`).join(" · ") || T.none}</span></div>`).join("");
   });
 
-  document.querySelectorAll("[data-hours]").forEach(el => {
-    const L = LOCALS[el.dataset.hours]; if (!L) return;
-    const now = new Date(), t = table(L, now);
-    el.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => {
-      const v = (t[d] || []).map(([a, b]) => `${fmt(a)}–${fmt(b)}`).join(" · ") || T.closedDay;
-      return `<div class="${d === now.getDay() ? "today" : ""}"><span>${T.days[d]}</span><span>${v}</span></div>`;
-    }).join("");
+  /* galeries: fletxes */
+  $$("[data-gal]").forEach(w => {
+    const g = $(".gal", w);
+    $$("[data-dir]", w).forEach(b => b.addEventListener("click", () => {
+      const it = g.firstElementChild; const step = it ? it.getBoundingClientRect().width + 14 : 300;
+      g.scrollBy({ left: step * Number(b.dataset.dir), behavior: "smooth" });
+    }));
   });
 
-  // menú mòbil
-  const nb = document.querySelector(".menu-b"), nav = document.querySelector(".nav");
-  if (nb && nav) {
-    nb.addEventListener("click", () => { const o = nav.classList.toggle("open"); nb.setAttribute("aria-expanded", o); });
-    nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); nb.setAttribute("aria-expanded", "false"); } });
-  }
-
-  // Formulari "avisa'm de l'obertura": no envia res fins que s'hi connecti el servei (Brevo, Mailchimp...).
-  // Per connectar-lo: posa l'URL del servei a data-endpoint del <form>.
-  document.querySelectorAll("form[data-optin]").forEach(f => {
-    f.addEventListener("submit", e => {
-      e.preventDefault();
-      const out = f.querySelector(".out");
-      if (!f.checkValidity()) { f.reportValidity(); return; }
-      const ep = f.dataset.endpoint;
-      if (!ep) { out.textContent = f.dataset.demo; out.hidden = false; return; }
-      fetch(ep, { method: "POST", body: new FormData(f) })
-        .then(r => { out.textContent = r.ok ? f.dataset.ok : f.dataset.err; })
-        .catch(() => { out.textContent = f.dataset.err; })
-        .finally(() => { out.hidden = false; });
-    });
-  });
+  /* formulari d'avís (Terrassa). Per connectar-lo, posa l'URL del servei a data-endpoint */
+  $$("form[data-optin]").forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault();
+    const out = $(".out", f);
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (!f.dataset.endpoint) { out.textContent = f.dataset.demo; out.hidden = false; return; }
+    fetch(f.dataset.endpoint, { method: "POST", body: new FormData(f) })
+      .then(r => { out.textContent = r.ok ? f.dataset.ok : f.dataset.err; })
+      .catch(() => { out.textContent = f.dataset.err; })
+      .finally(() => { out.hidden = false; });
+  }));
 }

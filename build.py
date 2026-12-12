@@ -37,11 +37,21 @@ def pick(text, lang):
 def rel(depth):
     return "../" * depth if depth else "./"
 
+import subprocess
+_carta_cache = {}
+def carta_html(lang, R):
+    key = (lang, R)
+    if key not in _carta_cache:
+        js = ("global.window={};require('./static/assets/data/menu.js');require('./static/assets/data/menu-en.js');"
+              "const C=require('./static/assets/carta-render.js');"
+              f"process.stdout.write(JSON.stringify([C.render(window.MENU,window.ALLERGENS,'{lang}',{{root:'{R}'}}),C.nav(window.MENU,'{lang}')]))")
+        out = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        _carta_cache[key] = json.loads(out)
+    return _carta_cache[key]
+
 def build():
     if DIST.exists(): shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST)
-    ci = DIST / "carta" / "index.html"
-    ci.write_text(ci.read_text().replace("{DOMAIN}", DOMAIN))
     partials = {p.stem: p.read_text() for p in (SRC / "partials").glob("*.html")}
     pages = []
     for f in sorted((SRC / "pages").glob("*.html")):
@@ -64,6 +74,8 @@ def build():
             nav = meta.get("nav", "")
             html = html.replace(f'data-nav="{nav}"', 'aria-current="page"') if nav else html
             url = DOMAIN + "/" + out_rel
+            if meta.get("redirect"):
+                html = html.replace("{TO}", meta["redirect"])
             alt_url = {k: DOMAIN + "/" + v + path for k, v in LANGS.items()}
             seo = "\n".join([
                 f'<link rel="canonical" href="{url}">',
@@ -74,17 +86,25 @@ def build():
                 f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">',
                 f'<meta property="og:locale" content="{"ca_ES" if lang == "ca" else "es_ES"}">',
             ])
+            for mk, mv in meta.items():
+                html = html.replace("{m:" + mk + "}", mv)
+            html = re.sub(r"\{m:\w+\}", "", html)
             html = (html.replace("{SEO}", seo)
                         .replace("{TITLE}", meta["title"]).replace("{DESC}", meta["desc"]))
+            if meta.get("robots"):
+                html = html.replace("<title>", f'<meta name="robots" content="{meta["robots"]}">\n<title>', 1)
             html = pick(html, lang)
-            html = (html.replace("{R}", R).replace("{L}", L).replace("{ALT}", ALT)
+            if "{CARTA}" in html:
+                ch, nv = carta_html(lang, R)
+                html = html.replace("{CARTA}", ch).replace("{CNAV}", nv)
+            SELF = R + out_rel if out_rel else R
+            html = (html.replace("{SELF}", SELF).replace("{R}", R).replace("{L}", L).replace("{ALT}", ALT)
                         .replace("{LANG}", lang).replace("{DOMAIN}", DOMAIN))
             dest = DIST / out_rel / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(html)
-            if meta.get("sitemap", "yes") == "yes":
+            if meta.get("sitemap", "yes") == "yes" and not meta.get("robots"):
                 sitemap.append(url)
-    sitemap.append(DOMAIN + "/carta/")
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sitemap) + "</urlset>\n")
@@ -97,6 +117,8 @@ def build():
             href = m.group(1).split("?")[0]
             if href.endswith("fonts.css"):
                 css = fonts_css.replace("url(fonts/", f"url({prefix}assets/fonts/")
+            elif href.endswith(".css") and "/assets/" in "/" + href:
+                css = (DIST / html_dir / href).resolve().read_text().replace("url(img/", f"url({prefix}assets/img/")
             else:
                 css = (m.group(1) and (DIST / html_dir / href).resolve().read_text())
             return f"<style>{css}</style>"
@@ -115,9 +137,7 @@ def build():
             u = re.sub(r"^((?:\.\./|\./)*)([^?#]*?)/?(\?|#|$)", lambda k: k.group(1) + (k.group(2) + "/" if k.group(2) else "") + "index.html" + k.group(3), u, count=1)
             return f'{a}="{u}"'
         for f in DIST.rglob("*.html"):
-            f.write_text(re.sub(r'(href|data-src)="([^"]*)"', fixu, f.read_text()))
-        cj = DIST / "carta" / "carta.js"
-        cj.write_text(cj.read_text().replace('reservar/">', 'reservar/index.html">').replace(': ""}" style=', ': ""}index.html" style='))
+            f.write_text(re.sub(r'(href|data-src|data-u-[a-z]+)="([^"]*)"', fixu, f.read_text()))
     if minify_html:   # web més lleugera: HTML, CSS i JS minificats
         for f in DIST.rglob("*"):
             if f.suffix in (".html", ".css", ".js"):

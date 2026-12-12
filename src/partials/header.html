@@ -1,15 +1,39 @@
 <a class="skip" href="#main">[[Salta al contingut||Saltar al contenido]]</a>
-<header class="top">
-  <div class="in">
-    <a class="brand" href="{L}" aria-label="7vuit7 · [[inici||inicio]]"><img class="ink-logo" src="{R}assets/img/logo-ink.webp" alt="7vuit7" width="480" height="235"></a>
-    <button class="menu-b" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
-    <nav class="nav" id="nav">
-      <a href="{L}matadepera/" data-nav="matadepera">Matadepera</a>
-      <a href="{L}terrassa/" data-nav="terrassa">Terrassa</a>
-      <a href="{R}carta/?lang={LANG}">[[La carta||La carta]]</a>
-      <a href="{L}#casa">[[La casa||La casa]]</a>
-      <a class="lang" href="{ALT}" hreflang="[[es||ca]]" lang="[[es||ca]]">[[Castellano||Català]]</a>
-      <a class="btn solid" href="{L}reservar/" data-nav="reservar">[[Reservar||Reservar]]</a>
-    </nav>
+<header class="hd" id="hd">
+  <a class="hd-logo" href="{L}" aria-label="7vuit7 · [[inici||inicio]]"><img src="{R}assets/img/logo-ink.webp" alt="7vuit7" width="480" height="235"><span class="hd-loc">{m:loc}</span></a>
+  <div class="hd-r">
+    <a class="hd-res" href="{L}reservar/">[[Reservar||Reservar]]</a>
+    <button class="hd-mb" id="mb" aria-label="Menú" aria-expanded="false" aria-controls="mn"><span>Menú</span><i aria-hidden="true"></i></button>
   </div>
 </header>
+<nav class="mn" id="mn" aria-label="Menú" hidden>
+  <div class="mn-in">
+    <ul class="mn-main">
+      <li><a class="mn-big" href="{L}">[[Inici||Inicio]]</a></li>
+      <li>
+        <a class="mn-big" href="{L}matadepera/">Matadepera <small>[[Des de 2019||Desde 2019]]</small></a>
+        <div class="mn-sub">
+          <a href="{L}matadepera/carta/">[[La carta||La carta]]</a>
+          <a href="{L}matadepera/carta-viva/">[[Carta viva||Carta viva]]</a>
+          <a href="{L}matadepera/#local">[[El local||El local]]</a>
+          <a href="{L}matadepera/#horari">[[Horari i com arribar||Horario y cómo llegar]]</a>
+        </div>
+      </li>
+      <li>
+        <a class="mn-big" href="{L}terrassa/">Terrassa <small>[[Obertura gener 2027||Apertura enero 2027]]</small></a>
+        <div class="mn-sub">
+          <a href="{L}terrassa/carta/">[[La carta||La carta]]</a>
+          <a href="{L}terrassa/carta-viva/">[[Carta viva||Carta viva]]</a>
+          <a href="{L}terrassa/#avisa">[[Avisa'm de l'obertura||Avísame de la apertura]]</a>
+        </div>
+      </li>
+      <li><a class="mn-big" href="{L}reservar/">[[Reservar taula||Reservar mesa]]</a></li>
+    </ul>
+    <div class="mn-side">
+      <div><p class="lb">Matadepera</p><p>C/ Sant Llorenç, 91<br>08230 Matadepera</p><a href="tel:+34937870237">93 787 02 37</a><p class="live" data-live="matadepera"><i></i></p></div>
+      <div><p class="lb">Terrassa</p><p>[[Obrim al gener de 2027.||Abrimos en enero de 2027.]]</p></div>
+      <div><p class="lb">[[Contacte||Contacto]]</p><a href="mailto:7vuit7@gmail.com">7vuit7@gmail.com</a><a href="https://www.instagram.com/7vuit7/" rel="noopener">Instagram · @7vuit7</a></div>
+      <div><p class="lb">[[Idioma||Idioma]]</p><div class="mn-lang"><a href="[[{SELF}||{ALT}]]" hreflang="ca" lang="ca" aria-current="[[true||false]]">Català</a><a href="[[{ALT}||{SELF}]]" hreflang="es" lang="es" aria-current="[[false||true]]">Castellano</a></div></div>
+    </div>
+  </div>
+</nav>

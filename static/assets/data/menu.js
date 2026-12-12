@@ -63,7 +63,7 @@ window.MENU = [
     pairing: { ca: "Un blanc fresc i mineral, com un xarel·lo del Penedès.", es: "Un blanco fresco y mineral, como un xarel·lo del Penedès." },
     name: { ca: "Les amanides", es: "Las ensaladas" },
     kicker: { ca: "Per començar", es: "Para empezar" },
-    intro: { ca: "Fresques, generoses i pensades per compartir al centre de la taula.", es: "Frescas, generosas y pensadas para compartir en el centro de la mesa." },
+    intro: { ca: "Producte fresc, de temporada.", es: "Producto fresco, de temporada." },
     dishes: [
       { id: "amanida-tomaquet", allergens: ["peix"], price: 15,
         name: { ca: "Amanida de tomàquet", es: "Ensalada de tomate" },
@@ -81,7 +81,7 @@ window.MENU = [
     pairing: { ca: "Un cava brut nature, sec i de bombolla fina.", es: "Un cava brut nature, seco y de burbuja fina." },
     name: { ca: "Els clàssics del 7vuit7", es: "Los clásicos del 7vuit7" },
     kicker: { ca: "Per compartir", es: "Para compartir" },
-    intro: { ca: "Els que no poden faltar a taula. Al mig, i que cadascú en pugui agafar.", es: "Los que no pueden faltar en la mesa. Al centro, y que cada uno coja." },
+    intro: { ca: "Els plats de sempre de la casa, per compartir.", es: "Los platos de siempre de la casa, para compartir." },
     dishes: [
       { id: "braves", price: 9.5, tags: ["signature"], pair: ["pa-tomaquet"],
         name: { ca: "Les braves del 7vuit7", es: "Las bravas del 7vuit7" },
@@ -123,7 +123,7 @@ window.MENU = [
     pairing: { ca: "Un blanc amb criança sobre lies, que aguanti la salsa.", es: "Un blanco con crianza sobre lías, que aguante la salsa." },
     name: { ca: "Platets per sucar-hi pa", es: "Platillos para mojar pan" },
     kicker: { ca: "Amb salsa", es: "Con salsa" },
-    intro: { ca: "Salses que demanen pa. No us en estigueu.", es: "Salsas que piden pan. No os cortéis." },
+    intro: { ca: "Plats amb salsa, per acompanyar amb pa.", es: "Platos con salsa, para acompañar con pan." },
     dishes: [
       { id: "raviolis", allergens: ["gluten", "ous", "lactics", "fruits_secs"], price: 15, pair: ["pa-tomaquet"],
         name: { ca: "Raviolis de cua de vedella", es: "Raviolis de rabo de ternera" },
@@ -150,7 +150,7 @@ window.MENU = [
     pairing: { ca: "Un negre amb cos de la terra: Priorat, Montsant o Pla de Bages.", es: "Un tinto con cuerpo de la tierra: Priorat, Montsant o Pla de Bages." },
     name: { ca: "Les carns", es: "Las carnes" },
     kicker: { ca: "A la brasa", es: "A la brasa" },
-    intro: { ca: "La brasa és el cor de casa. El foc fa la resta.", es: "La brasa es el corazón de la casa. El fuego hace el resto." },
+    intro: { ca: "A la brasa de carbó.", es: "A la brasa de carbón." },
     note: { ca: "Tria l'acompanyament del secret, el filet i l'entrecot: patates fregides, patates al caliu o amanida verda.", es: "Elige la guarnición del secreto, el solomillo y el entrecot: patatas fritas, patatas al rescoldo o ensalada verde." },
     dishes: [
       { id: "secret", price: 19.5, sides: true,
@@ -175,7 +175,7 @@ window.MENU = [
     pairing: { ca: "Una garnatxa blanca amb volum, de la Terra Alta.", es: "Una garnacha blanca con volumen, de la Terra Alta." },
     name: { ca: "Els peixos", es: "Los pescados" },
     kicker: { ca: "Del mar", es: "Del mar" },
-    intro: { ca: "Peix amb el punt just i guarnicions que l'acompanyen sense tapar-lo.", es: "Pescado en su punto justo y guarniciones que lo acompañan sin taparlo." },
+    intro: { ca: "Del mar, amb el punt just.", es: "Del mar, en su punto." },
     dishes: [
       { id: "bacalla", allergens: ["peix", "ous"], origin: "Sobrassada de Mallorca", price: 23.5,
         name: { ca: "Tronc de bacallà", es: "Lomo de bacalao" },
@@ -193,7 +193,7 @@ window.MENU = [
     pairing: { ca: "Un rosat sec o un blanc de garnatxa.", es: "Un rosado seco o un blanco de garnacha." },
     name: { ca: "Els arrossos", es: "Los arroces" },
     kicker: { ca: "La nostra especialitat", es: "Nuestra especialidad" },
-    intro: { ca: "La paella al mig de la taula i tothom a sucar-hi la cullera.", es: "La paella en el centro de la mesa y todos a meter la cuchara." },
+    intro: { ca: "A migdia, per a dues persones o més.", es: "A mediodía, para dos personas o más." },
     note: { ca: "Només migdies · mínim 2 persones · preu per persona.", es: "Solo a mediodía · mínimo 2 personas · precio por persona." },
     dishes: [
       { id: "senyoret", allergens: ["molluscs", "crustacis"], price: 21, tags: ["min2"], perPerson: true,
@@ -217,7 +217,7 @@ window.MENU = [
     id: "pans",
     name: { ca: "Els pans", es: "Los panes" },
     kicker: { ca: "Per sucar", es: "Para mojar" },
-    intro: { ca: "Imprescindible. Sobretot si heu demanat platets.", es: "Imprescindible. Sobre todo si habéis pedido platillos." },
+    intro: { ca: "Per acompanyar.", es: "Para acompañar." },
     dishes: [
       { id: "pa-tomaquet", allergens: ["gluten"], price: 3.8, tags: ["signature"],
         name: { ca: "Pa amb tomàquet estil 7vuit7", es: "Pan con tomate estilo 7vuit7" },
@@ -231,7 +231,7 @@ window.MENU = [
     id: "postres",
     name: { ca: "Les postres", es: "Los postres" },
     kicker: { ca: "El final", es: "El final" },
-    intro: { ca: "Que el record del sopar sigui dolç.", es: "Que el recuerdo de la cena sea dulce." },
+    intro: { ca: "Per acabar.", es: "Para terminar." },
     dishes: [
       { id: "pastis-formatge", allergens: ["lactics", "ous", "gluten"], price: 7, pairGroup: "vins",
         name: { ca: "Pastís de formatge casolà", es: "Tarta de queso casera" },
@@ -260,7 +260,7 @@ window.MENU = [
     id: "vins",
     name: { ca: "Els vins dolços recomanats", es: "Los vinos dulces recomendados" },
     kicker: { ca: "Amb les postres", es: "Con el postre" },
-    intro: { ca: "Una copa petita per tancar el sopar com cal.", es: "Una copa pequeña para cerrar la cena como toca." },
+    intro: { ca: "Una copa per a les postres.", es: "Una copa para el postre." },
     compact: true,
     dishes: [
       { id: "px", allergens: ["sulfits"], price: 4,

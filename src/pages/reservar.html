@@ -1,54 +1,12 @@
 path: reservar/
 title: [[Reservar taula · 7vuit7||Reservar mesa · 7vuit7]]
 desc: [[Reserva taula al 7vuit7 de Matadepera: tria dia, hora i persones. Per a grups i celebracions, truca'ns al 93 787 02 37.||Reserva mesa en el 7vuit7 de Matadepera: elige día, hora y personas. Para grupos y celebraciones, llámanos al 93 787 02 37.]]
-nav: reservar
 
 {> head}
+<link rel="stylesheet" href="{R}assets/reservar.css">
 <link rel="preload" as="image" type="image/webp" href="{R}assets/photos/entrada-640.webp" fetchpriority="high">
-<style>
-.rv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:calc(100svh - 68px)}
-.rv-ph{position:relative;overflow:hidden;background:#121617}
-.rv-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rv-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,23,0) 40%,rgba(18,22,23,.75))}
-.rv-ph div{position:absolute;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:clamp(24px,4vw,48px);z-index:1;color:#f2eee6}
-.rv-ph h1{font-size:clamp(42px,5vw,64px);font-weight:400}
-.rv-ph p{color:#d8d2c6;margin-top:12px}
-.rv-f{padding:clamp(32px,5vw,72px) var(--gut);display:grid;align-content:center}
-.rv-f form{max-width:620px;width:100%;display:grid;gap:22px}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
-legend{font:500 14px var(--jost);color:var(--gold);margin-bottom:10px;padding:0}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px}
-.seg label,.slots label{position:relative}
-.seg input,.slots input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--hair);border-radius:16px;cursor:pointer;transition:border-color .2s,background .2s}
-.seg span b{font:500 22px/1.1 var(--serif)}
-.seg span i{font-style:normal;font-size:13px;color:var(--mute)}
-.seg input:checked+span{border-color:var(--ink);background:var(--sand)}
-.seg input:disabled+span{opacity:.45;cursor:not-allowed}
-.seg input:focus-visible+span,.slots input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label.f{display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
-input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{font:16px var(--sans);min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);width:100%}
-textarea{padding:12px 14px;min-height:90px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
-.slots span{display:grid;place-items:center;min-height:46px;border:1px solid var(--hair);border-radius:12px;font:400 15px var(--jost);cursor:pointer}
-.slots input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.slots p{grid-column:1/-1;font-size:15px;color:var(--mute)}
-.ppl{display:flex;align-items:center;gap:14px}
-.ppl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--hair);background:none;color:var(--ink);font:300 24px/1 var(--jost);cursor:pointer}
-.ppl output{font:500 30px var(--serif);min-width:2ch;text-align:center}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
-.chk input{width:20px;height:20px;margin-top:2px;accent-color:#161b1d;flex:none}
-.sum{border:1px solid var(--hair);border-radius:20px;padding:20px 22px;background:var(--sand)}
-.sum h2{font-size:28px}
-.sum p{margin-top:8px;color:var(--ink-2)}
-.sum .btns{margin-top:18px}
-.hint{font-size:14px;color:var(--mute)}
-@media (max-width:900px){.rv{grid-template-columns:1fr}.rv-ph{min-height:46svh}}
-</style>
 </head>
-<body>
+<body class="res-pg">
 {> header}
 <main id="main" class="rv">
   <section class="rv-ph" aria-labelledby="rvT">
@@ -94,21 +52,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
         <label class="chk" for="rk"><input type="checkbox" id="rk" required><span>[[Accepto que el 7vuit7 faci servir aquestes dades per gestionar la reserva. <a href="{L}legal/#privacitat" style="text-decoration:underline">Privacitat</a>||Acepto que el 7vuit7 use estos datos para gestionar la reserva. <a href="{L}legal/#privacitat" style="text-decoration:underline">Privacidad</a>]]</span></label>
       </fieldset>
 
-      <button class="btn solid" type="submit">[[Sol·licitar reserva||Solicitar reserva]]</button>
+      <button class="btn" type="submit">[[Sol·licitar reserva||Solicitar reserva]]</button>
       <p class="hint">[[La reserva queda confirmada quan l'equip te la confirma.||La reserva queda confirmada cuando el equipo te la confirma.]]</p>
 
       <div class="sum" id="sum" hidden tabindex="-1">
         <h2>[[Gairebé fet||Casi listo]]</h2>
         <p id="sumTxt"></p>
         <div class="btns">
-          <a class="btn solid" id="sWa" href="#" rel="noopener">[[Enviar per WhatsApp||Enviar por WhatsApp]]</a>
-          <a class="btn line" id="sMail" href="#">[[Enviar per email||Enviar por email]]</a>
-          <a class="btn line" href="tel:+34937870237">[[Trucar||Llamar]] · 93 787 02 37</a>
+          <a class="btn" id="sWa" href="#" rel="noopener">[[Enviar per WhatsApp||Enviar por WhatsApp]]</a>
+          <a class="btn o" id="sMail" href="#">[[Enviar per email||Enviar por email]]</a>
+          <a class="btn o" href="tel:+34937870237">[[Trucar||Llamar]] · 93 787 02 37</a>
         </div>
         <p class="hint">[[Si el WhatsApp no s'obre, escriu-nos a 7vuit7@gmail.com o truca'ns.||Si WhatsApp no se abre, escríbenos a 7vuit7@gmail.com o llámanos.]]</p>
       </div>
     </form>
   </section>
 </main>
-<script src="{R}assets/reservar.js?v=1" defer></script>
+<script src="{R}assets/reservar.js" defer></script>
 {> footer}

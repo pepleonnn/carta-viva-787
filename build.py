@@ -18,10 +18,16 @@ Capçalera de cada plantilla (primeres línies, fins a una línia buida):
   nav: matadepera
 """
 import re, shutil, pathlib, json
+try:
+    import minify_html
+except ImportError:
+    minify_html = None
 
 DOMAIN = "https://www.787matadepera.cat"   # canvia-ho quan es decideixi el domini definitiu
 ROOT = pathlib.Path(__file__).parent
-SRC, DIST = ROOT / "src", ROOT / "dist"
+import os
+PREVIEW = os.environ.get("PREVIEW") == "1"   # vista prèvia a Claude: enllaços amb index.html explícit
+SRC, DIST = ROOT / "src", ROOT / ("dist-preview" if PREVIEW else "dist")
 LANGS = {"ca": "", "es": "es/"}
 
 def pick(text, lang):
@@ -84,6 +90,45 @@ def build():
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sitemap) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     (DIST / ".nojekyll").write_text("")
+    # CSS en línia: cap full d'estil bloquejant (la pàgina pinta amb la primera resposta)
+    fonts_css = (DIST / "assets" / "fonts.css").read_text()
+    def inline(html, prefix):
+        def rep(m):
+            href = m.group(1).split("?")[0]
+            if href.endswith("fonts.css"):
+                css = fonts_css.replace("url(fonts/", f"url({prefix}assets/fonts/")
+            else:
+                css = (m.group(1) and (DIST / html_dir / href).resolve().read_text())
+            return f"<style>{css}</style>"
+        return re.sub(r'<link rel="stylesheet" href="([^"]+)">', rep, html)
+    for f in DIST.rglob("index.html"):
+        html_dir = f.parent.relative_to(DIST)
+        depth = len(html_dir.parts)
+        prefix = "../" * depth if depth else "./"
+        f.write_text(inline(f.read_text(), prefix))
+    if PREVIEW:
+        def fixu(m):
+            a, u = m.group(1), m.group(2)
+            last = u.split("?")[0].split("#")[0].rstrip("/").split("/")[-1]
+            if u.startswith(("http", "mailto", "tel", "#", "data:")) or "." in last and last not in ("", ".", ".."):
+                return m.group(0)
+            u = re.sub(r"^((?:\.\./|\./)*)([^?#]*?)/?(\?|#|$)", lambda k: k.group(1) + (k.group(2) + "/" if k.group(2) else "") + "index.html" + k.group(3), u, count=1)
+            return f'{a}="{u}"'
+        for f in DIST.rglob("*.html"):
+            f.write_text(re.sub(r'(href|data-src)="([^"]*)"', fixu, f.read_text()))
+        cj = DIST / "carta" / "carta.js"
+        cj.write_text(cj.read_text().replace('reservar/">', 'reservar/index.html">').replace(': ""}" style=', ': ""}index.html" style='))
+    if minify_html:   # web més lleugera: HTML, CSS i JS minificats
+        for f in DIST.rglob("*"):
+            if f.suffix in (".html", ".css", ".js"):
+                src = f.read_text()
+                if f.suffix == ".html":
+                    out = minify_html.minify(src, minify_css=True, minify_js=True, keep_closing_tags=True, keep_html_and_head_opening_tags=True)
+                elif f.suffix == ".css":
+                    out = minify_html.minify(f"<style>{src}</style>", minify_css=True)[7:-8]
+                else:
+                    out = minify_html.minify(f"<script>{src}</script>", minify_js=True)[8:-9]
+                f.write_text(out)
     print("ok:", len(sitemap), "urls")
 
 if __name__ == "__main__":

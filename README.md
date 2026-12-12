@@ -8,6 +8,7 @@ Web estàtica de marca amb dos locals i la carta viva integrada. Català a l'arr
 /                 portada de marca (dos locals, la casa, carta viva, reserves)
 /matadepera/      fitxa del local: horari en directe, com arribar, contacte, espais (amb dades estructurades per a Google)
 /terrassa/        pre-obertura: compte enrere i llista d'avís
+/reservar/        sol·licitud de reserva (WhatsApp, email o telèfon) fins que hi hagi sistema de reserves
 /legal/           avís legal, privacitat i cookies (plantilla: falta omplir dades del titular)
 /carta/           la carta viva (QR de les taules). Accepta ?lang=ca|es|en
 /es/...           el mateix en castellà
@@ -25,6 +26,16 @@ sitemap.xml, robots.txt
 ```
 python3 build.py     # genera dist/, que és el que es publica
 ```
+
+## Rendiment
+
+CSS en línia, HTML/CSS/JS minificats, fotos en WebP amb mides responsives i JPEG de reserva, logotips en WebP,
+fonts pròpies amb preload. Lighthouse (mòbil, local): rendiment 95-99, SEO 100, bones pràctiques 100.
+
+## Fotos
+
+assets/photos/ són retalls de les fotos del web actual (Wix). Quan el restaurant passi els originals, es poden
+regenerar a més resolució.
 
 ## Pendent abans de publicar
 

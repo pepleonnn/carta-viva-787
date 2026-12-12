@@ -1,82 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>7vuit7 · La carta</title>
-  <meta name="description" content="La carta viva del 7vuit7 · 787matadepera. Cuina catalana de proximitat, carns a la brasa i arrossos.">
-  <meta name="theme-color" content="#fbfaf7">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="7vuit7">
-  <meta property="og:title" content="7vuit7 · La carta">
-  <meta property="og:description" content="Cuina catalana de proximitat · 787matadepera">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{DOMAIN}/carta/">
-  <meta property="og:image" content="{DOMAIN}/carta/assets/img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/img/icon-512.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/raleway-latin-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="preload" as="image" href="assets/img/logo-ink-d.png">
-  <link rel="preload" as="image" href="assets/img/logo-gold-d.png">
-  <link rel="stylesheet" href="styles.css?v=7">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7vuit7 · La carta</title>
+<meta name="claude:search" content="Carta digital del restaurant 7vuit7: plats per capítols amb preu, descripció, producte d'origen, al·lèrgens i maridatge, amb fitxa de cada plat en vídeo. Disseny editorial blanc i sobri, tipografia serif i fotografies del local. Semblant a la carta d'un restaurant de luxe.">
+<meta name="description" content="La carta del 7vuit7: cuina catalana de proximitat, carns a la brasa i arrossos. Plat a plat, amb al·lèrgens i maridatges.">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7vuit7 · La carta">
+<meta property="og:description" content="Cuina catalana de proximitat, brasa i arrossos.">
+<meta property="og:url" content="{DOMAIN}/carta/">
+<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">
+<link rel="canonical" href="{DOMAIN}/carta/">
+<link rel="icon" href="../assets/img/icon-512.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/webp" href="../assets/photos/llar-1200.webp" imagesrcset="../assets/photos/llar-640.webp 640w, ../assets/photos/llar-1200.webp 1206w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="carta.css?v=2">
 </head>
 <body>
-  <!-- Intro -->
-  <div id="intro" class="intro" aria-hidden="true">
-    <div class="intro__logo">
-      <div class="intro__glow"></div>
-      <img class="intro__gold" src="assets/img/logo-gold-d.png" alt="">
-      <img class="intro__ink" src="assets/img/logo-ink-d.png" alt="">
-    </div>
-    <p class="intro__tag" data-i18n="claim"></p>
-    <p class="intro__skip" data-i18n="tapToSkip"></p>
-    <span class="intro__line"></span>
-  </div>
+<a class="skip" href="#menu" data-t="skip">Salta a la carta</a>
 
-  <!-- Top bar -->
-  <header class="topbar" id="topbar">
-    <a href="#top" data-scroll="top" class="topbar__brand" aria-label="7vuit7">
-      <img src="assets/img/logo-dark.png" alt="7vuit7 · 787matadepera">
-    </a>
-    <div class="topbar__actions">
-      <div class="lang" role="group" aria-label="Idioma">
-        <button data-lang="ca">CA</button>
-        <button data-lang="es">ES</button>
-        <button data-lang="en">EN</button>
-        <span class="lang__pill"></span>
-      </div>
-    </div>
-  </header>
+<header class="bar" id="bar">
+  <button class="bar-b" id="openIndex" aria-haspopup="dialog" aria-controls="index" data-t="index">Índex</button>
+  <a class="bar-logo" href="#top" aria-label="7vuit7"><img src="../assets/img/logo-ink.webp" alt="7vuit7" width="480" height="235"></a>
+  <span class="bar-cap" id="barCap" aria-live="polite"></span>
+  <button class="bar-b r" id="openAllerg" aria-haspopup="dialog" aria-controls="allerg"><span data-t="allergens">Al·lèrgens</span><i class="dot" id="allergDot" hidden></i></button>
+</header>
 
-  <main id="view" class="view"></main>
-
-  <!-- Video feed -->
-  <section id="feed" class="feed" aria-hidden="true">
-    <div class="feed__top">
-      <button class="iconbtn" data-close-feed aria-label="Tornar">
-        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <div class="feed__cats" id="feedCats"></div>
-      <span class="feed__count" id="feedCount"></span>
-    </div>
-    <div class="feed__progress" id="feedProg"></div>
-    <div class="feed__scroller" id="feedScroller"></div>
-    <div class="feed__hint" id="feedHint">
-      <span class="feed__hint-line"></span>
-      <span data-i18n="swipe"></span>
+<main id="top">
+  <section class="cover" aria-labelledby="coverTitle">
+    <picture>
+      <source type="image/webp" srcset="../assets/photos/llar-640.webp 640w, ../assets/photos/llar-1200.webp 1206w" sizes="100vw">
+      <img src="../assets/photos/llar-1200.jpg" alt="" width="1206" height="902" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="cover-in">
+      <img class="cover-logo" src="../assets/img/logo-ink.webp" alt="7vuit7" width="480" height="235">
+      <h1 id="coverTitle" data-t="carta">La carta</h1>
+      <p class="cover-sub" data-t="claim">Cuina catalana de proximitat</p>
+      <nav class="langs" aria-label="Idioma">
+        <button data-lang="ca" lang="ca">Català</button>
+        <button data-lang="es" lang="es">Castellano</button>
+        <button data-lang="en" lang="en">English</button>
+      </nav>
+      <a class="cover-go" href="#menu" data-t="open">Veure la carta</a>
     </div>
   </section>
 
-  <script src="data/menu.js?v=7"></script>
-  <script src="data/menu-en.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <div id="menu" class="menu" tabindex="-1"></div>
+
+  <footer class="end" id="end"></footer>
+</main>
+
+<!-- Índex -->
+<div class="ov" id="index" role="dialog" aria-modal="true" aria-labelledby="indexT" hidden>
+  <div class="ov-in">
+    <div class="ov-top"><h2 id="indexT" data-t="index">Índex</h2><button class="x" data-close data-t-aria="close" aria-label="Tancar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol class="idx" id="idxList"></ol>
+    <div class="ov-foot"><nav class="langs" aria-label="Idioma"><button data-lang="ca" lang="ca">Català</button><button data-lang="es" lang="es">Castellano</button><button data-lang="en" lang="en">English</button></nav></div>
+  </div>
+</div>
+
+<!-- Al·lèrgens -->
+<div class="ov sheet" id="allerg" role="dialog" aria-modal="true" aria-labelledby="allergT" hidden>
+  <div class="ov-in">
+    <div class="ov-top"><h2 id="allergT" data-t="allergTitle">Al·lèrgies i intoleràncies</h2><button class="x" data-close data-t-aria="close" aria-label="Tancar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="ov-p" data-t="allergHint">Marca el que no puguis menjar i assenyalarem els plats que ho contenen.</p>
+    <div class="al" id="alList"></div>
+    <p class="ov-note" data-t="allergNote">Informació orientativa. Confirma-la sempre amb l'equip de sala abans de demanar.</p>
+    <div class="ov-acts"><button class="btn line" id="alClear" data-t="clear">Treure</button><button class="btn" data-close data-t="done">Fet</button></div>
+  </div>
+</div>
+
+<!-- Fitxa del plat -->
+<div class="dt" id="dish" role="dialog" aria-modal="true" aria-labelledby="dtName" hidden>
+  <div class="dt-media" id="dtMedia"><img class="dt-mark" src="../assets/img/mark.webp" alt="" width="240" height="212"></div>
+  <div class="dt-card">
+    <button class="x dt-x" data-close data-t-aria="close" aria-label="Tancar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="dt-ch" id="dtCh"></p>
+    <h2 id="dtName"></h2>
+    <p class="dt-desc" id="dtDesc"></p>
+    <p class="dt-price" id="dtPrice"></p>
+    <dl class="dt-dl" id="dtDl"></dl>
+    <div class="dt-nav">
+      <button class="btn line" id="dtPrev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span data-t="prev">Anterior</span></button>
+      <span class="dt-pos" id="dtPos"></span>
+      <button class="btn line" id="dtNext"><span data-t="next">Següent</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="data/menu.js?v=8"></script>
+<script src="data/menu-en.js?v=8"></script>
+<script src="carta.js?v=2"></script>
 </body>
 </html>

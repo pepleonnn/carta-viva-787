@@ -1,0 +1,290 @@
+path:
+title: [[7vuit7 · Restaurant a Matadepera i Terrassa||7vuit7 · Restaurante en Matadepera y Terrassa]]
+desc: [[Cuina catalana de proximitat, carns a la brasa, arrossos i llar de foc. Restaurant a Matadepera des del 2019 i, a partir del gener de 2027, també a Terrassa.||Cocina catalana de proximidad, carnes a la brasa, arroces y chimenea. Restaurante en Matadepera desde 2019 y, a partir de enero de 2027, también en Terrassa.]]
+nav: home
+
+{> head}
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(40px,6vw,88px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .lede{margin-top:22px}
+.hero .live{margin-top:26px}
+.scene{border-radius:32px;overflow:hidden;background:var(--night);aspect-ratio:15/16;position:relative}
+.scene svg{width:100%;height:100%}
+.scene .cap{position:absolute;left:16px;top:16px;font:500 14px var(--jost);color:#e3cb92;background:rgba(18,22,23,.72);padding:7px 12px;border-radius:99px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.scene{aspect-ratio:4/3.4;order:-1}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.4s ease-in-out infinite}
+.fl.b{animation-duration:1.7s;animation-delay:-.6s}.fl.c{animation-duration:1.3s;animation-delay:-.3s}
+@keyframes fl{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.94,1.08) skewX(2deg)}60%{transform:scale(1.04,.95) skewX(-2deg)}}
+.glow{animation:gl 3.2s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.85}50%{opacity:1}}
+.em{animation:em 3s linear infinite;transform-box:fill-box}
+@keyframes em{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.steam{animation:st 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes st{0%{opacity:0;transform:translateY(6px)}40%{opacity:.5}100%{opacity:0;transform:translateY(-26px)}}
+</style>
+</head>
+<body>
+{> header}
+<main id="main">
+<section class="band hero in">
+  <div>
+    <span class="kick rise">Matadepera · Terrassa</span>
+    <h1 class="rise d1">[[Cuina catalana, brasa i <em>llar de foc</em>.||Cocina catalana, brasa y <em>chimenea</em>.]]</h1>
+    <p class="lede rise d2">[[Producte de proximitat, carns a la brasa i arrossos per compartir al centre de la taula. A Matadepera des de l'estiu del 2019 i, a partir del gener, també a Terrassa.||Producto de proximidad, carnes a la brasa y arroces para compartir en el centro de la mesa. En Matadepera desde el verano de 2019 y, a partir de enero, también en Terrassa.]]</p>
+    <div class="btns rise d3">
+      <a class="btn solid" href="#reservar">[[Reservar taula||Reservar mesa]]</a>
+      <a class="btn line" href="{R}carta/?lang={LANG}">[[Veure la carta||Ver la carta]]</a>
+    </div>
+    <p class="live rise d3" data-live="matadepera"><i></i>Matadepera</p>
+  </div>
+  <figure class="scene rise d1" style="margin:0" aria-label="[[Il·lustració de la llar de foc del restaurant||Ilustración de la chimenea del restaurante]]">
+    <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="58%" r="55%"><stop offset="0" stop-color="#e9a64a" stop-opacity=".55"/><stop offset=".45" stop-color="#a6662a" stop-opacity=".18"/><stop offset="1" stop-color="#121617" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hood" x1="0" x2="1"><stop offset="0" stop-color="#ece5d7"/><stop offset=".62" stop-color="#ddd3c0"/><stop offset="1" stop-color="#c3b69d"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1f20"/><stop offset="1" stop-color="#232829"/></linearGradient>
+        <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c7a3"/><stop offset="1" stop-color="#b59c70"/></linearGradient>
+        <linearGradient id="rice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b453"/><stop offset="1" stop-color="#c98a2c"/></linearGradient>
+      </defs>
+      <rect width="600" height="640" fill="url(#wall)"/>
+      <rect class="glow" width="600" height="640" fill="url(#g1)"/>
+      <!-- campana cònica, com al logotip -->
+      <path d="M268 0h64l118 300H150z" fill="url(#hood)"/>
+      <path d="M332 0l118 300h-46L318 0z" fill="#b3a487" opacity=".55"/>
+      <path d="M150 300h300" stroke="#a68a48" stroke-width="3"/>
+      <path d="M140 300q160 26 320 0" fill="none" stroke="#a68a48" stroke-width="2.5"/>
+      <!-- boca de la llar -->
+      <path d="M176 304h248v118q-124 22-248 0z" fill="#0b0d0e"/>
+      <path d="M176 304h248v14H176z" fill="#000" opacity=".5"/>
+      <!-- foc -->
+      <ellipse cx="300" cy="412" rx="98" ry="10" fill="#e9a64a" opacity=".35"/>
+      <g>
+        <path class="fl" d="M300 410c-58 0-74-36-52-74 10 20 22 22 26 10 6-30 14-52 36-70-4 30 12 40 26 58 18 24 28 76-36 76z" fill="#b8642a"/>
+        <path class="fl b" d="M302 410c-40 0-50-26-34-52 8 14 16 14 18 4 4-20 10-36 26-48-2 22 8 30 18 44 12 18 14 52-28 52z" fill="#e39a3b"/>
+        <path class="fl c" d="M302 410c-22 0-28-16-18-32 6 8 10 6 12-2 2-12 6-22 14-28 0 14 6 20 10 28 6 12 6 34-18 34z" fill="#f6d27a"/>
+      </g>
+      <rect x="226" y="404" width="150" height="14" rx="7" fill="#5b3a22" transform="rotate(-6 300 410)"/>
+      <rect x="236" y="404" width="140" height="14" rx="7" fill="#6e4628" transform="rotate(7 300 410)"/>
+      <circle class="em" cx="282" cy="360" r="2.2" fill="#f6d27a"/>
+      <circle class="em" cx="316" cy="350" r="1.8" fill="#f6d27a" style="animation-delay:-1.2s"/>
+      <circle class="em" cx="300" cy="372" r="1.6" fill="#f6d27a" style="animation-delay:-2.1s"/>
+      <!-- traç del logotip: la base de la llar -->
+      <path d="M430 448C280 470 110 452 112 432c2-16 70-26 150-28" fill="none" stroke="#a68a48" stroke-width="3" stroke-linecap="round"/>
+      <!-- taula -->
+      <path d="M0 520h600v120H0z" fill="url(#tbl)"/>
+      <path d="M0 520h600v6H0z" fill="#eadbbb"/>
+      <ellipse cx="300" cy="600" rx="230" ry="18" fill="#000" opacity=".16"/>
+      <!-- paella d'arròs -->
+      <ellipse cx="300" cy="566" rx="168" ry="44" fill="#1d1f1f"/>
+      <ellipse cx="300" cy="560" rx="150" ry="36" fill="url(#rice)"/>
+      <ellipse cx="300" cy="560" rx="150" ry="36" fill="none" stroke="#2a2a28" stroke-width="5"/>
+      <path d="M128 562h-34M472 562h34" stroke="#1d1f1f" stroke-width="9" stroke-linecap="round"/>
+      <g fill="none" stroke="#d65a3a" stroke-width="7" stroke-linecap="round">
+        <path d="M232 552q14-14 30 0"/><path d="M318 548q14-14 30 0"/><path d="M270 572q14-14 30 0"/>
+      </g>
+      <g fill="#2b2f33"><ellipse cx="208" cy="566" rx="11" ry="6"/><ellipse cx="380" cy="572" rx="11" ry="6"/><ellipse cx="352" cy="556" rx="9" ry="5"/></g>
+      <g fill="#f4e7c9"><path d="M246 566l12-4 4 6z"/><path d="M332 566l12-4 4 6z"/></g>
+      <path class="steam" d="M270 520q-10-14 0-28t0-28" fill="none" stroke="#f2eee6" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+      <path class="steam" d="M330 520q-10-14 0-28t0-28" fill="none" stroke="#f2eee6" stroke-width="3" stroke-linecap="round" opacity=".4" style="animation-delay:-2s"/>
+      <!-- copa de vi -->
+      <path d="M496 452q-2 38 22 44 24-6 22-44z" fill="#7a1f2b" opacity=".9"/>
+      <path d="M494 420q-4 74 24 78 28-4 24-78z" fill="none" stroke="#f2eee6" stroke-width="2.5" opacity=".75"/>
+      <path d="M518 498v34M500 534h36" stroke="#f2eee6" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+    </svg>
+    <figcaption class="cap">[[La llar de foc, cor de la casa||La chimenea, corazón de la casa]]</figcaption>
+  </figure>
+</section>
+
+<hr class="rule">
+
+<style>
+.locs-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+</style>
+<section class="band" id="locals">
+  <div class="in">
+    <div class="locs-h">
+      <div><span class="kick">[[Dos locals, una mateixa cuina||Dos locales, una misma cocina]]</span><h2>[[On ens trobaràs||Dónde encontrarnos]]</h2></div>
+      <p class="lede">[[La mateixa brasa, els mateixos arrossos i la mateixa manera de rebre. Tria el que et quedi més a prop.||La misma brasa, los mismos arroces y la misma forma de recibir. Elige el que te quede más cerca.]]</p>
+    </div>
+    <div class="locs">
+      <article class="loc">
+        <span class="chip">[[Des de 2019||Desde 2019]]</span>
+        <h3>Matadepera</h3>
+        <p class="live" data-live="matadepera"><i></i></p>
+        <div class="meta">
+          <span>C/ Sant Llorenç, 91 · 08230 Matadepera</span>
+          <span>93 787 02 37 · 642 595 272</span>
+          <span>[[Terrassa exterior i llar de foc a l'interior||Terraza exterior y chimenea en el interior]]</span>
+        </div>
+        <div class="btns">
+          <a class="btn solid" href="tel:+34937870237">[[Trucar per reservar||Llamar para reservar]]</a>
+          <a class="btn line" href="{L}matadepera/">[[Horari i com arribar||Horario y cómo llegar]]</a>
+        </div>
+      </article>
+      <article class="loc soon">
+        <span class="chip">[[Obertura · gener de 2027||Apertura · enero de 2027]]</span>
+        <h3>Terrassa</h3>
+        <div class="meta">
+          <span>[[El segon 7vuit7. Mateixa cuina, nova casa.||El segundo 7vuit7. Misma cocina, nueva casa.]]</span>
+          <span>[[Adreça i horaris, molt aviat.||Dirección y horarios, muy pronto.]]</span>
+        </div>
+        <div class="btns">
+          <a class="btn solid" href="{L}terrassa/#avisa">[[Avisa'm quan obri||Avísame cuando abra]]</a>
+          <a class="btn line" href="https://www.instagram.com/7vuit7/" rel="noopener">[[Segueix l'obertura||Sigue la apertura]]</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.casa{background:var(--sand)}
+.casa-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0;margin-top:48px;border-top:1px solid var(--hair)}
+.feat{padding:28px 28px 28px 0;border-bottom:1px solid var(--hair)}
+.feat svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:1.4;margin-bottom:18px}
+.feat h3{margin-bottom:10px}
+.feat p{color:var(--ink-2);font-size:16px}
+.feat .dishes{margin-top:14px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.casa-top{grid-template-columns:1fr}}
+</style>
+<section class="band casa" id="casa">
+  <div class="in">
+    <div class="casa-top">
+      <div><span class="kick">[[La casa||La casa]]</span><h2>[[Una cuina per compartir, al voltant del foc||Una cocina para compartir, alrededor del fuego]]</h2></div>
+      <p class="lede">[[El 7vuit7 va obrir l'estiu del 2019 a Matadepera amb una idea clara: cuina catalana de proximitat, sense complicacions i amb molt de gust. Amanides, platets per compartir, carns a la brasa i arrossos.||El 7vuit7 abrió en el verano de 2019 en Matadepera con una idea clara: cocina catalana de proximidad, sin complicaciones y con mucho sabor. Ensaladas, platillos para compartir, carnes a la brasa y arroces.]]</p>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 48 48"><path d="M20 4h8l9 22H11z"/><path d="M8 26h32"/><path d="M14 30h20v8q-10 2-20 0z"/><path d="M24 37c-4 0-5-3-3-6 1 2 2 1 2 0 1-2 1-4 3-5 0 3 2 4 2 6 1 3 0 5-4 5z"/></svg>
+        <h3>[[L'espai||El espacio]]</h3>
+        <p>[[La llar de foc és la protagonista de l'interior a l'hivern. A l'estiu, la terrassa.||La chimenea es la protagonista del interior en invierno. En verano, la terraza.]]</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 48 48"><path d="M6 30h36"/><path d="M8 34h32M10 38h28"/><path d="M16 26c-2-5 3-7 1-12M24 26c-2-5 3-7 1-12M32 26c-2-5 3-7 1-12"/></svg>
+        <h3>[[La brasa||La brasa]]</h3>
+        <p>[[Secret ibèric, entrecot de vaca madurada, filet i el xuletó d'un quilo. El foc fa la resta.||Secreto ibérico, entrecot de vaca madurada, solomillo y el chuletón de un kilo. El fuego hace el resto.]]</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="17" ry="7"/><path d="M7 28H3M41 28h4"/><path d="M17 26q3-3 6 0M25 25q3-3 6 0"/></svg>
+        <h3>[[Els arrossos||Los arroces]]</h3>
+        <p>[[Del senyoret, mar i muntanya, de muntanya, negre i fideuà. La paella al mig i tothom hi sucant.||Del senyoret, mar y montaña, de montaña, negro y fideuá. La paella en el centro y todos compartiendo.]]</p>
+        <p class="dishes">[[Només a migdia · mínim 2 persones||Solo a mediodía · mínimo 2 personas]]</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="9"/><circle cx="33" cy="20" r="7"/><path d="M6 38h36"/></svg>
+        <h3>[[Per compartir||Para compartir]]</h3>
+        <p>[[Les braves 7vuit7, croquetes, calamar a l'andalusa, cors de carxofa amb foie i l'amanida de burrata.||Las bravas 7vuit7, croquetas, calamar a la andaluza, corazones de alcachofa con foie y la ensalada de burrata.]]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cv{background:var(--night);color:#f2eee6}
+.cv .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.cv .lede{color:#cdc8be}
+.cv .kick{color:#d2b574}
+.cv .btn.solid{background:#f2eee6;color:var(--night);border-color:#f2eee6}
+.cv .btn.line{color:#f2eee6;border-color:rgba(242,238,230,.45)}
+.steps{display:grid;gap:0;margin-top:30px;border-top:1px solid rgba(242,238,230,.14)}
+.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid rgba(242,238,230,.14);color:#e5e0d6}
+.steps b{font:500 26px/1 var(--serif);color:#d2b574}
+.phone{justify-self:center;width:min(320px,100%);aspect-ratio:9/19.2;border-radius:46px;background:#000;padding:11px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08) inset;position:relative}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0d0f10;position:relative}
+.screen iframe{width:100%;height:100%;border:0}
+.mock{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(180deg,#2a2016 0%,#16100b 55%,#0d0f10 100%)}
+.mock .dish{background:rgba(251,250,247,.94);color:#161b1d;border-radius:22px;padding:18px}
+.mock small{font:500 12px var(--jost);color:#9a7e3e}
+.mock h4{font:500 26px/1.05 var(--serif);margin:6px 0 6px}
+.mock p{font-size:13px;color:#3a4043}
+.mock .pr{font:500 20px var(--serif);margin-top:10px}
+.mock .bar{display:flex;gap:4px;margin-bottom:auto}
+.mock .bar i{height:2px;flex:1;border-radius:2px;background:rgba(255,255,255,.3)}
+.mock .bar i:first-child{background:#fff}
+@media (max-width:860px){.cv .in{grid-template-columns:1fr}.phone{width:min(280px,80%)}}
+</style>
+<section class="band cv" id="carta">
+  <div class="in">
+    <div>
+      <span class="kick">[[La carta viva||La carta viva]]</span>
+      <h2>[[La carta, plat a plat i en moviment||La carta, plato a plato y en movimiento]]</h2>
+      <p class="lede" style="margin-top:18px">[[Escaneja el codi QR de la taula i llisca: cada plat a pantalla completa, amb la descripció, el preu, els al·lèrgens i el vi que hi recomanem. En català, castellà i anglès.||Escanea el código QR de la mesa y desliza: cada plato a pantalla completa, con la descripción, el precio, los alérgenos y el vino que recomendamos. En catalán, castellano e inglés.]]</p>
+      <div class="steps">
+        <div><b>1</b><span>[[Escaneja el QR de la taula||Escanea el QR de la mesa]]</span></div>
+        <div><b>2</b><span>[[Llisca cap amunt per passar de plat||Desliza hacia arriba para pasar de plato]]</span></div>
+        <div><b>3</b><span>[[Demana a l'equip com sempre||Pide al equipo como siempre]]</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn solid" href="{R}carta/?lang={LANG}">[[Obrir la carta||Abrir la carta]]</a>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="screen" id="screen" data-src="{R}carta/?lang={LANG}">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="dish">
+            <small>[[Les amanides||Las ensaladas]]</small>
+            <h4>[[Amanida de burrata||Ensalada de burrata]]</h4>
+            <p>[[Amb pesto, rúcula, tomàquet semisec confitat, olives Kalamata, nous i vinagreta de mel.||Con pesto, rúcula, tomate semiseco confitado, aceitunas Kalamata, nueces y vinagreta de miel.]]</p>
+            <div class="pr">15,50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.opts{display:grid;gap:14px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:22px 24px;border:1px solid var(--hair);border-radius:22px;background:var(--paper)}
+.opt h3{font-size:26px}
+.opt p{font-size:15px;color:var(--ink-2);grid-column:1}
+.opt .btn{grid-row:1/3;grid-column:2}
+@media (max-width:760px){.res .in{grid-template-columns:1fr}.opt{grid-template-columns:1fr}.opt .btn{grid-row:auto;grid-column:1;margin-top:8px}}
+</style>
+<section class="band res" id="reservar">
+  <div class="in">
+    <div>
+      <span class="kick">[[Reserves||Reservas]]</span>
+      <h2>[[Reserva la teva taula||Reserva tu mesa]]</h2>
+      <p class="lede" style="margin-top:18px">[[Per a grups i celebracions, truca'ns i t'ho preparem.||Para grupos y celebraciones, llámanos y te lo preparamos.]]</p>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <h3>Matadepera</h3>
+        <p>93 787 02 37 · 642 595 272</p>
+        <a class="btn solid" href="tel:+34937870237" data-reserva="matadepera">[[Trucar||Llamar]]</a>
+      </div>
+      <div class="opt">
+        <h3>Terrassa</h3>
+        <p>[[Reserves obertes abans de l'obertura, al gener.||Reservas abiertas antes de la apertura, en enero.]]</p>
+        <a class="btn line" href="{L}terrassa/#avisa">[[Avisa'm||Avísame]]</a>
+      </div>
+      <p class="small">[[També ens pots escriure a 7vuit7@gmail.com.||También puedes escribirnos a 7vuit7@gmail.com.]]</p>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+{
+  // Carta en directe dins el mòbil, només en pantalles grans (en mòbil, millor obrir-la a pantalla completa)
+  const sc = document.getElementById("screen");
+  if (sc && matchMedia("(min-width:900px)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const f = document.createElement("iframe");
+      f.src = sc.dataset.src; f.title = "Carta"; f.loading = "lazy";
+      f.style.opacity = 0; f.style.transition = "opacity .8s";
+      f.addEventListener("load", () => { f.style.opacity = 1; setTimeout(() => { const m = sc.querySelector(".mock"); if (m) m.remove(); }, 900); });
+      f.style.position = "absolute"; f.style.inset = 0;
+      sc.appendChild(f);
+    }, { rootMargin: "200px" });
+    io.observe(sc);
+  }
+}
+</script>
+{> footer}

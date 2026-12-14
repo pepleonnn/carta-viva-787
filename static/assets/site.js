@@ -88,15 +88,30 @@
     }));
   });
 
-  /* mapa: només es carrega Google Maps quan la persona ho demana (sense cookies de tercers abans) */
+  /* mapa de Google: es carrega sol quan la secció s'acosta a la pantalla (no pesa a la càrrega inicial) */
   $$("[data-map]").forEach(m => {
-    const b = $("[data-map-load]", m); if (!b) return;
-    b.addEventListener("click", () => {
+    const load = () => {
+      if ($("iframe", m)) return;
       const f = document.createElement("iframe");
-      f.src = m.dataset.map; f.title = m.dataset.title || "Google Maps"; f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
-      m.innerHTML = ""; m.append(f);
-    });
+      f.src = m.dataset.map; f.title = m.dataset.title || "Google Maps"; f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+      m.append(f);
+    };
+    if (!("IntersectionObserver" in window)) return load();
+    const mo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); mo.disconnect(); } }, { rootMargin: "700px 0px" });
+    mo.observe(m);
   });
+
+  /* moviment: els blocs apareixen en fer scroll i la foto de portada s'obre fins a les vores */
+  const rs = $$("main .eye, main .h2, main .lead, main .txt, main .pic, main .pend, main .chs, main .acts, main .loc-t, main .faq, main .hours, main .nap, main .news li, main form, main .g-list, main .mq").filter(el => !el.closest(".hx, .map, .rv-ph, .sum"));
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -7% 0px", threshold: .08 });
+    rs.forEach(el => { el.classList.add("r"); ro.observe(el); });
+  }
+  const grow = $("[data-grow]");
+  if (grow) {
+    const gp = () => { const r = grow.getBoundingClientRect(); grow.style.setProperty("--p", Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .85))).toFixed(3)); };
+    gp(); addEventListener("scroll", gp, { passive: true }); addEventListener("resize", gp);
+  }
 
   /* barra d'accions al mòbil: apareix quan s'ha passat la foto principal */
   const mbar = $(".mbar");

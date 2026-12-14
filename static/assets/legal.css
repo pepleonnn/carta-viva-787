@@ -5,3 +5,6 @@
 .doc p{color:var(--ink-2);margin-top:12px}
 .doc .blank{display:inline-block;min-width:12ch;border-bottom:1px dashed var(--gold);color:var(--gold);font-size:15px}
 .note{margin-top:24px;padding:16px 18px;background:var(--soft);font-size:15px;color:var(--ink)}
+.doc h3{font:500 17px var(--sans);margin-top:28px;letter-spacing:0}
+.doc-nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 15px var(--jost)}
+.doc-nav a{border-bottom:1px solid transparent}.doc-nav a:hover{border-bottom-color:currentColor}

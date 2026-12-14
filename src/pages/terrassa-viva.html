@@ -5,6 +5,8 @@ robots: noindex
 
 {> head}
 <meta name="theme-color" content="#0b0c0d">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="{R}assets/viva.css">
 </head>
 <body class="viva-pg">
@@ -20,12 +22,17 @@ robots: noindex
   <nav class="vv-tabs" id="tabs" aria-label="[[Capítols||Capítulos]]"></nav>
   <div class="vv-feed" id="feed" tabindex="-1">
     <section class="sl sl-cover" data-i="0">
-      <figure class="sl-ph pend"></figure>
-      <div class="sl-in">
-        <span class="sl-k">7vuit7 Terrassa</span>
+      <div class="cv">
+        <img class="cv-mark" src="{R}assets/img/mark.webp" alt="" width="200" height="200">
+        <span class="cv-k">7vuit7 Terrassa</span>
         <h1>[[Carta viva||Carta viva]]</h1>
-        <p class="sl-d">[[Carta prevista per a l'obertura. Pot variar.||Carta prevista para la apertura. Puede variar.]]</p>
-        <button class="sl-start" type="button" data-go="1">[[Començar||Empezar]]</button><br><span class="sl-hint" aria-hidden="true">[[Llisca cap amunt||Desliza hacia arriba]]</span>
+        <p class="cv-d">[[Carta prevista per a l'obertura. Pot variar.||Carta prevista para la apertura. Puede variar.]]</p>
+        <div class="cv-langs" role="group" aria-label="Idioma">
+          <button type="button" data-vlang="ca" data-go="1" lang="ca">Català</button>
+          <button type="button" data-vlang="es" data-go="1" lang="es">Castellano</button>
+          <button type="button" data-vlang="en" data-go="1" lang="en">English</button>
+        </div>
+        <span class="cv-hint" aria-hidden="true">[[Tria idioma i llisca cap amunt||Elige idioma y desliza hacia arriba]]</span>
       </div>
     </section>
   </div>

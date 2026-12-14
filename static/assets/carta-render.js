@@ -6,7 +6,7 @@
     es: { perPerson: "por persona", unit: "unidad", pairing: "Para acompañar", contains: "Contiene", house: "Plato de la casa" },
     en: { perPerson: "per person", unit: "each", pairing: "To pair", contains: "Contains", house: "House dish" }
   };
-  const PH = { classics: "gambes", arrossos: "arros" };
+  const PH = { arrossos: "arros" };
   const FLAME = '<svg class="sig" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 15c-3.4 0-4.6-2.3-3.3-4.8.6 1.2 1.4 1.3 1.6.6.4-1.9.9-3.4 2.3-4.6-.3 1.9.8 2.6 1.7 3.8 1.2 1.6 1.4 5-2.3 5z"/></svg>';
 
   function render(MENU, AL, lang, opts) {

@@ -88,6 +88,37 @@
     }));
   });
 
+  /* mapa: només es carrega Google Maps quan la persona ho demana (sense cookies de tercers abans) */
+  $$("[data-map]").forEach(m => {
+    const b = $("[data-map-load]", m); if (!b) return;
+    b.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = m.dataset.map; f.title = m.dataset.title || "Google Maps"; f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+      m.innerHTML = ""; m.append(f);
+    });
+  });
+
+  /* barra d'accions al mòbil: apareix quan s'ha passat la foto principal */
+  const mbar = $(".mbar");
+  if (mbar) {
+    body.classList.add("has-mbar");
+    const tg = () => mbar.classList.toggle("on", scrollY > innerHeight * .6);
+    tg(); addEventListener("scroll", tg, { passive: true });
+  }
+
+  /* formularis de sol·licitud (grups): preparen el missatge i l'envien per WhatsApp o email.
+     Quan hi hagi un servei de formularis, posa'n l'URL a data-endpoint i s'enviarà directament. */
+  $$("form[data-req]").forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const lines = [f.dataset.intro];
+    $$("[name]", f).forEach(el => { if (el.type === "checkbox" || !el.value.trim()) return; lines.push(`${el.dataset.l || el.name}: ${el.value.trim()}`); });
+    const txt = lines.join("\n"), sum = $(".sum", f);
+    $("[data-wa]", sum).href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(txt)}`;
+    $("[data-mail]", sum).href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(txt)}`;
+    sum.hidden = false; sum.focus();
+  }));
+
   /* formulari d'avís (Terrassa). Per connectar-lo, posa l'URL del servei a data-endpoint */
   $$("form[data-optin]").forEach(f => f.addEventListener("submit", e => {
     e.preventDefault();

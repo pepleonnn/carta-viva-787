@@ -31,3 +31,11 @@
 .optin form{display:grid;gap:22px}
 .optin .btn{justify-self:start}
 @media (max-width:860px){.optin{grid-template-columns:1fr}}
+
+.info{border-top:0}
+#horari{border-top:1px solid var(--line)}
+.nap{font-style:normal;color:var(--ink-2);margin-top:20px;line-height:1.9}
+.nap a{border-bottom:1px solid var(--line)}
+.res{border-top:1px solid var(--line);padding:clamp(64px,8vw,120px) 0}
+.res-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
+.hero.kb>.pic img{object-position:50% 42%}

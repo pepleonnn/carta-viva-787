@@ -25,7 +25,8 @@ except ImportError:
 
 DOMAIN = "https://www.787matadepera.cat"   # canvia-ho quan es decideixi el domini definitiu
 ROOT = pathlib.Path(__file__).parent
-import os
+import os, datetime
+TODAY = datetime.date.today().isoformat()
 PREVIEW = os.environ.get("PREVIEW") == "1"   # vista prèvia a Claude: enllaços amb index.html explícit
 SRC, DIST = ROOT / "src", ROOT / ("dist-preview" if PREVIEW else "dist")
 LANGS = {"ca": "", "es": "es/"}
@@ -49,6 +50,23 @@ def carta_html(lang, R):
         _carta_cache[key] = json.loads(out)
     return _carta_cache[key]
 
+PHOTOS = {"exterior": ([640, 1200, 1920], 3 / 4), "entrada": ([640, 1200, 1920], 3 / 4),
+          "arros": ([640, 1200, 1920], 3 / 4), "llar": ([640, 1200, 1800], 4 / 3)}
+def photo(m):
+    """{ph:nom|sizes|alt|hero}  ->  <picture> responsiu (WebP + JPEG de reserva)"""
+    name, sizes, alt, *mode = m.group(1).split("|")
+    ws, r = PHOTOS[name]
+    hero = bool(mode and mode[0] == "hero")
+    ss = lambda ext: ", ".join(f"{{R}}assets/photos/{name}-{w}.{ext} {w}w" for w in ws)
+    attrs = 'fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
+    return (f'<picture><source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
+            f'<img src="{{R}}assets/photos/{name}-1200.jpg" srcset="{ss("jpg")}" sizes="{sizes}" alt="{alt}" width="1200" height="{round(1200 * r)}" {attrs}></picture>')
+def preload(m):
+    name, sizes = m.group(1).split("|")
+    ws, _ = PHOTOS[name]
+    ss = ", ".join(f"{{R}}assets/photos/{name}-{w}.webp {w}w" for w in ws)
+    return f'<link rel="preload" as="image" type="image/webp" imagesrcset="{ss}" imagesizes="{sizes}" fetchpriority="high">'
+
 def build():
     if DIST.exists(): shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST)
@@ -60,14 +78,17 @@ def build():
         pages.append((meta, body))
     sitemap = []
     for meta, body in pages:
-        path = meta.get("path", "")
+        paths = {"ca": meta.get("path", ""), "es": meta.get("path_es", meta.get("path", ""))}
+        is404 = meta.get("file") == "404.html"
         for lang, pre in LANGS.items():
+            if is404 and lang != "ca": continue
+            path = paths[lang]
             out_rel = pre + path
             depth = out_rel.count("/")
-            R = rel(depth)
+            R = "/" if is404 else rel(depth)
             L = R + pre if pre else R
             other = "es" if lang == "ca" else "ca"
-            ALT = R + LANGS[other] + path if (LANGS[other] + path) else R
+            ALT = R + LANGS[other] + paths[other] if (LANGS[other] + paths[other]) else R
             html = body
             for _ in range(2):
                 html = re.sub(r"\{> (\w+)\}", lambda m: partials[m.group(1)], html)
@@ -76,7 +97,7 @@ def build():
             url = DOMAIN + "/" + out_rel
             if meta.get("redirect"):
                 html = html.replace("{TO}", meta["redirect"])
-            alt_url = {k: DOMAIN + "/" + v + path for k, v in LANGS.items()}
+            alt_url = {k: DOMAIN + "/" + v + paths[k] for k, v in LANGS.items()}
             seo = "\n".join([
                 f'<link rel="canonical" href="{url}">',
                 f'<link rel="alternate" hreflang="ca" href="{alt_url["ca"]}">',
@@ -94,20 +115,22 @@ def build():
             if meta.get("robots"):
                 html = html.replace("<title>", f'<meta name="robots" content="{meta["robots"]}">\n<title>', 1)
             html = pick(html, lang)
+            html = re.sub(r"\{ph:(.*?)\}", photo, html, flags=re.S)
+            html = re.sub(r"\{preload:(.*?)\}", preload, html)
             if "{CARTA}" in html:
                 ch, nv = carta_html(lang, R)
                 html = html.replace("{CARTA}", ch).replace("{CNAV}", nv)
             SELF = R + out_rel if out_rel else R
             html = (html.replace("{SELF}", SELF).replace("{R}", R).replace("{L}", L).replace("{ALT}", ALT)
                         .replace("{LANG}", lang).replace("{DOMAIN}", DOMAIN))
-            dest = DIST / out_rel / "index.html"
+            dest = DIST / "404.html" if is404 else DIST / out_rel / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(html)
             if meta.get("sitemap", "yes") == "yes" and not meta.get("robots"):
                 sitemap.append(url)
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sitemap) + "</urlset>\n")
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in sitemap) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     (DIST / ".nojekyll").write_text("")
     # CSS en línia: cap full d'estil bloquejant (la pàgina pinta amb la primera resposta)
@@ -118,15 +141,16 @@ def build():
             if href.endswith("fonts.css"):
                 css = fonts_css.replace("url(fonts/", f"url({prefix}assets/fonts/")
             elif href.endswith(".css") and "/assets/" in "/" + href:
-                css = (DIST / html_dir / href).resolve().read_text().replace("url(img/", f"url({prefix}assets/img/")
+                css = ((DIST / href.lstrip("/")) if href.startswith("/") else (DIST / html_dir / href)).resolve().read_text().replace("url(img/", f"url({prefix}assets/img/")
             else:
                 css = (m.group(1) and (DIST / html_dir / href).resolve().read_text())
             return f"<style>{css}</style>"
         return re.sub(r'<link rel="stylesheet" href="([^"]+)">', rep, html)
-    for f in DIST.rglob("index.html"):
+    for f in list(DIST.rglob("index.html")) + [DIST / "404.html"]:
+        if not f.exists(): continue
         html_dir = f.parent.relative_to(DIST)
         depth = len(html_dir.parts)
-        prefix = "../" * depth if depth else "./"
+        prefix = "/" if f.name == "404.html" else ("../" * depth if depth else "./")
         f.write_text(inline(f.read_text(), prefix))
     if PREVIEW:
         def fixu(m):

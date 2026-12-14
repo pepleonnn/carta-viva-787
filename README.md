@@ -5,17 +5,24 @@ Web estàtica de marca amb dos locals i la carta viva integrada. Català a l'arr
 ## Estructura publicada
 
 ```
-/                          portada de marca: cuina, els dos locals, imprescindibles, l'espai, carta viva, reserves
-/matadepera/               pàgina del local (la que va a Google Business Profile): foto, info, carta, galeria, horari, FAQ
-/matadepera/carta/         carta per capítols (HTML estàtic indexable + fitxa de cada plat, filtre d'al·lèrgens, CA/ES/EN)
-/matadepera/carta-viva/    carta en vídeo a pantalla completa  ->  URL del QR dinàmic de les taules de Matadepera
-/terrassa/ ...             el mateix per a Terrassa (pre-obertura)
+/                          portada: què és, tria de restaurant, cuina, espai, carta viva, grups, reserva
+/matadepera/               pàgina del restaurant (la que s'enllaça a la fitxa de Google): foto, dades, carta, local, horari, adreça i mapa, FAQ
+/matadepera/carta/         carta per capítols (HTML indexable, fitxa de cada plat, al·lèrgens, CA/ES/EN)
+/matadepera/carta-viva/    carta en vídeo a pantalla completa  ->  URL del QR dinàmic de Matadepera (#id-del-plat obre un plat concret)
+/terrassa/ ...             el mateix per a Terrassa (pre-obertura): llista d'avís, carta, local, lloc per a l'horari, l'adreça i el mapa
 /terrassa/carta-viva/      URL del QR dinàmic de Terrassa
-/reservar/                 sol·licitud de reserva (WhatsApp, email o telèfon) fins que hi hagi sistema de reserves
-/legal/                    avís legal, privacitat i cookies (plantilla)
-/carta/                    redirigeix a /matadepera/carta/
+/reservar/                 sol·licitud de reserva (WhatsApp, email o telèfon) fins que hi hagi app de reserves
+/grups/  (/es/grupos/)     menús de grup i formulari de sol·licitud
+/legal/                    avís legal, privacitat i cookies (plantilla, falta la raó social)
+/404.html                  pàgina d'error
+/carta/ i /la-carta-i-menús/   redirigeixen a /matadepera/carta/ (la segona és l'URL antiga de Wix)
 /es/...                    tot en castellà
 ```
+
+Formularis: reserva (/reservar/), grups (/grups/) i avís d'obertura (/terrassa/#avisa). Els dos primers preparen el
+missatge i l'envien per WhatsApp o email; el tercer necessita un servei de correu (data-endpoint).
+Mapes: bloc `.map` a cada pàgina de restaurant; Google Maps només es carrega quan la persona prem "Veure el mapa".
+Fotos: `{ph:nom|sizes|alt}` a les plantilles; originals a photos-src/ (del web actual, 2538 px).
 
 ## Editar i generar
 
@@ -36,8 +43,8 @@ fonts pròpies amb preload. Lighthouse (mòbil, local): rendiment 95-99, SEO 100
 
 ## Fotos
 
-assets/photos/ són retalls de les fotos del web actual (Wix). Quan el restaurant passi els originals, es poden
-regenerar a més resolució.
+photos-src/ té les quatre fotos del web actual (Wix) a 2538 px. Falten: façana i sala de Terrassa, la brasa,
+la taula parada i quatre o cinc plats de la casa.
 
 ## Pendent abans de publicar
 

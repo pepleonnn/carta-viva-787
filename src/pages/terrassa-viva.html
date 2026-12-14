@@ -16,6 +16,7 @@ robots: noindex
       <a class="vv-carta" href="{L}terrassa/carta/" id="toCarta">[[La carta||La carta]]</a>
     </div>
   </header>
+  <div class="vv-prog" aria-hidden="true"><i id="prog"></i></div>
   <nav class="vv-tabs" id="tabs" aria-label="[[Capítols||Capítulos]]"></nav>
   <div class="vv-feed" id="feed" tabindex="-1">
     <section class="sl sl-cover" data-i="0">
@@ -24,10 +25,11 @@ robots: noindex
         <span class="sl-k">7vuit7 Terrassa</span>
         <h1>[[Carta viva||Carta viva]]</h1>
         <p class="sl-d">[[Carta prevista per a l'obertura. Pot variar.||Carta prevista para la apertura. Puede variar.]]</p>
-        <span class="sl-hint" aria-hidden="true">[[Llisca cap amunt||Desliza hacia arriba]]</span>
+        <button class="sl-start" type="button" data-go="1">[[Començar||Empezar]]</button><br><span class="sl-hint" aria-hidden="true">[[Llisca cap amunt||Desliza hacia arriba]]</span>
       </div>
     </section>
   </div>
+  <div class="vv-nav"><button type="button" data-go="-1" aria-label="[[Plat anterior||Plato anterior]]"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" data-go="1" aria-label="[[Plat següent||Plato siguiente]]"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
   <span class="vv-count" id="count" aria-live="polite"></span>
   <template id="endTpl">
     <section class="sl sl-end">

@@ -50,3 +50,27 @@ html:has(.viva-pg){height:100%;background:#0b0c0d}
 .vv-count{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:20;font:300 13px var(--jost);color:rgba(255,255,255,.7)}
 .vv.at-cover .vv-count,.vv.at-end .vv-count{opacity:0}
 @media (min-width:900px){.sl-in{max-width:760px}}
+
+/* millores: progrés, detall plegat, fotos de capítol, vídeo propi i navegació d'escriptori */
+.vv-prog{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:21;height:2px;background:rgba(255,255,255,.16)}
+.vv-prog i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sl-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:vkb 22s ease-in-out infinite alternate}
+.sl-m.has-ph::before{display:none}
+@keyframes vkb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+.sl-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.sl-m video.on{opacity:1}
+.sl-b{display:flex;gap:8px;margin-top:18px}
+.sl-b button{min-height:40px;padding:0 16px;border-radius:99px;font:400 14px var(--jost);color:#fff;border:1px solid rgba(255,255,255,.38);background:rgba(0,0,0,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sl-b button[aria-expanded=true]{background:#fff;color:#111314;border-color:#fff}
+.sl-x{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);max-width:44ch}
+.sl-x .sl-a:first-child,.sl-x .sl-o:first-child{margin-top:0}
+.sl.open::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 22%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.9) 100%)}
+.sl-in{padding-right:72px}
+.sl-start{margin-top:34px;min-height:52px;padding:0 28px;border-radius:99px;background:#fff;color:#111314;font:500 15px var(--sans)}
+.sl-cover .sl-hint{margin-top:26px}
+.vv-nav{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:20;display:none;gap:10px;flex-direction:column}
+.vv-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.25);display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vv-nav svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.5}
+@media (min-width:900px) and (hover:hover){.vv-nav{display:flex}}
+.vv.at-end .vv-nav button:last-child,.vv.at-cover .vv-nav button:first-child{opacity:.3}
+@media (prefers-reduced-motion:reduce){.sl-m img{animation:none}}

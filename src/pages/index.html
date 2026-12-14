@@ -1,13 +1,16 @@
 path:
-title: [[7vuit7 · Cuina catalana de brasa i arrossos · Matadepera i Terrassa||7vuit7 · Cocina catalana de brasa y arroces · Matadepera y Terrassa]]
-desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos per compartir i llar de foc. A Matadepera des del 2019 i a Terrassa a partir del gener de 2027.||Restaurante de cocina catalana de proximidad: carnes a la brasa, arroces para compartir y chimenea. En Matadepera desde 2019 y en Terrassa a partir de enero de 2027.]]
+title: [[7vuit7 · Restaurant de brasa i arrossos a Matadepera i Terrassa||7vuit7 · Restaurante de brasa y arroces en Matadepera y Terrassa]]
+desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos per compartir i llar de foc. A Matadepera des del 2019 i a Terrassa a partir del gener de 2027. Carta, horari i reserves.||Restaurante de cocina catalana de proximidad: carnes a la brasa, arroces para compartir y chimenea. En Matadepera desde 2019 y en Terrassa a partir de enero de 2027. Carta, horario y reservas.]]
 body: over
 
 {> head}
-<link rel="preload" as="image" type="image/webp" imagesrcset="{R}assets/photos/arros-640.webp 640w, {R}assets/photos/arros-1200.webp 1206w" imagesizes="100vw" fetchpriority="high">
+{preload:exterior|100vw}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"7vuit7","url":"{DOMAIN}/","logo":"{DOMAIN}/assets/img/icon-512.png","sameAs":["https://www.instagram.com/7vuit7/"],
- "subOrganization":[{"@id":"{DOMAIN}/matadepera/#restaurant"},{"@id":"{DOMAIN}/terrassa/#restaurant"}]}
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"{DOMAIN}/#org","name":"7vuit7","url":"{DOMAIN}/","logo":"{DOMAIN}/assets/img/icon-512.png","email":"7vuit7@gmail.com","sameAs":["https://www.instagram.com/7vuit7/"],
+ "subOrganization":[{"@id":"{DOMAIN}/matadepera/#restaurant"},{"@id":"{DOMAIN}/terrassa/#restaurant"}]},
+{"@type":"WebSite","@id":"{DOMAIN}/#web","url":"{DOMAIN}/","name":"7vuit7","inLanguage":["ca","es"],"publisher":{"@id":"{DOMAIN}/#org"}}
+]}
 </script>
 <link rel="stylesheet" href="{R}assets/home.css">
 </head>
@@ -15,12 +18,12 @@ body: over
 {> header}
 <main id="main">
 
-<section class="hero" aria-labelledby="h1">
-  <figure class="pic"><picture><source type="image/webp" srcset="{R}assets/photos/arros-640.webp 640w, {R}assets/photos/arros-1200.webp 1206w" sizes="100vw"><img src="{R}assets/photos/arros-1200.jpg" alt="[[Un dels arrossos de la casa, a la paella||Uno de los arroces de la casa, en la paella]]" width="1206" height="900" fetchpriority="high" decoding="async"></picture></figure>
+<!-- 1 · Què és i què s'hi pot fer: cuina, reservar, carta -->
+<section class="hero kb hero-home" aria-labelledby="h1">
+  <figure class="pic">{ph:exterior|100vw|[[El rètol del 7vuit7 i la terrassa del restaurant a Matadepera||El rótulo del 7vuit7 y la terraza del restaurante en Matadepera]]|hero}</figure>
   <div class="hero-in">
     <div>
-      <span class="eye rise">Matadepera · Terrassa</span>
-      <h1 id="h1" class="rise d1">[[Brasa, arrossos i <em>cuina catalana</em>||Brasa, arroces y <em>cocina catalana</em>]]</h1>
+      <h1 id="h1" class="rise d1"><span class="h1-k">[[Restaurant · Matadepera i Terrassa||Restaurante · Matadepera y Terrassa]]</span>[[Brasa, arrossos i <em>cuina catalana</em>||Brasa, arroces y <em>cocina catalana</em>]]</h1>
       <p class="rise d2">[[Producte de proximitat cuinat al foc i en paella, per compartir al centre de la taula.||Producto de proximidad cocinado al fuego y en paella, para compartir en el centro de la mesa.]]</p>
       <div class="acts rise d3">
         <a class="btn w" href="{L}reservar/">[[Reservar taula||Reservar mesa]]</a>
@@ -34,33 +37,22 @@ body: over
   </div>
 </section>
 
-<section class="sec wrap intro" aria-labelledby="hIntro">
-  <span class="eye">[[La casa||La casa]]</span>
-  <div class="intro-g">
-    <h2 id="hIntro" class="lead">[[Una cuina de foc lent i taula llarga. Producte català, la brasa com a ofici i arrossos que es comparteixen.||Una cocina de fuego lento y mesa larga. Producto catalán, la brasa como oficio y arroces que se comparten.]]</h2>
-    <div>
-      <p class="txt">[[El 7vuit7 va obrir l'estiu del 2019 a Matadepera, al peu de Sant Llorenç del Munt. Amanides fresques, platets per compartir, carns de vaca madurada i ibèric a la brasa, i els arrossos de migdia, fets al moment.||El 7vuit7 abrió en el verano de 2019 en Matadepera, a los pies de Sant Llorenç del Munt. Ensaladas frescas, platillos para compartir, carnes de vaca madurada e ibérico a la brasa, y los arroces de mediodía, hechos al momento.]]</p>
-      <p class="txt">[[Al gener obrim la segona casa, a Terrassa: la mateixa cuina, la mateixa manera de rebre.||En enero abrimos la segunda casa, en Terrassa: la misma cocina, la misma forma de recibir.]]</p>
-      <a class="lnk" href="{L}matadepera/carta/" style="margin-top:28px">[[Descobrir la carta||Descubrir la carta]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
+<!-- 2 · Tria la casa: és la feina principal de la portada -->
 <section class="sec locs" aria-labelledby="hLocs">
   <div class="wrap">
-    <span class="eye">[[Els locals||Los locales]]</span>
+    <span class="eye">[[Els restaurants||Los restaurantes]]</span>
     <h2 id="hLocs" class="h2">[[Dues cases, una cuina||Dos casas, una cocina]]</h2>
     <div class="locs-g">
       <article class="loc">
         <a href="{L}matadepera/" class="loc-ph" aria-label="7vuit7 Matadepera">
-          <figure class="pic"><picture><source type="image/webp" srcset="{R}assets/photos/llar-640.webp 640w, {R}assets/photos/llar-1200.webp 1206w" sizes="(min-width:860px) 46vw, 100vw"><img src="{R}assets/photos/llar-1200.jpg" alt="[[La sala del 7vuit7 Matadepera, amb la llar de foc al centre||La sala del 7vuit7 Matadepera, con la chimenea en el centro]]" width="1206" height="902" loading="lazy" decoding="async"></picture></figure>
+          <figure class="pic">{ph:llar|(min-width:760px) 46vw, 100vw|[[La sala del 7vuit7 Matadepera, amb la llar de foc al centre||La sala del 7vuit7 Matadepera, con la chimenea en el centro]]}</figure>
         </a>
         <div class="loc-t">
           <h3><a href="{L}matadepera/">Matadepera</a></h3>
-          <p>C/ Sant Llorenç, 91 · 93 787 02 37</p>
+          <p>C/ Sant Llorenç, 91 · <a href="tel:+34937870237">93 787 02 37</a></p>
           <p class="live" data-live="matadepera"><i></i></p>
           <div class="loc-l">
-            <a class="lnk" href="{L}matadepera/">[[El local||El local]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="lnk" href="{L}matadepera/">[[Veure el restaurant||Ver el restaurante]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a href="{L}matadepera/carta/">[[La carta||La carta]]</a>
             <a href="{L}reservar/">[[Reservar||Reservar]]</a>
           </div>
@@ -75,7 +67,7 @@ body: over
           <p>[[Obertura al gener de 2027||Apertura en enero de 2027]]</p>
           <p class="sm">[[Adreça i horari, molt aviat.||Dirección y horario, muy pronto.]]</p>
           <div class="loc-l">
-            <a class="lnk" href="{L}terrassa/">[[El local||El local]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="lnk" href="{L}terrassa/">[[Veure el restaurant||Ver el restaurante]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a href="{L}terrassa/#avisa">[[Avisa'm de l'obertura||Avísame de la apertura]]</a>
           </div>
         </div>
@@ -84,46 +76,62 @@ body: over
   </div>
 </section>
 
-<section class="sec cuina" aria-labelledby="hCuina" data-gal>
-  <div class="wrap gal-h">
-    <div><span class="eye">[[La cuina||La cocina]]</span><h2 id="hCuina" class="h2">[[Els imprescindibles||Los imprescindibles]]</h2></div>
-    <div class="arr"><button data-dir="-1" aria-label="[[Anterior||Anterior]]"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-dir="1" aria-label="[[Següent||Siguiente]]"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<!-- 3 · La cuina: què s'hi menja -->
+<section class="cuina2" aria-labelledby="hCuina">
+  <figure class="pic c-ph">{ph:arros|(min-width:860px) 50vw, 100vw|[[Un dels arrossos de la casa, a la paella||Uno de los arroces de la casa, en la paella]]}</figure>
+  <div class="c-t">
+    <span class="eye">[[La cuina||La cocina]]</span>
+    <h2 id="hCuina" class="h2">[[Del foc a la taula||Del fuego a la mesa]]</h2>
+    <p class="txt">[[Amanides, platets per compartir, carns de vaca madurada i ibèric a la brasa, peix i els arrossos de migdia, fets al moment. Producte català i de proximitat.||Ensaladas, platillos para compartir, carnes de vaca madurada e ibérico a la brasa, pescado y los arroces de mediodía, hechos al momento. Producto catalán y de proximidad.]]</p>
+    <ol class="chs">
+      <li><a href="{L}matadepera/carta/#c-classics">[[Els clàssics del 7vuit7||Los clásicos del 7vuit7]]</a></li>
+      <li><a href="{L}matadepera/carta/#c-carns">[[Les carns a la brasa||Las carnes a la brasa]]</a></li>
+      <li><a href="{L}matadepera/carta/#c-arrossos">[[Els arrossos||Los arroces]]</a></li>
+      <li><a href="{L}matadepera/carta/">[[Tota la carta||Toda la carta]]</a></li>
+    </ol>
   </div>
-  <div class="gal">
-    <figure class="dish"><div class="pic"><picture><source type="image/webp" srcset="{R}assets/photos/gambes-640.webp 640w, {R}assets/photos/gambes-1200.webp 1200w" sizes="(min-width:640px) 460px, 80vw"><img src="{R}assets/photos/gambes-640.jpg" alt="[[Gambes||Gambas]]" width="640" height="669" loading="lazy" decoding="async"></picture></div><figcaption><b>[[Producte de mar||Producto de mar]]</b><span>[[Del mercat, segons temporada||Del mercado, según temporada]]</span></figcaption></figure>
-    <figure class="dish"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption><b>[[Arròs del senyoret||Arroz del senyoret]]</b><span>[[Sípia, musclos i gamba vermella||Sepia, mejillones y gamba roja]]</span></figcaption></figure>
-    <figure class="dish"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption><b>[[Xuletó a la brasa||Chuletón a la brasa]]</b><span>[[Vaca premium, un quilo, per compartir||Vaca premium, un kilo, para compartir]]</span></figcaption></figure>
-    <figure class="dish"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption><b>[[L'steak tàrtar del 7vuit7||El steak tartar del 7vuit7]]</b><span>[[Tallat a mà, amb un toc de picant||Cortado a cuchillo, con un toque picante]]</span></figcaption></figure>
-    <figure class="dish"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption><b>[[Les braves del 7vuit7||Las bravas del 7vuit7]]</b><span>[[Patates a dues coccions||Patatas a dos cocciones]]</span></figcaption></figure>
-  </div>
-  <div class="wrap"><a class="lnk" href="{L}matadepera/carta/" style="margin-top:44px">[[Veure tota la carta||Ver toda la carta]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
 </section>
 
+<!-- 4 · L'espai: com és -->
 <section class="espai" aria-labelledby="hEspai">
-  <figure class="pic e1"><picture><source type="image/webp" srcset="{R}assets/photos/terrassa-640.webp 640w, {R}assets/photos/terrassa-1200.webp 1206w" sizes="(min-width:860px) 62vw, 100vw"><img src="{R}assets/photos/terrassa-1200.jpg" alt="[[La terrassa del 7vuit7 Matadepera||La terraza del 7vuit7 Matadepera]]" width="1206" height="904" loading="lazy" decoding="async"></picture></figure>
   <div class="e-t">
     <span class="eye">[[L'espai||El espacio]]</span>
     <h2 id="hEspai" class="h2">[[La terrassa a l'estiu, el foc a l'hivern||La terraza en verano, el fuego en invierno]]</h2>
-    <p class="txt">[[Una sala que gira al voltant de la llar de foc i una terrassa per als migdies llargs i les nits d'estiu.||Una sala que gira alrededor de la chimenea y una terraza para los mediodías largos y las noches de verano.]]</p>
+    <p class="txt">[[A Matadepera, una sala que gira al voltant de la llar de foc i una terrassa per als migdies llargs i les nits d'estiu.||En Matadepera, una sala que gira alrededor de la chimenea y una terraza para los mediodías largos y las noches de verano.]]</p>
     <a class="lnk" href="{L}matadepera/#local" style="margin-top:28px">[[Veure el local||Ver el local]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   </div>
+  <figure class="pic e1">{ph:entrada|(min-width:860px) 60vw, 100vw|[[Una taula del 7vuit7 Matadepera, amb el logotip a la vidriera||Una mesa del 7vuit7 Matadepera, con el logotipo en la cristalera]]}</figure>
 </section>
 
+<!-- 5 · Carta viva -->
 <section class="sec wrap viva" aria-labelledby="hViva">
   <div class="viva-t">
     <span class="eye">[[Carta viva||Carta viva]]</span>
     <h2 id="hViva" class="h2">[[Cada plat, en moviment||Cada plato, en movimiento]]</h2>
-    <p class="txt">[[A cada taula, un codi QR obre la carta en vídeo: llisques i veus el plat abans de demanar-lo, amb els al·lèrgens i el vi que hi recomanem.||En cada mesa, un código QR abre la carta en vídeo: deslizas y ves el plato antes de pedirlo, con los alérgenos y el vino que recomendamos.]]</p>
+    <p class="txt">[[La carta en vídeo: llisques i veus el plat abans de demanar-lo, amb els al·lèrgens i el vi que hi recomanem.||La carta en vídeo: deslizas y ves el plato antes de pedirlo, con los alérgenos y el vino que recomendamos.]]</p>
     <div class="acts">
       <a class="btn" href="{L}matadepera/carta-viva/">[[Carta viva · Matadepera||Carta viva · Matadepera]]</a>
       <a class="btn o" href="{L}terrassa/carta-viva/">[[Carta viva · Terrassa||Carta viva · Terrassa]]</a>
     </div>
   </div>
   <a class="phone" href="{L}matadepera/carta-viva/" aria-label="[[Obrir la carta viva||Abrir la carta viva]]">
-    <span class="scr"><span class="scr-c"><small>[[Els clàssics del 7vuit7||Los clásicos del 7vuit7]]</small><b>[[L'steak tàrtar del 7vuit7||El steak tartar del 7vuit7]]</b><em>[[Tallat a mà, amb un toc de picant.||Cortado a cuchillo, con un toque picante.]]</em><i>18,00</i></span></span>
+    <span class="scr"><img src="{R}assets/photos/arros-640.jpg" alt="" width="640" height="480" loading="lazy" decoding="async"><span class="scr-c"><small>[[Els arrossos||Los arroces]]</small><b>[[Arròs de la casa, a la paella||Arroz de la casa, en la paella]]</b><em>[[Només migdies. Mínim dues persones.||Solo mediodías. Mínimo dos personas.]]</em></span></span>
   </a>
 </section>
 
+<!-- 6 · Grups -->
+<section class="band" aria-labelledby="hGrups">
+  <div class="wrap band-in">
+    <div>
+      <span class="eye">[[Grups i celebracions||Grupos y celebraciones]]</span>
+      <h2 id="hGrups" class="h2">[[Una taula llarga per a tothom||Una mesa larga para todos]]</h2>
+      <p class="txt">[[Aniversaris, sopars d'empresa i trobades familiars, amb menús de grup a partir de vuit persones.||Cumpleaños, cenas de empresa y reuniones familiares, con menús de grupo a partir de ocho personas.]]</p>
+    </div>
+    <div class="acts" style="margin-top:0"><a class="btn o" href="{L}[[grups||grupos]]/">[[Menús de grup||Menús de grupo]]</a></div>
+  </div>
+</section>
+
+<!-- 7 · Reserva -->
 <section class="res" aria-labelledby="hRes">
   <div class="wrap res-in">
     <h2 id="hRes" class="h2">[[Reserva la teva taula||Reserva tu mesa]]</h2>

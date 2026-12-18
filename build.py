@@ -56,15 +56,19 @@ def carta_html(lang, R):
 
 PHOTOS = {"exterior": ([640, 1200, 1920], 3 / 4), "entrada": ([640, 1200, 1920], 3 / 4),
           "arros": ([640, 1200, 1920], 3 / 4), "llar": ([640, 1200, 1800], 4 / 3)}
+# imatges de referència (Unsplash, llicència lliure): s'han de substituir per fotos pròpies del restaurant
+for _n in ("brasa", "foc", "platets", "classics", "postres", "grups", "sala", "raco"):
+    PHOTOS["ref-" + _n] = ([640], 853 / 640)
 def photo(m):
     """{ph:nom|sizes|alt|hero}  ->  <picture> responsiu (WebP + JPEG de reserva)"""
     name, sizes, alt, *mode = m.group(1).split("|")
     ws, r = PHOTOS[name]
     hero = bool(mode and mode[0] == "hero")
+    dw = 1200 if 1200 in ws else ws[-1]
     ss = lambda ext: ", ".join(f"{{R}}assets/photos/{name}-{w}.{ext} {w}w" for w in ws)
     attrs = 'fetchpriority="high" decoding="async"' if hero else 'loading="lazy" decoding="async"'
     return (f'<picture><source type="image/webp" srcset="{ss("webp")}" sizes="{sizes}">'
-            f'<img src="{{R}}assets/photos/{name}-1200.jpg" srcset="{ss("jpg")}" sizes="{sizes}" alt="{alt}" width="1200" height="{round(1200 * r)}" {attrs}></picture>')
+            f'<img src="{{R}}assets/photos/{name}-{dw}.jpg" srcset="{ss("jpg")}" sizes="{sizes}" alt="{alt}" width="{dw}" height="{round(dw * r)}" {attrs}></picture>')
 def preload(m):
     name, sizes = m.group(1).split("|")
     ws, _ = PHOTOS[name]

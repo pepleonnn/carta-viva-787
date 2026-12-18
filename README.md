@@ -63,3 +63,8 @@ DOMAIN=https://pepleonnn.github.io/carta-viva-787 BASE=/carta-viva-787/ DEMO=1 p
 
 El contingut de `dist/` es publica a la branca `main` del repositori `carta-viva-787`; el codi font, a la branca `source`.
 `DEMO=1` posa `noindex` a totes les pàgines perquè la demo no competeixi a Google amb el domini real.
+
+## Capa v5 (desembre 2026)
+
+Disseny nou inspirat en webs de grans espais gastronòmics: foto a tota pantalla, titulars en majúscules, targetes altes, línia del dia i peu fosc. Estils a `static/assets/v5.css`.
+Les fotos `ref-*` de `static/assets/photos/` són **imatges de referència** d'Unsplash (llicència lliure) i surten marcades al web com a «Imatge de referència»: s'han de substituir per fotos pròpies abans de publicar al domini real.

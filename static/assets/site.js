@@ -6,7 +6,7 @@
   /* capçalera: transparent sobre la foto, blanca en fer scroll */
   const hd = $("#hd"), body = document.body;
   if (hd && body.classList.contains("over")) {
-    const hero = $(".hero");
+    const hero = $(".hero, .nh");
     const set = () => hd.classList.toggle("sol", !hero || hero.getBoundingClientRect().bottom < 80);
     set(); addEventListener("scroll", set, { passive: true });
   }
@@ -102,11 +102,28 @@
   });
 
   /* moviment: els blocs apareixen en fer scroll i la foto de portada s'obre fins a les vores */
-  const rs = $$("main .eye, main .h2, main .lead, main .txt, main .pic, main .pend, main .chs, main .acts, main .loc-t, main .faq, main .hours, main .nap, main .news li, main form, main .g-list, main .mq").filter(el => !el.closest(".hx, .map, .rv-ph, .sum"));
+  const rs = $$("main .eye, main .h2, main .lead, main .txt, main .pic, main .pend, main .chs, main .acts, main .loc-t, main .faq, main .hours, main .nap, main .news li, main form, main .g-list, main .mq, main .nd, main .np, main .ni-p, main .nc-l, main .nrow, main .npress li, main .ninfo a, main .nrows, main .nev-l, main .nfacts, main .ntog").filter(el => !el.closest(".hx, .map, .rv-ph, .sum, .nh, .nban, .nev-ph") && !(el.matches(".pic") && el.closest(".nc")));
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
     const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -7% 0px", threshold: .08 });
     rs.forEach(el => { el.classList.add("r"); ro.observe(el); });
   }
+  /* un dia al 7vuit7: migdia o vespre */
+  $$("[data-day]").forEach(w => {
+    const show = k => {
+      $$("[data-day-b]", w).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.dayB === k)));
+      $$("[data-day-p]", w).forEach(p => { p.hidden = p.dataset.dayP !== k; if (!p.hidden) { p.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("in"))); } });
+      $$("[data-day-t]", w).forEach(t => { t.hidden = t.dataset.dayT !== k; });
+    };
+    $$("[data-day-b]", w).forEach(b => b.addEventListener("click", () => show(b.dataset.dayB)));
+    const tl = $$(".ntl", w);
+    if ("IntersectionObserver" in window) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tl.forEach(t => t.classList.add("in")); o.disconnect(); } }), { threshold: .15 }); tl.forEach(t => o.observe(t)); o.observe(w); }
+    else tl.forEach(t => t.classList.add("in"));
+  });
+  /* grups: cada opció canvia la foto */
+  $$("[data-ev]").forEach(w => $$("[data-ev-b]", w).forEach(b => b.addEventListener("click", () => {
+    $$("[data-ev-b]", w).forEach(x => x.classList.toggle("on", x === b));
+    $$("[data-ev-i]", w).forEach(i => i.classList.toggle("on", i.dataset.evI === b.dataset.evB));
+  })));
   const grow = $("[data-grow]");
   if (grow) {
     const gp = () => { const r = grow.getBoundingClientRect(); grow.style.setProperty("--p", Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .85))).toFixed(3)); };

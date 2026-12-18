@@ -1,6 +1,6 @@
 /* 7vuit7 · sistema visual. Blanc pur, tinta, or només com a detall. Serif per als titulars, sans per al text. */
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --serif:"Cormorant Garamond","Times New Roman",serif;
   --sans:"Raleway",-apple-system,"Helvetica Neue",sans-serif;
   --jost:"Jost","Raleway",-apple-system,sans-serif;
@@ -11,7 +11,7 @@
 }
 @supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#ffffff,#0f1112);--ink:light-dark(#111314,#f1ece3);--ink-2:light-dark(#464b4e,#cbc5ba);--mute:light-dark(#5d6265,#98958f);--line:light-dark(rgba(17,19,20,.12),rgba(241,236,227,.14));--soft:light-dark(#f4f2ee,#181b1c);--gold:light-dark(#7a6230,#d2b574)}}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -28,7 +28,7 @@ p{margin:0}
 .skip{position:absolute;left:-999px;top:10px;z-index:300;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px}
 .skip:focus{left:12px}
 :root[data-theme=dark] .ink-logo{filter:invert(.93)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ink-logo{filter:invert(.93)}}
+
 
 /* bàsics */
 .wrap{max-width:var(--w);margin:0 auto;padding-left:var(--g);padding-right:var(--g)}
@@ -79,7 +79,7 @@ p{margin:0}
 .over .hd:not(.sol) .hd-loc{color:rgba(255,255,255,.82);border-left-color:rgba(255,255,255,.35)}
 .over .hd:not(.sol) .hd-res:hover{background:#fff;color:#111314}
 :root[data-theme=dark] .hd.sol .hd-logo img,:root[data-theme=dark] body:not(.over) .hd-logo img{filter:invert(.93)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd.sol .hd-logo img,:root:not([data-theme=light]) body:not(.over) .hd-logo img{filter:invert(.93)}}
+
 body.menu-on .hd{background:var(--bg);color:var(--ink);border-bottom-color:var(--line)}
 body.menu-on.over .hd .hd-logo img{filter:none}
 body.menu-on .hd-mb i::before{top:4px;transform:rotate(45deg)}
@@ -215,7 +215,7 @@ html.intro body::after{content:"";position:fixed;left:50%;top:50%;width:min(230p
 @keyframes introLogo{0%{opacity:0;transform:translate(-50%,-42%) scale(.97)}38%{opacity:1;transform:translate(-50%,-50%) scale(1)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-64%) scale(1)}}
 @keyframes introOut{to{transform:translateY(-100%)}}
 html.intro body.viva-pg::before,html.intro body.viva-pg::after{display:none}
-@media (prefers-color-scheme:dark){html.intro:not([data-theme=light]) body::after{filter:invert(.93)}}
+
 .rise{animation-delay:var(--d0,0s)}.rise.d1{animation-delay:calc(var(--d0,0s) + .1s)}.rise.d2{animation-delay:calc(var(--d0,0s) + .2s)}.rise.d3{animation-delay:calc(var(--d0,0s) + .3s)}.rise.d4{animation-delay:calc(var(--d0,0s) + .42s)}
 
 /* aparició en fer scroll */

@@ -54,3 +54,12 @@ la taula parada i quatre o cinc plats de la casa.
 4. Dades del titular a `/legal/`.
 5. Adreça, telèfon i horari de Terrassa quan estiguin confirmats.
 6. Fotos i vídeos propis (els vídeos de la carta són ara d'exemple, de tercers).
+
+## Demo a GitHub Pages
+
+```
+DOMAIN=https://pepleonnn.github.io/carta-viva-787 BASE=/carta-viva-787/ DEMO=1 python3 build.py
+```
+
+El contingut de `dist/` es publica a la branca `main` del repositori `carta-viva-787`; el codi font, a la branca `source`.
+`DEMO=1` posa `noindex` a totes les pàgines perquè la demo no competeixi a Google amb el domini real.

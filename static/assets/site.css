@@ -348,3 +348,7 @@ html.intro body::after{left:50%;top:50%;width:min(250px,56vw);transform:translat
 @keyframes introFade{to{opacity:0}}
 html.intro .hd-logo img{animation:hdLogo .01s linear 2.12s both}
 @keyframes hdLogo{from{opacity:0}to{opacity:1}}
+
+/* galeria horitzontal: les fotos que queden fora de pantalla ja són visibles en lliscar */
+.js .sp .r,.js .sp .pic.r,.js .sp .pend.r{opacity:1;transform:none;clip-path:none}
+.js .sp .pic.r img{transform:none}

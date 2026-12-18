@@ -24,6 +24,10 @@ except ImportError:
     minify_html = None
 
 DOMAIN = "https://www.787matadepera.cat"   # canvia-ho quan es decideixi el domini definitiu
+import os as _os
+DOMAIN = _os.environ.get("DOMAIN", DOMAIN).rstrip("/")   # DOMAIN=... per a una demo en un altre domini
+BASE = _os.environ.get("BASE", "/")                      # BASE=/carpeta/ si es publica dins d'una carpeta (GitHub Pages)
+DEMO = _os.environ.get("DEMO") == "1"                    # DEMO=1: cap pàgina s'indexa a Google
 ROOT = pathlib.Path(__file__).parent
 import os, datetime
 TODAY = datetime.date.today().isoformat()
@@ -85,7 +89,7 @@ def build():
             path = paths[lang]
             out_rel = pre + path
             depth = out_rel.count("/")
-            R = "/" if is404 else rel(depth)
+            R = BASE if is404 else rel(depth)
             L = R + pre if pre else R
             other = "es" if lang == "ca" else "ca"
             ALT = R + LANGS[other] + paths[other] if (LANGS[other] + paths[other]) else R
@@ -112,8 +116,8 @@ def build():
             html = re.sub(r"\{m:\w+\}", "", html)
             html = (html.replace("{SEO}", seo)
                         .replace("{TITLE}", meta["title"]).replace("{DESC}", meta["desc"]))
-            if meta.get("robots"):
-                html = html.replace("<title>", f'<meta name="robots" content="{meta["robots"]}">\n<title>', 1)
+            if meta.get("robots") or DEMO:
+                html = html.replace("<title>", f'<meta name="robots" content="{meta.get("robots") or "noindex"}">\n<title>', 1)
             html = pick(html, lang)
             html = re.sub(r"\{ph:(.*?)\}", photo, html, flags=re.S)
             html = re.sub(r"\{preload:(.*?)\}", preload, html)
@@ -141,7 +145,7 @@ def build():
             if href.endswith("fonts.css"):
                 css = fonts_css.replace("url(fonts/", f"url({prefix}assets/fonts/")
             elif href.endswith(".css") and "/assets/" in "/" + href:
-                css = ((DIST / href.lstrip("/")) if href.startswith("/") else (DIST / html_dir / href)).resolve().read_text().replace("url(img/", f"url({prefix}assets/img/")
+                css = ((DIST / href[len(BASE):]) if href.startswith(BASE) else (DIST / href.lstrip("/")) if href.startswith("/") else (DIST / html_dir / href)).resolve().read_text().replace("url(img/", f"url({prefix}assets/img/")
             else:
                 css = (m.group(1) and (DIST / html_dir / href).resolve().read_text())
             return f"<style>{css}</style>"
@@ -150,7 +154,7 @@ def build():
         if not f.exists(): continue
         html_dir = f.parent.relative_to(DIST)
         depth = len(html_dir.parts)
-        prefix = "/" if f.name == "404.html" else ("../" * depth if depth else "./")
+        prefix = BASE if f.name == "404.html" else ("../" * depth if depth else "./")
         f.write_text(inline(f.read_text(), prefix))
     if PREVIEW:
         def fixu(m):

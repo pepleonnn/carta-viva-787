@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pepleonnn.github.io/carta-viva-787/sitemap.xml

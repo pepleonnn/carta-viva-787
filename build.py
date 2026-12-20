@@ -59,6 +59,10 @@ PHOTOS = {"exterior": ([640, 1200, 1920], 3 / 4), "entrada": ([640, 1200, 1920],
 # imatges de referència (Unsplash, llicència lliure): s'han de substituir per fotos pròpies del restaurant
 for _n in ("brasa", "foc", "platets", "classics", "postres", "grups", "sala", "raco"):
     PHOTOS["ref-" + _n] = ([640], 853 / 640)
+for _n in ("g-msala","g-tsala","g-brasa","g-arros","g-platets","g-postres"):
+    PHOTOS[_n] = ([640, 1200], 4 / 3)
+PHOTOS["g-grups"] = ([640, 1200], 2272 / 1817)
+PHOTOS["g-brasah"] = ([640, 1200, 1920], 9 / 16)
 def photo(m):
     """{ph:nom|sizes|alt|hero}  ->  <picture> responsiu (WebP + JPEG de reserva)"""
     name, sizes, alt, *mode = m.group(1).split("|")

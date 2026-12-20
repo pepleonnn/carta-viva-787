@@ -248,3 +248,15 @@ a:hover>.z-pic img,.z-pic:hover img{transform:scale(1.045)}
 }
 @media(prefers-reduced-motion:reduce){.z-mq div{animation:none}[data-r]{opacity:1;transform:none;transition:none}.z-pic img{transition:none}}
 .z .todo{color:#a83512}.z .z-dk .todo,.z-ft .todo,.z-hd .todo{color:#ff9d80}
+@media(max-width:900px){
+.z-eye{font-size:12px;letter-spacing:.16em;gap:10px}.z-eye::before,.z-cta .z-eye::after{width:22px}
+.z-h1{font-size:clamp(52px,14.4vw,96px)}.z-h2{font-size:clamp(42px,11.6vw,80px)}
+.z-nap>div{grid-template-columns:1fr;gap:8px}.z-nap .k{padding-top:0}
+.z-hours>div{padding:5px 0}.z-hours span:last-child{text-align:right}
+.z-hero-c{padding-bottom:22px}.z-hero .z-lead{font-size:18px}
+.z-h{min-height:78svh}.z-ck a{flex-basis:76%}
+.zs{padding-top:68px;padding-bottom:68px}
+.z-d{gap:18px;font-size:17.5px}.z-mu-b li{font-size:18px}
+.z-tabs{padding:10px var(--pad)}
+.map{min-height:340px}
+}

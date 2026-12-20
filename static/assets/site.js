@@ -102,7 +102,7 @@
   });
 
   /* moviment: els blocs apareixen en fer scroll i la foto de portada s'obre fins a les vores */
-  const rs = $$("main .eye, main .h2, main .lead, main .txt, main .pic, main .pend, main .chs, main .acts, main .loc-t, main .faq, main .hours, main .nap, main .news li, main form, main .g-list, main .mq, main .nd, main .np, main .ni-p, main .nc-l, main .nrow, main .npress li, main .ninfo a, main .nrows, main .nev-l, main .nfacts, main .ntog").filter(el => !el.closest(".hx, .map, .rv-ph, .sum, .nh, .nban, .nev-ph") && !(el.matches(".pic") && el.closest(".nc")));
+  const rs = $$("main .eye, main .h2, main .lead, main .txt, main .pic, main .pend, main .chs, main .acts, main .loc-t, main .faq, main .hours, main .nap, main .news li, main form, main .g-list, main .mq, main .nd, main .np, main .hs, main .idx-l li, main .idx-p, main .prog-c, main .grp-t, main .grp>.pic, main .ann, main .ni-p, main .nc-l, main .nrow, main .npress li, main .ninfo a, main .nrows, main .nev-l, main .nfacts, main .ntog").filter(el => !el.closest(".hx, .map, .rv-ph, .sum, .nh, .nban, .nev-ph, .idx-p, .hs, .idx-l") || el.matches(".hs, .idx-l li, .idx-p") && !(el.matches(".pic") && el.closest(".nc")));
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
     const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { rootMargin: "0px 0px -7% 0px", threshold: .08 });
     rs.forEach(el => { el.classList.add("r"); ro.observe(el); });
@@ -119,6 +119,11 @@
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tl.forEach(t => t.classList.add("in")); o.disconnect(); } }), { threshold: .15 }); tl.forEach(t => o.observe(t)); o.observe(w); }
     else tl.forEach(t => t.classList.add("in"));
   });
+  /* índex de la carta: la foto segueix el capítol */
+  $$("[data-idx]").forEach(w => $$("[data-idx-b]", w).forEach(b => { const on = () => {
+    $$("[data-idx-b]", w).forEach(x => x.classList.toggle("on", x === b));
+    $$("[data-idx-i]", w).forEach(i => i.classList.toggle("on", i.dataset.idxI === b.dataset.idxB)); };
+    b.addEventListener("mouseenter", on); b.addEventListener("focusin", on); }));
   /* grups: cada opció canvia la foto */
   $$("[data-ev]").forEach(w => $$("[data-ev-b]", w).forEach(b => b.addEventListener("click", () => {
     $$("[data-ev-b]", w).forEach(x => x.classList.toggle("on", x === b));

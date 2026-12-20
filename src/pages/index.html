@@ -13,13 +13,14 @@ desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos p
 ]}
 </script>
 </head>
-<body class="over">
+<body>
 {> header}
 <main id="main">
 
 <!-- 1 · Portada: la foto a tota pantalla, en moviment lent, sense text al damunt -->
 <section class="nh" aria-label="[[Un arròs del 7vuit7||Un arroz del 7vuit7]]">
   <figure class="pic">{ph:arros|100vw|[[Un arròs de la casa a la paella, acabat de sortir del foc||Un arroz de la casa en la paella, recién salido del fuego]]|hero}</figure>
+  <span class="nh-c">[[Arròs de la casa · Matadepera||Arroz de la casa · Matadepera]]</span>
   <a class="nh-d" href="#inici">[[Descobrir||Descubrir]]</a>
 </section>
 
@@ -27,59 +28,62 @@ desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos p
 <section class="ni" id="inici" aria-labelledby="h1">
   <div class="wrap">
     <span class="eye">[[Restaurant a Matadepera i Terrassa||Restaurante en Matadepera y Terrassa]]</span>
-    <h1 id="h1" class="nd">[[Brasa, arrossos i cuina catalana||Brasa, arroces y cocina catalana]]</h1>
+    <h1 id="h1" class="nd">[[Brasa, arrossos <em>i cuina catalana</em>||Brasa, arroces <em>y cocina catalana</em>]]</h1>
     <p class="ni-p">[[El 7vuit7 és una casa de cuina catalana de proximitat: carns a la brasa de carbó, arrossos fets al moment i platets per compartir al centre de la taula. A Matadepera des del 2019 i, a partir del gener de 2027, també a Terrassa. On et ve de gust seure?||El 7vuit7 es una casa de cocina catalana de proximidad: carnes a la brasa de carbón, arroces hechos al momento y platillos para compartir en el centro de la mesa. En Matadepera desde 2019 y, a partir de enero de 2027, también en Terrassa. ¿Dónde te apetece sentarte?]]</p>
-    <div class="nloc">
-      <article class="nc nc-l">
-        <figure class="pic">{ph:llar|(min-width:800px) 46vw, 92vw|[[La sala del 7vuit7 Matadepera, amb la llar de foc al centre||La sala del 7vuit7 Matadepera, con la chimenea en el centro]]}</figure>
-        <div class="nc-t"><span>[[Des del 2019||Desde 2019]]</span><h2><a href="{L}matadepera/">Matadepera</a></h2><p>C/ Sant Llorenç, 91</p><p class="live" data-live="matadepera"><i></i></p></div>
-        <div class="nc-b"><a class="pill" href="{L}reservar/">[[Reservar||Reservar]]</a><span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+    <div class="hss">
+      <article class="hs">
+        <a class="pic" href="{L}matadepera/" tabindex="-1" aria-hidden="true">{ph:llar|(min-width:800px) 46vw, 92vw|[[La sala del 7vuit7 Matadepera, amb la llar de foc al centre||La sala del 7vuit7 Matadepera, con la chimenea en el centro]]}</a>
+        <div class="hs-t">
+          <span class="hs-k">[[Des del 2019||Desde 2019]]</span>
+          <h2><a href="{L}matadepera/">Matadepera</a></h2>
+          <p>C/ Sant Llorenç, 91 · <span class="live" data-live="matadepera"><i></i></span></p>
+          <div class="hs-a"><a class="btn" href="{L}reservar/">[[Reservar||Reservar]]</a><a class="nlk" href="{L}matadepera/">[[Veure la casa||Ver la casa]]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+        </div>
       </article>
-      <article class="nc nc-l">
-        <figure class="pic">{ph:ref-sala|(min-width:800px) 46vw, 92vw|[[Imatge de referència d'una sala de restaurant||Imagen de referencia de una sala de restaurante]]}</figure><span class="nc-ref">[[Imatge de referència||Imagen de referencia]]</span>
-        <div class="nc-t"><span>[[Obertura, gener de 2027||Apertura, enero de 2027]]</span><h2><a href="{L}terrassa/">Terrassa</a></h2><p>C/ de la Unió, 26</p></div>
-        <div class="nc-b"><a class="pill" href="{L}terrassa/#avisa">[[Avisa'm||Avísame]]</a><span class="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+      <article class="hs">
+        <a class="pic" href="{L}terrassa/" tabindex="-1" aria-hidden="true">{ph:ref-sala|(min-width:800px) 46vw, 92vw|[[Imatge de referència d'una sala de restaurant||Imagen de referencia de una sala de restaurante]]}<span class="nc-ref">[[Imatge de referència||Imagen de referencia]]</span></a>
+        <div class="hs-t">
+          <span class="hs-k">[[Obertura, gener de 2027||Apertura, enero de 2027]]</span>
+          <h2><a href="{L}terrassa/">Terrassa</a></h2>
+          <p>C/ de la Unió, 26 · [[centre de Terrassa||centro de Terrassa]]</p>
+          <div class="hs-a"><a class="btn o" href="{L}terrassa/#avisa">[[Avisa'm||Avísame]]</a><a class="nlk" href="{L}terrassa/">[[Veure la casa||Ver la casa]]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 3 · La carta, per capítols -->
-<section class="nsec nsoft" aria-labelledby="hCarta" data-gal>
-  <div class="wrap nhead">
-    <div>
-      <span class="eye">[[La carta||La carta]]</span>
-      <h2 id="hCarta" class="nd">[[Del foc a la taula||Del fuego a la mesa]]</h2>
-      <p class="np">[[De la brasa, de la paella i del mercat. Producte català i de proximitat.||De la brasa, de la paella y del mercado. Producto catalán y de proximidad.]]</p>
-      <a class="nlk" href="{L}matadepera/carta/">[[Veure tota la carta||Ver toda la carta]]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
+<!-- 3 · La carta, com un índex -->
+<section class="nsec nsoft" aria-labelledby="hCarta">
+  <div class="wrap nhead nsplit">
+    <div><span class="eye">[[La carta||La carta]]</span>
+      <h2 id="hCarta" class="nd">[[Del foc <em>a la taula</em>||Del fuego <em>a la mesa</em>]]</h2></div>
+    <div><p class="np">[[De la brasa, de la paella i del mercat. Producte català i de proximitat.||De la brasa, de la paella y del mercado. Producto catalán y de proximidad.]]</p>
+      <a class="nlk" href="{L}matadepera/carta/">[[Veure tota la carta||Ver toda la carta]]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
   </div>
   {> ncards}
-  <div class="wrap"><div class="arr"><button data-dir="-1" aria-label="[[Anterior||Anterior]]"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-dir="1" aria-label="[[Següent||Siguiente]]"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </section>
 
-<!-- 4 · Un dia al 7vuit7 -->
-<section class="nday" aria-labelledby="hDay" data-day>
+<!-- 4 · Un dia al 7vuit7, com un programa -->
+<section class="nsec" aria-labelledby="hDay">
   <div class="wrap">
-    <div class="nc-h">
-      <span class="eye">[[L'experiència||La experiencia]]</span>
-      <h2 id="hDay" class="nd"><span data-day-t="0">[[Un migdia al 7vuit7||Un mediodía en el 7vuit7]]</span><span data-day-t="1" hidden>[[Un vespre al 7vuit7||Una noche en el 7vuit7]]</span></h2>
-      <div class="ntog" role="group" aria-label="[[Moment del dia||Momento del día]]">
-        <button type="button" aria-pressed="true" data-day-b="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>[[Migdia||Mediodía]]</button>
-        <button type="button" aria-pressed="false" data-day-b="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.500z"/></svg>[[Vespre||Noche]]</button>
+    <div class="nhead nsplit">
+      <div><span class="eye">[[El dia||El día]]</span>
+        <h2 id="hDay" class="nd">[[Un dia <em>al 7vuit7</em>||Un día <em>en el 7vuit7</em>]]</h2></div>
+      <div><p class="np">[[Dos moments i dues maneres de seure a taula. Dilluns, tancat.||Dos momentos y dos maneras de sentarse a la mesa. Lunes, cerrado.]]</p>
+        <a class="nlk" href="{L}matadepera/#horari">[[Horari complet||Horario completo]]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div class="prog">
+      <div class="prog-c">
+        <div class="prog-h"><span>[[Migdia||Mediodía]]</span><small>[[Dv 13:00 – 16:00 · Ds i dg 12:00 – 17:00||Vi 13:00 – 16:00 · Sá y do 12:00 – 17:00]]</small></div>
+        <ol><li><time>12:00</time><div><h4>[[S'obre la terrassa||Se abre la terraza]]</h4><p>[[Dissabtes i diumenges obrim a les 12:00; els divendres, a les 13:00. Si fa bon temps, a fora.||Sábados y domingos abrimos a las 12:00; los viernes, a las 13:00. Si hace buen tiempo, fuera.]]</p></div></li><li><time>13:30</time><div><h4>[[Platets al centre||Platillos al centro]]</h4><p>[[Per començar, uns quants plats per compartir: els clàssics de la casa i el que hagi arribat del mercat.||Para empezar, unos cuantos platos para compartir: los clásicos de la casa y lo que haya llegado del mercado.]]</p></div></li><li><time>14:30</time><div><h4>[[L'arròs, fet al moment||El arroz, hecho al momento]]</h4><p>[[Només a migdia i per a un mínim de dues persones. Arriba a taula a la paella.||Solo a mediodía y para un mínimo de dos personas. Llega a la mesa en la paella.]]</p></div></li><li><time>16:00</time><div><h4>[[La sobretaula||La sobremesa]]</h4><p>[[Les postres i el cafè, sense pressa. El cap de setmana, fins a les 17:00.||Los postres y el café, sin prisa. El fin de semana, hasta las 17:00.]]</p></div></li></ol>
+      </div>
+      <div class="prog-c">
+        <div class="prog-h"><span>[[Vespre||Noche]]</span><small>[[De dimarts a dissabte, des de les 19:00 o les 19:30||De martes a sábado, desde las 19:00 o las 19:30]]</small></div>
+        <ol><li><time>19:30</time><div><h4>[[S'encén la brasa||Se enciende la brasa]]</h4><p>[[A l'hivern, la sala gira al voltant de la llar de foc.||En invierno, la sala gira alrededor de la chimenea.]]</p></div></li><li><time>21:00</time><div><h4>[[Les carns a la brasa||Las carnes a la brasa]]</h4><p>[[Vaca madurada i ibèric a la brasa de carbó, amb els platets de la casa per acompanyar.||Vaca madurada e ibérico a la brasa de carbón, con los platillos de la casa para acompañar.]]</p></div></li><li><time>23:00</time><div><h4>[[La nit s'allarga||La noche se alarga]]</h4><p>[[Divendres i dissabtes tenim obert fins a la 01:00.||Viernes y sábados tenemos abierto hasta la 01:00.]]</p></div></li></ol>
+        <figure class="pic prog-ph">{ph:ref-foc|(min-width:900px) 40vw, 92vw|[[Imatge de referència de carn a la brasa||Imagen de referencia de carne a la brasa]]}<span class="nc-ref">[[Imatge de referència||Imagen de referencia]]</span></figure>
       </div>
     </div>
-    <ol class="ntl" data-day-p="0">
-      <li><span class="ntl-h">12:00 h</span><h3>[[S'obre la terrassa||Se abre la terraza]]</h3><p>[[Dissabtes i diumenges obrim a les 12:00; els divendres, a les 13:00. Si fa bon temps, a fora.||Sábados y domingos abrimos a las 12:00; los viernes, a las 13:00. Si hace buen tiempo, fuera.]]</p></li>
-      <li><span class="ntl-h">13:30 h</span><h3>[[Platets al centre||Platillos al centro]]</h3><p>[[Per començar, uns quants plats per compartir: els clàssics de la casa i el que hagi arribat del mercat.||Para empezar, unos cuantos platos para compartir: los clásicos de la casa y lo que haya llegado del mercado.]]</p></li>
-      <li><span class="ntl-h">14:30 h</span><h3>[[L'arròs, fet al moment||El arroz, hecho al momento]]</h3><p>[[Els arrossos només es fan a migdia i per a un mínim de dues persones. Arriben a taula a la paella.||Los arroces solo se hacen a mediodía y para un mínimo de dos personas. Llegan a la mesa en la paella.]]</p></li>
-      <li><span class="ntl-h">16:00 h</span><h3>[[La sobretaula||La sobremesa]]</h3><p>[[Les postres i el cafè, sense pressa. El cap de setmana la sala de migdia és oberta fins a les 17:00.||Los postres y el café, sin prisa. El fin de semana la sala de mediodía está abierta hasta las 17:00.]]</p></li>
-    </ol>
-    <ol class="ntl" data-day-p="1" hidden>
-      <li><span class="ntl-h">19:30 h</span><h3>[[S'encén la brasa||Se enciende la brasa]]</h3><p>[[De dimarts a dissabte obrim al vespre. A l'hivern, la sala gira al voltant de la llar de foc.||De martes a sábado abrimos por la noche. En invierno, la sala gira alrededor de la chimenea.]]</p></li>
-      <li><span class="ntl-h">21:00 h</span><h3>[[Les carns a la brasa||Las carnes a la brasa]]</h3><p>[[Vaca madurada i ibèric a la brasa de carbó, amb els platets de la casa per acompanyar.||Vaca madurada e ibérico a la brasa de carbón, con los platillos de la casa para acompañar.]]</p></li>
-      <li><span class="ntl-h">23:00 h</span><h3>[[La nit s'allarga||La noche se alarga]]</h3><p>[[Divendres i dissabtes tenim obert fins a la 01:00.||Viernes y sábados tenemos abierto hasta la 01:00.]]</p></li>
-    </ol>
   </div>
 </section>
 
@@ -89,7 +93,7 @@ desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos p
     <figure class="pic nwide">{ph:exterior|(min-width:1320px) 1240px, 92vw|[[La terrassa i el rètol del 7vuit7 a Matadepera||La terraza y el rótulo del 7vuit7 en Matadepera]]}</figure>
     <div class="nc-h">
       <span class="eye">[[L'espai||El espacio]]</span>
-      <h2 id="hAixo" class="nd">[[La terrassa a l'estiu, el foc a l'hivern||La terraza en verano, el fuego en invierno]]</h2>
+      <h2 id="hAixo" class="nd">[[La terrassa a l'estiu, <em>el foc a l'hivern</em>||La terraza en verano, <em>el fuego en invierno</em>]]</h2>
       <p class="np">[[A Matadepera, una sala al voltant de la llar de foc i una terrassa per als migdies llargs i les nits d'estiu.||En Matadepera, una sala alrededor de la chimenea y una terraza para los mediodías largos y las noches de verano.]]</p>
     </div>
     <div class="ninfo">
@@ -101,37 +105,34 @@ desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos p
 </section>
 
 <!-- 6 · Grups -->
-<section class="nsec nsoft" aria-labelledby="hGrups" data-ev>
-  <div class="wrap">
-    <div class="nc-h">
+<section class="nsec nsoft" aria-labelledby="hGrups">
+  <div class="wrap grp">
+    <figure class="pic">{ph:ref-grups|(min-width:900px) 44vw, 92vw|[[Imatge de referència d'una taula llarga parada||Imagen de referencia de una mesa larga puesta]]}<span class="nc-ref">[[Imatge de referència||Imagen de referencia]]</span></figure>
+    <div class="grp-t">
       <span class="eye">[[Grups i celebracions||Grupos y celebraciones]]</span>
-      <h2 id="hGrups" class="nd">[[Una taula llarga per a tothom||Una mesa larga para todos]]</h2>
-      <p class="np">[[Tres maneres de venir en grup, amb menús a partir de vuit persones.||Tres maneras de venir en grupo, con menús a partir de ocho personas.]]</p>
-    </div>
-    <div class="nev">
-      <div class="nev-ph">
-        <figure class="pic on" data-ev-i="0">{ph:ref-grups|(min-width:900px) 46vw, 92vw|[[Imatge de referència d'una taula llarga parada||Imagen de referencia de una mesa larga puesta]]}<span class="nc-ref">[[Imatge de referència||Imagen de referencia]]</span></figure>
-        <figure class="pic" data-ev-i="1">{ph:llar|(min-width:900px) 46vw, 92vw|[[La sala del 7vuit7 Matadepera||La sala del 7vuit7 Matadepera]]}</figure>
-        <figure class="pic" data-ev-i="2">{ph:entrada|(min-width:900px) 46vw, 92vw|[[Una taula del 7vuit7 Matadepera||Una mesa del 7vuit7 Matadepera]]}</figure>
-      </div>
-      <div class="nev-l">
-        <button type="button" class="on" data-ev-b="0"><i>01</i><span><b>[[Taula per a grups||Mesa para grupos]]</b><small>[[A partir de vuit persones||A partir de ocho personas]]</small><em>[[Una sola taula i un menú tancat abans de venir, perquè tothom mengi alhora.||Una sola mesa y un menú cerrado antes de venir, para que todos coman a la vez.]]</em></span></button>
-        <button type="button" data-ev-b="1"><i>02</i><span><b>[[Celebracions||Celebraciones]]</b><small>[[Aniversaris i trobades familiars||Cumpleaños y reuniones familiares]]</small><em>[[Explica'ns què celebreu i us proposem el menú de grup que hi encaixa.||Cuéntanos qué celebráis y os proponemos el menú de grupo que encaja.]]</em></span></button>
-        <button type="button" data-ev-b="2"><i>03</i><span><b>[[Sopars d'empresa||Cenas de empresa]]</b><small>[[Equips i clients||Equipos y clientes]]</small><em>[[Digue'ns quants sereu i el dia, i us responem amb la proposta.||Dinos cuántos seréis y el día, y os respondemos con la propuesta.]]</em></span></button>
-        <a class="btn nfull" href="{L}[[grups||grupos]]/">[[Demanar informació||Pedir información]]</a>
-      </div>
+      <h2 id="hGrups" class="nd">[[Una taula llarga <em>per a tothom</em>||Una mesa larga <em>para todos</em>]]</h2>
+      <p class="np">[[Menús de grup a partir de vuit persones.||Menús de grupo a partir de ocho personas.]]</p>
+      <ul class="grp-l">
+        <li><b>[[Taula per a grups||Mesa para grupos]]</b><span>[[Una sola taula i un menú tancat abans de venir, perquè tothom mengi alhora.||Una sola mesa y un menú cerrado antes de venir, para que todos coman a la vez.]]</span></li>
+        <li><b>[[Celebracions||Celebraciones]]</b><span>[[Aniversaris i trobades familiars. Expliqueu-nos què celebreu.||Cumpleaños y reuniones familiares. Contadnos qué celebráis.]]</span></li>
+        <li><b>[[Sopars d'empresa||Cenas de empresa]]</b><span>[[Digueu-nos quants sereu i el dia, i us responem amb la proposta.||Decidnos cuántos seréis y el día, y os respondemos con la propuesta.]]</span></li>
+      </ul>
+      <a class="btn" href="{L}[[grups||grupos]]/">[[Demanar informació||Pedir información]]</a>
     </div>
   </div>
 </section>
 
-<!-- 7 · Terrassa -->
-<section class="nban" aria-labelledby="hTer">
-  <figure class="pic">{ph:entrada|100vw|[[Una taula parada al 7vuit7, amb el logotip a la vidriera||Una mesa puesta en el 7vuit7, con el logotipo en la cristalera]]}</figure>
-  <div class="nban-t">
-    <span class="eye">[[Gener de 2027 · C/ de la Unió, 26||Enero de 2027 · C/ de la Unió, 26]]</span>
-    <h2 id="hTer" class="nd">[[Obrim a Terrassa||Abrimos en Terrassa]]</h2>
-    <p>[[La cuina de Matadepera, en una casa nova al centre de la ciutat. Apunta't i t'avisarem del dia d'obertura.||La cocina de Matadepera, en una casa nueva en el centro de la ciudad. Apúntate y te avisaremos del día de apertura.]]</p>
-    <a class="btn w" href="{L}terrassa/#avisa">[[Avisa'm de l'obertura||Avísame de la apertura]]</a>
+<!-- 7 · Terrassa, com una invitació -->
+<section class="nsec" aria-labelledby="hTer">
+  <div class="wrap">
+    <div class="ann">
+      <span class="eye">[[Nova casa||Nueva casa]]</span>
+      <p class="ann-d">[[Gener||Enero]] <em>2027</em></p>
+      <h2 id="hTer" class="nd">[[Obrim <em>a Terrassa</em>||Abrimos <em>en Terrassa</em>]]</h2>
+      <p class="np">[[La cuina de Matadepera, en una casa nova al centre de la ciutat. Apunta't i t'avisarem del dia d'obertura.||La cocina de Matadepera, en una casa nueva en el centro de la ciudad. Apúntate y te avisaremos del día de apertura.]]</p>
+      <a class="btn" href="{L}terrassa/#avisa">[[Avisa'm de l'obertura||Avísame de la apertura]]</a>
+      <span class="ann-a">C/ de la Unió, 26 · Terrassa</span>
+    </div>
   </div>
 </section>
 
@@ -140,7 +141,7 @@ desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos p
   <div class="wrap">
     <div class="nc-h">
       <span class="eye">[[Se n'ha parlat||Se ha hablado]]</span>
-      <h2 id="hNews" class="nd">[[El 7vuit7, a la premsa||El 7vuit7, en la prensa]]</h2>
+      <h2 id="hNews" class="nd">[[El 7vuit7, <em>a la premsa</em>||El 7vuit7, <em>en la prensa</em>]]</h2>
     </div>
     <ul class="npress">
       <li><a href="https://www.diarideterrassa.com/terrassa/el-restaurant-7vuit7-de-matadepera-obrira-un-nou-local-al-centre-de-terrassa.html" rel="noopener"><time datetime="2026-10-27">[[Octubre de 2026||Octubre de 2026]]</time><b>[[El 7vuit7 obrirà un nou local al centre de Terrassa||El 7vuit7 abrirá un nuevo local en el centro de Terrassa]]</b><small>Diari de Terrassa ↗</small></a></li>
@@ -154,7 +155,7 @@ desc: [[Restaurant de cuina catalana de proximitat: carns a la brasa, arrossos p
 <section class="nsec nsoft nget" aria-labelledby="hGet">
   <div class="wrap">
     <span class="eye">[[On som||Dónde estamos]]</span>
-    <h2 id="hGet" class="nd">[[Com arribar||Cómo llegar]]</h2>
+    <h2 id="hGet" class="nd">[[Com <em>arribar</em>||Cómo <em>llegar</em>]]</h2>
     <div class="nget-g">
       <div>
         <p class="np">[[Matadepera és al peu de Sant Llorenç del Munt, a tocar de Terrassa. La casa nova serà al centre de Terrassa.||Matadepera está a los pies de Sant Llorenç del Munt, junto a Terrassa. La casa nueva estará en el centro de Terrassa.]]</p>

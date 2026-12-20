@@ -70,11 +70,11 @@ body.z{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--g);-we
 .z :focus-visible{outline:2px solid var(--em);outline-offset:3px}
 .zw{padding-left:var(--pad);padding-right:var(--pad)}
 .zs{padding-top:clamp(72px,10vw,150px);padding-bottom:clamp(72px,10vw,150px)}
-.z-eye{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
-.z-eye::before{content:"";width:22px;height:1px;background:currentColor}
+.z-eye{font-size:clamp(13px,1.02vw,15px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:14px}
+.z-eye::before{content:"";width:34px;height:1px;background:currentColor}
 .z-eye.em{color:var(--em)}
 .z-h1{font-size:clamp(46px,8.6vw,138px);font-weight:500;letter-spacing:-.045em;line-height:.93}
-.z-h2{font-size:clamp(38px,6vw,92px);font-weight:500;letter-spacing:-.04em;line-height:.98}
+.z-h2{font-size:clamp(42px,7vw,116px);font-weight:500;letter-spacing:-.04em;line-height:.98}
 .z-h3{font-size:clamp(26px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .z-lead{font-size:clamp(19px,1.55vw,23px);line-height:1.45;max-width:34em}
 .z-mut{color:var(--mut)}
@@ -155,7 +155,7 @@ a:hover>.z-pic img,.z-pic:hover img{transform:scale(1.045)}
 /* reserva */
 .z-cta{text-align:center;background:var(--pp)}
 .z-cta .z-h1{max-width:11em;margin:18px auto 0}
-.z-cta .z-eye{justify-content:center}.z-cta .z-acts{justify-content:center;margin-top:clamp(26px,3.4vw,46px)}
+.z-cta .z-eye{justify-content:center}.z-cta .z-eye::after{content:"";width:34px;height:1px;background:currentColor}.z-cta .z-acts{justify-content:center;margin-top:clamp(26px,3.4vw,46px)}
 .z-cta p{margin:22px auto 0;max-width:30em;color:var(--mut);font-size:19px}
 /* on som */
 .z-fd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
@@ -247,3 +247,4 @@ a:hover>.z-pic img,.z-pic:hover img{transform:scale(1.045)}
 .z-tabs .sp{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.z-mq div{animation:none}[data-r]{opacity:1;transform:none;transition:none}.z-pic img{transition:none}}
+.z .todo{color:#a83512}.z .z-dk .todo,.z-ft .todo,.z-hd .todo{color:#ff9d80}

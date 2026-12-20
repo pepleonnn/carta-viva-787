@@ -1,5 +1,346 @@
 {
  "venue": "terrassa",
- "updated": "",
- "sections": []
+ "updated": "2026-11",
+ "sections": [
+  {
+   "id": "amanides",
+   "name": {
+    "ca": "Les amanides",
+    "es": "Las ensaladas"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "Amanida de tardor, amb escarola, rossinyols, guanciale i magrana",
+     "es": "Ensalada de otoño, con escarola, rebozuelos, guanciale y granada",
+     "price": 16
+    },
+    {
+     "ca": "Amanida de tomàquet amb ceba tendra i ventresca de tonyina",
+     "es": "Ensalada de tomate con cebolla tierna y ventresca de atún",
+     "price": 15
+    },
+    {
+     "ca": "Amanida de burrata amb pesto, rúcula, tomàquet semisec confitat, olives Kalamata, nous i vinagreta de mel",
+     "es": "Ensalada de burrata con pesto, rúcula, tomate semiseco confitado, aceitunas Kalamata, nueces y vinagreta de miel",
+     "price": 15.5
+    }
+   ]
+  },
+  {
+   "id": "classics",
+   "name": {
+    "ca": "Els clàssics del 7vuit7",
+    "es": "Los clásicos del 7vuit7"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "Les braves del 7vuit7 amb patates a dues coccions",
+     "es": "Las bravas del 7vuit7 con patatas a dos cocciones",
+     "price": 9.5
+    },
+    {
+     "ca": "Ensaladilla russa",
+     "es": "Ensaladilla rusa",
+     "price": 9
+    },
+    {
+     "ca": "Anxoves del Cantàbric (6 unitats)",
+     "es": "Anchoas del Cantábrico (6 unidades)",
+     "price": 16
+    },
+    {
+     "ca": "Pernil ibèric de gla 100 g, D.O. Jabugo",
+     "es": "Jamón ibérico de bellota 100 g, D.O. Jabugo",
+     "price": 21
+    },
+    {
+     "ca": "Croquetes de ceps, de pernil de gla o de rostit de pollastre",
+     "es": "Croquetas de ceps, de jamón de bellota o de asado de pollo",
+     "price": 2.9,
+     "unit": {
+      "ca": "unitat",
+      "es": "unidad"
+     }
+    },
+    {
+     "ca": "Els ous estrellats amb pernil ibèric de gla",
+     "es": "Los huevos estrellados con jamón ibérico de bellota",
+     "price": 14.5
+    },
+    {
+     "ca": "Calamar a l'andalusa amb maionesa de yuzu i wasabi",
+     "es": "Calamar a la andaluza con mayonesa de yuzu y wasabi",
+     "price": 15
+    },
+    {
+     "ca": "Cors de carxofa en tempura i foie",
+     "es": "Corazones de alcachofa en tempura y foie",
+     "price": 18
+    },
+    {
+     "ca": "L'steak tàrtar del 7vuit7, tallat a mà amb un toc de picant",
+     "es": "El steak tartar del 7vuit7, cortado a mano con un toque picante",
+     "price": 19.5
+    },
+    {
+     "ca": "Camembert al forn amb mel i romaní",
+     "es": "Camembert al horno con miel y romero",
+     "price": 14
+    },
+    {
+     "ca": "Taula de formatges",
+     "es": "Tabla de quesos",
+     "price": 16
+    },
+    {
+     "ca": "Bikini de pernil de gla pintat de tòfona negra",
+     "es": "Bikini de jamón de bellota pintado de trufa negra",
+     "price": 15.5
+    }
+   ]
+  },
+  {
+   "id": "platets",
+   "name": {
+    "ca": "Platets per sucar-hi pa",
+    "es": "Platillos para mojar pan"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "Raviolis de cua de vedella amb salsa de formatge blau, poma i nous",
+     "es": "Raviolis de rabo de ternera con salsa de queso azul, manzana y nueces",
+     "price": 18
+    },
+    {
+     "ca": "Vieires amb papada de porc confitada, crema de porros i salsa de rostit",
+     "es": "Vieiras con papada de cerdo confitada, crema de puerros y salsa de asado",
+     "price": 19.5
+    },
+    {
+     "ca": "Calamarcets saltats amb botifarra negra, ceba confitada i allioli de pebre vermell",
+     "es": "Calamarcitos salteados con butifarra negra, cebolla confitada y alioli de pimentón",
+     "price": 17.5
+    },
+    {
+     "ca": "Tàrtar de tonyina de Balfegó amb alvocat, ceba tendra i tomàquet",
+     "es": "Tartar de atún de Balfegó con aguacate, cebolla tierna y tomate",
+     "price": 20.5
+    },
+    {
+     "ca": "Carxofes confitades amb pernil ibèric i gamba vermella",
+     "es": "Alcachofas confitadas con jamón ibérico y gamba roja",
+     "price": 19.5
+    },
+    {
+     "ca": "Nachos amb guacamole del 7vuit7",
+     "es": "Nachos con guacamole del 7vuit7",
+     "price": 13.5
+    }
+   ]
+  },
+  {
+   "id": "carns",
+   "name": {
+    "ca": "Les carns",
+    "es": "Las carnes"
+   },
+   "note": {
+    "ca": "Tria l'acompanyament de la carn: patates fregides, pebrots del Padrón, amanida verda o verdures a la brasa.",
+    "es": "Elige el acompañamiento de la carne: patatas fritas, pimientos del Padrón, ensalada verde o verduras a la brasa."
+   },
+   "items": [
+    {
+     "ca": "Secret ibèric a la brasa, 200 g",
+     "es": "Secreto ibérico a la brasa, 200 g",
+     "price": 19.5
+    },
+    {
+     "ca": "Filet de vaca filetejat amb escalopa de foie i demi-glace de Mòdena, 200 g",
+     "es": "Solomillo de vaca fileteado con escalopa de foie y demi-glace de Módena, 200 g",
+     "price": 22.5
+    },
+    {
+     "ca": "Entrecot de vaca madurada a la brasa, 220 g",
+     "es": "Entrecot de vaca madurada a la brasa, 220 g",
+     "price": 21
+    },
+    {
+     "ca": "Magret d'ànec a la brasa amb poma a la mantega i salsa de mel",
+     "es": "Magret de pato a la brasa con manzana a la mantequilla y salsa de miel",
+     "price": 18.5
+    },
+    {
+     "ca": "Tomahawk de vedella d'1 kg, madurada 25 dies, amb patates fregides i verdures a la brasa",
+     "es": "Tomahawk de ternera de 1 kg, madurada 25 días, con patatas fritas y verduras a la brasa",
+     "price": 70
+    }
+   ]
+  },
+  {
+   "id": "peixos",
+   "name": {
+    "ca": "Els peixos",
+    "es": "Los pescados"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "Tronc de bacallà amb sobrassada de Mallorca i mussolina d'allioli amb mel",
+     "es": "Lomo de bacalao con sobrasada de Mallorca y muselina de alioli con miel",
+     "price": 24
+    },
+    {
+     "ca": "Salmó a la brasa amb parmentier i meunière",
+     "es": "Salmón a la brasa con parmentier y meunière",
+     "price": 20
+    },
+    {
+     "ca": "Llobarro amb llit de carbassó i crema de porros",
+     "es": "Lubina sobre lecho de calabacín y crema de puerros",
+     "price": 22.5
+    },
+    {
+     "ca": "Turbot al forn a l'allet amb verdures a la brasa",
+     "es": "Rodaballo al horno al ajillo con verduras a la brasa",
+     "price": 21
+    }
+   ]
+  },
+  {
+   "id": "arrossos",
+   "name": {
+    "ca": "Els arrossos",
+    "es": "Los arroces"
+   },
+   "note": {
+    "ca": "Mínim 2 persones. Preu per persona.",
+    "es": "Mínimo 2 personas. Precio por persona."
+   },
+   "items": [
+    {
+     "ca": "Arròs del senyoret amb sípia, musclos i gamba vermella",
+     "es": "Arroz del senyoret con sepia, mejillones y gamba roja",
+     "price": 21
+    },
+    {
+     "ca": "Arròs mar i muntanya amb sípia, bacallà esqueixat, papada de porc confitada i ceps",
+     "es": "Arroz mar y montaña con sepia, bacalao desmigado, papada de cerdo confitada y ceps",
+     "price": 21
+    },
+    {
+     "ca": "Arròs de muntanya amb costella de porc, ceps i botifarra blanca i negra de Calaf",
+     "es": "Arroz de montaña con costilla de cerdo, ceps y butifarra blanca y negra de Calaf",
+     "price": 23
+    },
+    {
+     "ca": "Fideuà amb sípia i bacallà esqueixat",
+     "es": "Fideuá con sepia y bacalao desmigado",
+     "price": 19
+    },
+    {
+     "ca": "Arròs negre amb sípia i pop",
+     "es": "Arroz negro con sepia y pulpo",
+     "price": 21
+    }
+   ]
+  },
+  {
+   "id": "pans",
+   "name": {
+    "ca": "Els pans",
+    "es": "Los panes"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "Pa amb tomàquet estil 7vuit7",
+     "es": "Pan con tomate estilo 7vuit7",
+     "price": 4.5,
+     "extra": {
+      "ca": "mitja ració 3 €",
+      "es": "media ración 3 €"
+     }
+    },
+    {
+     "ca": "Pa sense gluten",
+     "es": "Pan sin gluten",
+     "price": 3
+    }
+   ]
+  },
+  {
+   "id": "postres",
+   "name": {
+    "ca": "Les postres",
+    "es": "Los postres"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "Pastís de formatge casolà amb coulis de fruits vermells",
+     "es": "Tarta de queso casera con coulis de frutos rojos",
+     "price": 7.5
+    },
+    {
+     "ca": "Cardinal del Turull amb xocolata desfeta",
+     "es": "Cardinal del Turull con chocolate deshecho",
+     "price": 9.5
+    },
+    {
+     "ca": "Torrada de Santa Teresa amb tofe i gelat de caramel salat",
+     "es": "Torrija de Santa Teresa con toffee y helado de caramelo salado",
+     "price": 9.5
+    },
+    {
+     "ca": "Lemon pie",
+     "es": "Lemon pie",
+     "price": 8
+    },
+    {
+     "ca": "Coulant de xocolata casolà, 70 % cacau, amb gelat de stracciatella",
+     "es": "Coulant de chocolate casero, 70 % cacao, con helado de stracciatella",
+     "price": 9.5
+    },
+    {
+     "ca": "Gelat de carquinyoli amb licor de crema catalana i carquinyolis",
+     "es": "Helado de carquinyoli con licor de crema catalana y carquinyolis",
+     "price": 7.5
+    }
+   ]
+  },
+  {
+   "id": "dolcos",
+   "name": {
+    "ca": "Els vins dolços",
+    "es": "Los vinos dulces"
+   },
+   "note": null,
+   "items": [
+    {
+     "ca": "PX Gosálvez, D.O. Montilla-Moriles",
+     "es": "PX Gosálvez, D.O. Montilla-Moriles",
+     "price": 4
+    },
+    {
+     "ca": "Ratafia de l'àvia, Arenys de Munt",
+     "es": "Ratafía de l'àvia, Arenys de Munt",
+     "price": 3.5
+    },
+    {
+     "ca": "S'naranja de Sauci, D.O.P. Condado de Huelva",
+     "es": "S'naranja de Sauci, D.O.P. Condado de Huelva",
+     "price": 4.5
+    },
+    {
+     "ca": "Palo Cortado Solera Cayetano del Pino, D.O. Jerez",
+     "es": "Palo Cortado Solera Cayetano del Pino, D.O. Jerez",
+     "price": 5
+    }
+   ]
+  }
+ ],
+ "provisional": true
 }

@@ -9,14 +9,32 @@ nav: carta
 <body class="z">
 {> header7}
 <main id="main">
-<section class="z-top" aria-labelledby="h1" style="min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end">
+<section class="z-top" aria-labelledby="h1">
   <p class="z-eye">[[Carta i menús · Terrassa||Carta y menús · Terrassa]]</p>
-  <h1 class="z-h1" id="h1">[[La carta de Terrassa||La carta de Terrassa]]<br><em>[[encara és al foc.||aún está al fuego.]]</em></h1>
+  <h1 class="z-h1" id="h1">[[La carta.||La carta.]]<br><em>[[Mig de sempre, mig d'aquí.||Mitad de siempre, mitad de aquí.]]</em></h1>
   <div class="z-top-b">
-    <p class="z-lead">[[Tindrà els clàssics del 7vuit7 i una meitat de plats propis. La publicarem aquí abans d'obrir, el gener de 2027.||Tendrá los clásicos del 7vuit7 y una mitad de platos propios. La publicaremos aquí antes de abrir, en enero de 2027.]]</p>
+    <p class="z-lead">[[Tot està pensat per compartir. Els arrossos, per a dos o més. Preus en euros, IVA inclòs.||Todo está pensado para compartir. Los arroces, para dos o más. Precios en euros, IVA incluido.]]</p>
     <div class="z-sw" role="group" aria-label="[[Tria la casa||Elige la casa]]"><a href="{L}matadepera/carta/">Matadepera</a><a href="{L}terrassa/carta/" aria-current="page">Terrassa</a></div>
   </div>
-  <div class="z-acts" style="margin-top:28px"><a class="z-b w" href="{L}terrassa/#avisa">[[Avisa'm quan obriu||Avísame cuando abráis]]</a><a class="z-b ow" href="{L}matadepera/carta/">[[Veure la carta de Matadepera||Ver la carta de Matadepera]]</a></div>
+</section>
+<div class="z-tabs" role="tablist" aria-label="[[Carta i menús||Carta y menús]]">
+
+  <button role="tab" data-tab="carta" data-default>Carta</button>
+  <button role="tab" data-tab="tapes">[[Menú de tapes||Menú de tapas]]</button>
+  <button role="tab" data-tab="grups">[[Menú de grups||Menú de grupos]]</button>
+  <a class="sp" href="{L}terrassa/carta-viva/">[[La carta en vídeo||La carta en vídeo]]</a>
+</div>
+<div class="z-pn" id="p-carta" role="tabpanel">
+  <nav class="z-cn zw" aria-label="[[Seccions de la carta||Secciones de la carta]]">{CNAV7:terrassa}</nav>
+  <p class="z-note zw"><span class="todo">[[Carta provisional: és la de Matadepera fins que arribi la de Terrassa.||Carta provisional: es la de Matadepera hasta que llegue la de Terrassa.]]</span></p>{CARTA7:terrassa}
+  <p class="z-note zw">[[Si tens cap al·lèrgia o intolerància, digues-ho a sala abans de demanar: tenim la informació d'al·lèrgens de cada plat. Carta de novembre de 2026.||Si tienes alguna alergia o intolerancia, dilo en sala antes de pedir: tenemos la información de alérgenos de cada plato. Carta de noviembre de 2026.]]</p>
+</div>
+<div class="z-pn" id="p-tapes" role="tabpanel">{MENU:tapes}</div>
+<div class="z-pn" id="p-grups" role="tabpanel">{MENU:grups}</div>
+<section class="z-cta zw zs" aria-labelledby="hRs">
+  <p class="z-eye">Reserves</p>
+  <h2 class="z-h1" id="hRs">[[Ja ho tens triat? <em>Doncs taula.</em>||¿Ya lo tienes elegido? <em>Pues mesa.</em>]]</h2>
+  <div class="z-acts"><a class="z-b" href="{L}reservar/">[[Reservar a Terrassa||Reservar en Terrassa]]</a><a class="z-b o" href="tel:+34937870237">93 787 02 37</a></div>
 </section>
 </main>
 {> footer7}

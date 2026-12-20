@@ -1,0 +1,420 @@
+[
+ {
+  "id": "nadal",
+  "venues": [
+   "matadepera"
+  ],
+  "season": true,
+  "show_until": "2026-12-25",
+  "day": {
+   "ca": "25 de desembre",
+   "es": "25 de diciembre"
+  },
+  "name": {
+   "ca": "Menú de Nadal",
+   "es": "Menú de Navidad"
+  },
+  "price": 70,
+  "incl": {
+   "ca": "Aigua, cafès i IVA inclosos.",
+   "es": "Agua, cafés e IVA incluidos."
+  },
+  "blocks": [
+   {
+    "name": {
+     "ca": "Aperitiu",
+     "es": "Aperitivo"
+    },
+    "items": [
+     {
+      "ca": "Pernil de gla D.O. Jabugo tallat a mà amb pa de coca i tomàquet",
+      "es": "Jamón de bellota D.O. Jabugo cortado a mano con pan de coca y tomate"
+     },
+     {
+      "ca": "Terrina de foie mi-cuit amb torradetes",
+      "es": "Terrina de foie mi-cuit con tostaditas"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Primers a escollir",
+     "es": "Primeros a elegir"
+    },
+    "items": [
+     {
+      "ca": "Escudella tradicional amb pilotes",
+      "es": "Escudella tradicional con pelotas"
+     },
+     {
+      "ca": "Carpaccio de gamba vermella",
+      "es": "Carpaccio de gamba roja"
+     },
+     {
+      "ca": "Amanida de tardor d'escarola amb rossinyols, guanciale i magrana",
+      "es": "Ensalada de otoño de escarola con rebozuelos, guanciale y granada"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Segons a escollir",
+     "es": "Segundos a elegir"
+    },
+    "items": [
+     {
+      "ca": "Filet de vaca filetejat amb demi-glace de Mòdena i patates al caliu",
+      "es": "Solomillo de vaca fileteado con demi-glace de Módena y patatas al rescoldo"
+     },
+     {
+      "ca": "Tronc de bacallà amb verduretes i mussolina d'allioli amb mel",
+      "es": "Lomo de bacalao con verduritas y muselina de alioli con miel"
+     },
+     {
+      "ca": "Tira de rostit de vedella amb gratinat de patata",
+      "es": "Tira de asado de ternera con gratén de patata"
+     },
+     {
+      "ca": "Turbot al forn a l'allet amb verdures a la brasa",
+      "es": "Rodaballo al horno al ajillo con verduras a la brasa"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Postres",
+     "es": "Postres"
+    },
+    "items": [
+     {
+      "ca": "Carpaccio de pinya natural i trufes de cacau",
+      "es": "Carpaccio de piña natural y trufas de cacao"
+     },
+     {
+      "ca": "Torrons i neules",
+      "es": "Turrones y neulas"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Celler",
+     "es": "Bodega"
+    },
+    "items": [
+     {
+      "ca": "Rippa Dori, negre, D.O. Ribera del Duero",
+      "es": "Rippa Dori, tinto, D.O. Ribera del Duero"
+     },
+     {
+      "ca": "L'Avenc, blanc, D.O. Penedès",
+      "es": "L'Avenc, blanco, D.O. Penedès"
+     },
+     {
+      "ca": "Alsina Sardà Brut Reserva, D.O. Cava",
+      "es": "Alsina Sardà Brut Reserva, D.O. Cava"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sant-esteve",
+  "venues": [
+   "matadepera"
+  ],
+  "season": true,
+  "show_until": "2026-12-26",
+  "day": {
+   "ca": "26 de desembre",
+   "es": "26 de diciembre"
+  },
+  "name": {
+   "ca": "Menú de Sant Esteve",
+   "es": "Menú de San Esteban"
+  },
+  "price": 70,
+  "incl": {
+   "ca": "Aigua, cafès i IVA inclosos.",
+   "es": "Agua, cafés e IVA incluidos."
+  },
+  "blocks": [
+   {
+    "name": {
+     "ca": "Aperitiu",
+     "es": "Aperitivo"
+    },
+    "items": [
+     {
+      "ca": "Pernil de gla D.O. Jabugo tallat a mà amb pa de coca i tomàquet",
+      "es": "Jamón de bellota D.O. Jabugo cortado a mano con pan de coca y tomate"
+     },
+     {
+      "ca": "Terrina de foie mi-cuit amb torradetes",
+      "es": "Terrina de foie mi-cuit con tostaditas"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Primers a escollir",
+     "es": "Primeros a elegir"
+    },
+    "items": [
+     {
+      "ca": "Canelons de l'àvia amb beixamel",
+      "es": "Canelones de la abuela con bechamel"
+     },
+     {
+      "ca": "Carpaccio de gamba vermella",
+      "es": "Carpaccio de gamba roja"
+     },
+     {
+      "ca": "Amanida de tardor d'escarola amb rossinyols, guanciale i magrana",
+      "es": "Ensalada de otoño de escarola con rebozuelos, guanciale y granada"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Segons a escollir",
+     "es": "Segundos a elegir"
+    },
+    "items": [
+     {
+      "ca": "Filet de vaca filetejat amb demi-glace de Mòdena i patates al caliu",
+      "es": "Solomillo de vaca fileteado con demi-glace de Módena y patatas al rescoldo"
+     },
+     {
+      "ca": "Tronc de bacallà amb verduretes i mussolina d'allioli amb mel",
+      "es": "Lomo de bacalao con verduritas y muselina de alioli con miel"
+     },
+     {
+      "ca": "Tira de rostit de vedella amb gratinat de patata",
+      "es": "Tira de asado de ternera con gratén de patata"
+     },
+     {
+      "ca": "Turbot al forn a l'allet amb verdures a la brasa",
+      "es": "Rodaballo al horno al ajillo con verduras a la brasa"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Postres",
+     "es": "Postres"
+    },
+    "items": [
+     {
+      "ca": "Carpaccio de pinya natural i trufes de cacau",
+      "es": "Carpaccio de piña natural y trufas de cacao"
+     },
+     {
+      "ca": "Torrons i neules",
+      "es": "Turrones y neulas"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Celler",
+     "es": "Bodega"
+    },
+    "items": [
+     {
+      "ca": "Rippa Dori, negre, D.O. Ribera del Duero",
+      "es": "Rippa Dori, tinto, D.O. Ribera del Duero"
+     },
+     {
+      "ca": "L'Avenc, blanc, D.O. Penedès",
+      "es": "L'Avenc, blanco, D.O. Penedès"
+     },
+     {
+      "ca": "Alsina Sardà Brut Reserva, D.O. Cava",
+      "es": "Alsina Sardà Brut Reserva, D.O. Cava"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tapes",
+  "venues": [
+   "matadepera"
+  ],
+  "season": false,
+  "name": {
+   "ca": "Menú de tapes",
+   "es": "Menú de tapas"
+  },
+  "price": 37,
+  "incl": {
+   "ca": "IVA inclòs. Inclou aigua i una ampolla de vi per cada 3 persones. Els cafès no hi estan inclosos. Mínim 8 persones, amb reserva 24 hores abans.",
+   "es": "IVA incluido. Incluye agua y una botella de vino por cada 3 personas. Los cafés no están incluidos. Mínimo 8 personas, con reserva 24 horas antes."
+  },
+  "blocks": [
+   {
+    "name": {
+     "ca": "Al centre de la taula",
+     "es": "Al centro de la mesa"
+    },
+    "items": [
+     {
+      "ca": "Les braves del 7vuit7 amb patates a dues coccions",
+      "es": "Las bravas del 7vuit7 con patatas a dos cocciones"
+     },
+     {
+      "ca": "La nostra russa amb ventresca de tonyina",
+      "es": "Nuestra rusa con ventresca de atún"
+     },
+     {
+      "ca": "Amanida de tomàquet amb ventresca de tonyina",
+      "es": "Ensalada de tomate con ventresca de atún"
+     },
+     {
+      "ca": "Calamar a l'andalusa amb maionesa de yuzu i wasabi",
+      "es": "Calamar a la andaluza con mayonesa de yuzu y wasabi"
+     },
+     {
+      "ca": "Nachos amb pulled pork i guacamole",
+      "es": "Nachos con pulled pork y guacamole"
+     },
+     {
+      "ca": "Steak tàrtar tallat a mà amb un toc de picant",
+      "es": "Steak tartar cortado a mano con un toque picante"
+     },
+     {
+      "ca": "Bikini de pernil de gla pintat de tòfona negra",
+      "es": "Bikini de jamón de bellota pintado de trufa negra"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Postres",
+     "es": "Postres"
+    },
+    "items": [
+     {
+      "ca": "Assortiment de postres de la casa",
+      "es": "Surtido de postres de la casa"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Celler",
+     "es": "Bodega"
+    },
+    "items": [
+     {
+      "ca": "XYZ Tridimensional, negre, D.O. Montsant",
+      "es": "XYZ Tridimensional, tinto, D.O. Montsant"
+     },
+     {
+      "ca": "Petit Clot, blanc, D.O. Penedès",
+      "es": "Petit Clot, blanco, D.O. Penedès"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grups",
+  "venues": [
+   "matadepera"
+  ],
+  "season": false,
+  "name": {
+   "ca": "Menú de grups",
+   "es": "Menú de grupos"
+  },
+  "price": 43,
+  "incl": {
+   "ca": "IVA inclòs. Aigua i cafès inclosos. Una ampolla de vi per cada 3 persones, o bé dues cerveses o dos refrescos per persona. Se serveix a taula sencera.",
+   "es": "IVA incluido. Agua y cafés incluidos. Una botella de vino por cada 3 personas, o bien dos cervezas o dos refrescos por persona. Se sirve a mesa completa."
+  },
+  "blocks": [
+   {
+    "name": {
+     "ca": "El pica-pica",
+     "es": "El pica-pica"
+    },
+    "items": [
+     {
+      "ca": "Pa de coca amb tomàquet",
+      "es": "Pan de coca con tomate"
+     },
+     {
+      "ca": "La nostra russa amb ventresca de tonyina",
+      "es": "Nuestra rusa con ventresca de atún"
+     },
+     {
+      "ca": "Cors de carxofa en tempura i foie",
+      "es": "Corazones de alcachofa en tempura y foie"
+     },
+     {
+      "ca": "Calamarcets saltats amb botifarra negra, ceba confitada i allioli de pebre vermell",
+      "es": "Calamarcitos salteados con butifarra negra, cebolla confitada y alioli de pimentón"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Segons a escollir",
+     "es": "Segundos a elegir"
+    },
+    "items": [
+     {
+      "ca": "Entrecot de vedella madurada de 300 g amb patata al caliu i pebrots del Padrón",
+      "es": "Entrecot de ternera madurada de 300 g con patata al rescoldo y pimientos del Padrón"
+     },
+     {
+      "ca": "Confit d'ànec amb mango, pera i pinyons al vi negre i patates al caliu",
+      "es": "Confit de pato con mango, pera y piñones al vino tinto y patatas al rescoldo"
+     },
+     {
+      "ca": "Garrinet cuit a baixa temperatura amb salsa demi-glace i xips de patata violeta",
+      "es": "Cochinillo cocido a baja temperatura con salsa demi-glace y chips de patata violeta"
+     },
+     {
+      "ca": "Salmó a la brasa amb puré d'espàrrecs verds i salsa meunière",
+      "es": "Salmón a la brasa con puré de espárragos verdes y salsa meunière"
+     },
+     {
+      "ca": "Turbot al forn a l'allet amb verdures a la brasa",
+      "es": "Rodaballo al horno al ajillo con verduras a la brasa"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Postres",
+     "es": "Postres"
+    },
+    "items": [
+     {
+      "ca": "Assortiment de postres de la casa",
+      "es": "Surtido de postres de la casa"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ca": "Celler",
+     "es": "Bodega"
+    },
+    "items": [
+     {
+      "ca": "XYZ Tridimensional, negre, D.O. Montsant",
+      "es": "XYZ Tridimensional, tinto, D.O. Montsant"
+     },
+     {
+      "ca": "Petit Clot, blanc, D.O. Penedès",
+      "es": "Petit Clot, blanco, D.O. Penedès"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -2,68 +2,44 @@ path: matadepera/carta/
 title: [[La carta · 7vuit7 Matadepera||La carta · 7vuit7 Matadepera]]
 desc: [[La carta del 7vuit7 Matadepera: amanides, platets per compartir, carns a la brasa, peix, arrossos i postres. Amb producte d'origen, al·lèrgens i maridatges.||La carta del 7vuit7 Matadepera: ensaladas, platillos para compartir, carnes a la brasa, pescado, arroces y postres. Con producto de origen, alérgenos y maridajes.]]
 loc: Matadepera
+nav: carta
 
-{> head}
-<link rel="stylesheet" href="{R}assets/carta.css">
+{> head7}
 </head>
-<body class="carta-pg">
-{> header}
-<main id="main" data-local="matadepera" data-u-viva="{L}matadepera/carta-viva/" data-u-res="{L}reservar/" data-u-local="{L}matadepera/" data-root="{R}">
-  <section class="c-top wrap">
-    <nav class="crumb" aria-label="[[Ruta||Ruta]]"><a href="{L}">7vuit7</a><span>/</span><a href="{L}matadepera/">Matadepera</a><span>/</span><span aria-current="page">[[La carta||La carta]]</span></nav>
-    <div class="c-top-g">
-      <div>
-        <h1>[[La carta||La carta]]</h1>
-        <p class="c-sub">[[Cuina catalana de proximitat, brasa i arrossos.||Cocina catalana de proximidad, brasa y arroces.]]</p>
-      </div>
-      <div class="c-acts">
-        <a class="btn" href="{L}matadepera/carta-viva/">[[Veure-la en vídeo||Verla en vídeo]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        <button class="btn o" id="openAllerg" type="button" aria-haspopup="dialog" aria-controls="allerg">[[Al·lèrgens||Alérgenos]]<i class="dot" id="allergDot" hidden></i></button>
-        <div class="c-lang" role="group" aria-label="[[Idioma de la carta||Idioma de la carta]]"><button data-clang="ca" lang="ca">CA</button><button data-clang="es" lang="es">ES</button><button data-clang="en" lang="en">EN</button></div>
-      </div>
-    </div>
-  </section>
-  <nav class="cnav" id="cnav" aria-label="[[Capítols de la carta||Capítulos de la carta]]"><div class="cnav-in">{CNAV}</div></nav>
-  <div class="carta" id="carta">{CARTA}</div>
-  <section class="c-end wrap">
-    <p class="c-legend"><svg class="sig" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 15c-3.4 0-4.6-2.3-3.3-4.8.6 1.2 1.4 1.3 1.6.6.4-1.9.9-3.4 2.3-4.6-.3 1.9.8 2.6 1.7 3.8 1.2 1.6 1.4 5-2.3 5z"/></svg>[[Plat de la casa||Plato de la casa]] · [[Preus en euros.||Precios en euros.]] [[Al·lèrgens orientatius: confirma-ho sempre amb l'equip de sala.||Alérgenos orientativos: confírmalo siempre con el equipo de sala.]]</p>
-    <div class="acts">
-      <a class="btn" href="{L}reservar/">[[Reservar taula||Reservar mesa]]</a>
-      <a class="btn o" href="{L}matadepera/">[[Tornar a Matadepera||Volver a Matadepera]]</a>
-    </div>
-  </section>
+<body class="z">
+{> header7}
+<main id="main">
+<section class="z-top" aria-labelledby="h1">
+  <p class="z-eye">[[Carta i menús · Matadepera||Carta y menús · Matadepera]]</p>
+  <h1 class="z-h1" id="h1">[[La carta.||La carta.]]<br><em>[[Demaneu-ho tot al mig.||Pedidlo todo al centro.]]</em></h1>
+  <div class="z-top-b">
+    <p class="z-lead">[[Tot està pensat per compartir. Els arrossos, per a dos o més. Preus en euros, IVA inclòs.||Todo está pensado para compartir. Los arroces, para dos o más. Precios en euros, IVA incluido.]]</p>
+    <div class="z-sw" role="group" aria-label="[[Tria la casa||Elige la casa]]"><a href="{L}matadepera/carta/" aria-current="page">Matadepera</a><a href="{L}terrassa/carta/">Terrassa</a></div>
+  </div>
+</section>
+<div class="z-tabs" role="tablist" aria-label="[[Carta i menús||Carta y menús]]">
+  <button class="se" role="tab" data-tab="nadal" data-until="2026-12-25">[[Menú de Nadal||Menú de Navidad]]</button>
+  <button class="se" role="tab" data-tab="sant-esteve" data-until="2026-12-26">[[Menú de Sant Esteve||Menú de San Esteban]]</button>
+  <button role="tab" data-tab="carta" data-default>Carta</button>
+  <button role="tab" data-tab="tapes">[[Menú de tapes||Menú de tapas]]</button>
+  <button role="tab" data-tab="grups">[[Menú de grups||Menú de grupos]]</button>
+  <a class="sp" href="{L}matadepera/carta-viva/">[[La carta en vídeo||La carta en vídeo]]</a>
+</div>
+<div class="z-pn" id="p-nadal" role="tabpanel" data-until="2026-12-25">{MENU:nadal}</div>
+<div class="z-pn" id="p-sant-esteve" role="tabpanel" data-until="2026-12-26">{MENU:sant-esteve}</div>
+<div class="z-pn" id="p-carta" role="tabpanel">
+  <nav class="z-cn zw" aria-label="[[Seccions de la carta||Secciones de la carta]]">{CNAV7:matadepera}</nav>
+  {CARTA7:matadepera}
+  <p class="z-note zw">[[Si tens cap al·lèrgia o intolerància, digues-ho a sala abans de demanar: tenim la informació d'al·lèrgens de cada plat. Carta de novembre de 2026.||Si tienes alguna alergia o intolerancia, dilo en sala antes de pedir: tenemos la información de alérgenos de cada plato. Carta de noviembre de 2026.]]</p>
+</div>
+<div class="z-pn" id="p-tapes" role="tabpanel">{MENU:tapes}</div>
+<div class="z-pn" id="p-grups" role="tabpanel">{MENU:grups}</div>
+<section class="z-cta zw zs" aria-labelledby="hRs">
+  <p class="z-eye">Reserves</p>
+  <h2 class="z-h1" id="hRs">[[Ja ho tens triat? <em>Doncs taula.</em>||¿Ya lo tienes elegido? <em>Pues mesa.</em>]]</h2>
+  <div class="z-acts"><a class="z-b" href="{L}reservar/">[[Reservar a Matadepera||Reservar en Matadepera]]</a><a class="z-b o" href="tel:+34937870237">93 787 02 37</a></div>
+</section>
 </main>
-
-<div class="sheet" id="allerg" role="dialog" aria-modal="true" aria-labelledby="allergT" hidden>
-  <div class="sheet-in">
-    <div class="sheet-top"><h2 id="allergT">[[Al·lèrgies i intoleràncies||Alergias e intolerancias]]</h2><button class="x" data-close aria-label="[[Tancar||Cerrar]]"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <p class="sheet-p">[[Marca el que no puguis menjar i assenyalarem els plats que ho contenen.||Marca lo que no puedas comer y señalaremos los platos que lo contienen.]]</p>
-    <div class="al" id="alList"></div>
-    <p class="sheet-note">[[Informació orientativa. Confirma-la sempre amb l'equip de sala abans de demanar.||Información orientativa. Confírmala siempre con el equipo de sala antes de pedir.]]</p>
-    <div class="sheet-acts"><button class="btn o" id="alClear" type="button">[[Treure||Quitar]]</button><button class="btn" data-close type="button">[[Fet||Hecho]]</button></div>
-  </div>
-</div>
-
-<div class="dt" id="dish" role="dialog" aria-modal="true" aria-labelledby="dtName" hidden>
-  <div class="dt-media" id="dtMedia"></div>
-  <div class="dt-card">
-    <button class="x dt-x" data-close aria-label="[[Tancar||Cerrar]]"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <p class="dt-ch" id="dtCh"></p>
-    <h2 id="dtName"></h2>
-    <p class="dt-desc" id="dtDesc"></p>
-    <p class="dt-price" id="dtPrice"></p>
-    <dl class="dt-dl" id="dtDl"></dl>
-    <div class="dt-nav">
-      <button class="btn o" id="dtPrev" type="button" aria-label="[[Plat anterior||Plato anterior]]"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span class="dt-pos" id="dtPos"></span>
-      <button class="btn o" id="dtNext" type="button" aria-label="[[Plat següent||Plato siguiente]]"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-  </div>
-</div>
-{> footer}
-<script src="{R}assets/data/menu.js" defer></script>
-<script src="{R}assets/data/menu-en.js" defer></script>
-<script src="{R}assets/carta-render.js" defer></script>
-<script src="{R}assets/carta.js" defer></script>
+{> footer7}
 </body>
 </html>

@@ -3,47 +3,34 @@ path_es: grupos/
 title: [[Menús de grup i celebracions · 7vuit7 Matadepera||Menús de grupo y celebraciones · 7vuit7 Matadepera]]
 desc: [[Menús de grup al 7vuit7 de Matadepera, a partir de vuit persones: aniversaris, sopars d'empresa, trobades familiars i menús de Nadal. Demana'ns disponibilitat.||Menús de grupo en el 7vuit7 de Matadepera, a partir de ocho personas: cumpleaños, cenas de empresa, reuniones familiares y menús de Navidad. Pídenos disponibilidad.]]
 
-{> head}
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"7vuit7","item":"{DOMAIN}/"},{"@type":"ListItem","position":2,"name":"[[Grups i celebracions||Grupos y celebraciones]]","item":"{DOMAIN}/[[grups||es/grupos]]/"}]}
-</script>
-<link rel="stylesheet" href="{R}assets/reservar.css">
-<link rel="stylesheet" href="{R}assets/grups.css">
+{> head7}
 </head>
-<body class="res-pg">
-{> header}
+<body class="z">
+{> header7}
 <main id="main">
-  <section class="wrap g-top">
-    <nav class="crumbs" aria-label="[[Ruta||Ruta]]"><a href="{L}">7vuit7</a><span>/</span><span aria-current="page">[[Grups i celebracions||Grupos y celebraciones]]</span></nav>
-    <h1>[[Grups i celebracions||Grupos y celebraciones]]</h1>
-    <p class="lead">[[Aniversaris, sopars d'empresa i trobades familiars al voltant de la brasa, amb menú tancat per a tota la taula.||Cumpleaños, cenas de empresa y reuniones familiares alrededor de la brasa, con menú cerrado para toda la mesa.]]</p>
-  </section>
-
-  <section class="wrap g-menus" aria-labelledby="hMenus">
+<section class="z-top" aria-labelledby="h1">
+  <p class="z-eye">[[Grups i celebracions · Matadepera||Grupos y celebraciones · Matadepera]]</p>
+  <h1 class="z-h1" id="h1">[[Sou molts?||¿Sois muchos?]]<br><em>[[Millor.||Mejor.]]</em></h1>
+  <div class="z-top-b">
+    <p class="z-lead">[[Aniversaris, sopars d'empresa i dinars de família. Dos menús tancats, amb el celler inclòs, i una sola cosa a decidir: el dia.||Cumpleaños, cenas de empresa y comidas de familia. Dos menús cerrados, con la bodega incluida, y una sola cosa que decidir: el día.]]</p>
+    <div class="z-acts"><a class="z-b w" href="#demana">[[Demanar disponibilitat||Pedir disponibilidad]]</a><a class="z-b ow" href="tel:+34937870237">93 787 02 37</a></div>
+  </div>
+</section>
+<div class="z-two">
+  <div id="tapes">{MENU:tapes}</div>
+  <div id="grups" style="border-left:1px solid var(--line)">{MENU:grups}</div>
+</div>
+<section class="zw zs" id="demana" aria-labelledby="hForm" style="background:var(--pp)">
+  <div class="z-gp" style="align-items:start">
     <div>
-      <span class="eye">[[Menús de grup||Menús de grupo]]</span>
-      <h2 id="hMenus" class="h2">[[A partir de vuit persones||A partir de ocho personas]]</h2>
-      <p class="txt" style="margin-top:20px">[[Se serveixen a taula completa i cal reservar-los amb un dia d'antelació com a mínim.||Se sirven a mesa completa y hay que reservarlos con un día de antelación como mínimo.]]</p>
+      <p class="z-eye">[[Disponibilitat||Disponibilidad]]</p>
+      <h2 class="z-h2" id="hForm" style="margin-top:18px">[[Digueu-nos quants <em>i quin dia.</em>||Decidnos cuántos <em>y qué día.</em>]]</h2>
+      <p class="z-lead z-mut" style="margin-top:22px">[[Us responem amb la disponibilitat i el menú que us encaixa. Si ho preferiu, truqueu al 93 787 02 37.||Os respondemos con la disponibilidad y el menú que os encaja. Si lo preferís, llamad al 93 787 02 37.]]</p>
     </div>
-    <ul class="g-list">
-      <li><b>[[Menú de tapes 37||Menú de tapas 37]]</b></li>
-      <li><b>[[Menú de tapes 42||Menú de tapas 42]]</b></li>
-      <li><b>[[Menú amb segons a triar||Menú con segundos a elegir]]</b></li>
-      <li><b>[[Menús de Nadal i Sant Esteve||Menús de Navidad y San Esteban]]</b><span>[[Per les festes||Por las fiestas]]</span></li>
-      <li class="todo">[[Pendent: plats i preu de cada menú (ara són documents a part al web actual)||Pendiente: platos y precio de cada menú (ahora son documentos aparte en la web actual)]]</li>
-    </ul>
-  </section>
-
-  <div class="rv g-rv">
-    <section class="rv-ph" aria-hidden="true">
-      {ph:entrada|(min-width:900px) 42vw, 100vw|}
-      <div><p class="g-q">[[Digue'ns quants sou i quin dia. Et responem amb la disponibilitat i les opcions de menú.||Dinos cuántos sois y qué día. Te respondemos con la disponibilidad y las opciones de menú.]]</p></div>
-    </section>
-    <section class="rv-f" aria-labelledby="hForm">
-      <form data-req data-wa="34642595272" data-mail="7vuit7@gmail.com" data-endpoint=""
+    <form data-req data-wa="34642595272" data-mail="7vuit7@gmail.com" data-endpoint=""
         data-subject="[[Sol·licitud de grup · 7vuit7||Solicitud de grupo · 7vuit7]]"
         data-intro="[[Hola! Voldria informació per a un grup al 7vuit7.||¡Hola! Quería información para un grupo en el 7vuit7.]]" novalidate>
-        <h2 id="hForm" class="g-h">[[Demana disponibilitat||Pide disponibilidad]]</h2>
+        <h2 hidden>[[Demana disponibilitat||Pide disponibilidad]]</h2>
         <fieldset>
           <legend>[[La trobada||El encuentro]]</legend>
           <div class="row2">
@@ -65,7 +52,7 @@ desc: [[Menús de grup al 7vuit7 de Matadepera, a partir de vuit persones: anive
           <label class="f" for="g-com">[[Comentaris (al·lèrgies, horari, pressupost...)||Comentarios (alergias, horario, presupuesto...)]]<textarea id="g-com" name="comentaris" data-l="[[Comentaris||Comentarios]]"></textarea></label>
           <label class="chk" for="g-ok"><input type="checkbox" id="g-ok" required><span>[[Accepto que el 7vuit7 faci servir aquestes dades per respondre la sol·licitud. <a href="{L}legal/#privacitat">Privacitat</a>||Acepto que el 7vuit7 use estos datos para responder la solicitud. <a href="{L}legal/#privacitat">Privacidad</a>]]</span></label>
         </fieldset>
-        <button class="btn" type="submit">[[Preparar la sol·licitud||Preparar la solicitud]]</button>
+        <button type="submit">[[Preparar la sol·licitud||Preparar la solicitud]]</button>
         <div class="sum" hidden tabindex="-1">
           <h2>[[Gairebé fet||Casi listo]]</h2>
           <p>[[Envia'ns la sol·licitud pel canal que prefereixis i et responem.||Envíanos la solicitud por el canal que prefieras y te respondemos.]]</p>
@@ -76,9 +63,9 @@ desc: [[Menús de grup al 7vuit7 de Matadepera, a partir de vuit persones: anive
           </div>
         </div>
       </form>
-    </section>
   </div>
+</section>
 </main>
-{> footer}
+{> footer7}
 </body>
 </html>

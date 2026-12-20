@@ -75,6 +75,36 @@ def preload(m):
     ss = ", ".join(f"{{R}}assets/photos/{name}-{w}.webp {w}w" for w in ws)
     return f'<link rel="preload" as="image" type="image/webp" imagesrcset="{ss}" imagesizes="{sizes}" fetchpriority="high">'
 
+CONTENT = ROOT / "content"
+def _eur(v):
+    return (f"{v:.2f}".replace(".", ",") if v != int(v) else str(int(v))) + " €"
+def z_carta(venue, lang):
+    data = json.loads((CONTENT / f"carta-{venue}.json").read_text())
+    out = []
+    for i, s in enumerate(data["sections"], 1):
+        rows = []
+        for it in s["items"]:
+            unit = f'<small>/ {it["unit"][lang]}</small>' if it.get("unit") else ""
+            extra = f'<small class="x">{it["extra"][lang]}</small>' if it.get("extra") else ""
+            rows.append(f'<div class="z-d"><span>{it[lang]}{extra}</span><b>{_eur(it["price"])}{unit}</b></div>')
+        note = f'<p class="z-cs-n">{s["note"][lang]}</p>' if s.get("note") else ""
+        out.append(f'<section class="z-cs zw" id="{s["id"]}"><h2><i>{i:02d}</i>{s["name"][lang]}</h2><div>{note}{"".join(rows)}</div></section>')
+    return "".join(out)
+def z_cnav(venue, lang):
+    data = json.loads((CONTENT / f"carta-{venue}.json").read_text())
+    return "".join(f'<a href="#{s["id"]}">{s["name"][lang]}</a>' for s in data["sections"])
+def z_menu(mid, lang):
+    m = next(x for x in json.loads((CONTENT / "menus.json").read_text()) if x["id"] == mid)
+    blocks = "".join(f'<div class="z-mu-b"><h3>{b["name"][lang]}</h3><ul>{"".join("<li>" + i[lang] + "</li>" for i in b["items"])}</ul></div>' for b in m["blocks"])
+    day = f'<p class="z-mu-d">{m["day"][lang]}</p>' if m.get("day") else ""
+    pp = {"ca": "per persona", "es": "por persona"}[lang]
+    cta = {"ca": "Reservar aquest menú", "es": "Reservar este menú"}[lang]
+    return (f'<article class="z-mu zw"><h2>{m["name"][lang]}</h2>{day}{blocks}'
+            f'<div class="z-mu-p"><b>{_eur(m["price"])}<small>{pp}</small></b><p>{m["incl"][lang]}</p>'
+            f'<a class="z-b" href="{{L}}reservar/">{cta}</a></div></article>')
+def z_render(m, lang):
+    return {"CARTA7": z_carta, "CNAV7": z_cnav, "MENU": z_menu}[m.group(1)](m.group(2), lang)
+
 def build():
     if DIST.exists(): shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST)
@@ -123,6 +153,7 @@ def build():
             if meta.get("robots") or DEMO:
                 html = html.replace("<title>", f'<meta name="robots" content="{meta.get("robots") or "noindex"}">\n<title>', 1)
             html = pick(html, lang)
+            html = re.sub(r"\{(CARTA7|CNAV7|MENU):([\w-]+)\}", lambda m: z_render(m, lang), html)
             html = re.sub(r"\{ph:(.*?)\}", photo, html, flags=re.S)
             html = re.sub(r"\{preload:(.*?)\}", preload, html)
             if "{CARTA}" in html:

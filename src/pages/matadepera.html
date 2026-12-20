@@ -5,8 +5,8 @@ loc: Matadepera
 cpath: matadepera/carta/
 nav: matadepera
 
-{> head}
-{preload:llar|100vw}
+{> head7}
+<link rel="preload" as="image" href="{R}assets/video/hero.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Restaurant","@id":"{DOMAIN}/matadepera/#restaurant","name":"7vuit7 Matadepera","url":"{DOMAIN}/matadepera/","image":["{DOMAIN}/assets/photos/llar-1200.jpg","{DOMAIN}/assets/photos/exterior-1200.jpg","{DOMAIN}/assets/photos/entrada-1200.jpg"],
@@ -29,125 +29,75 @@ nav: matadepera
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"7vuit7","item":"{DOMAIN}/"},{"@type":"ListItem","position":2,"name":"Matadepera","item":"{DOMAIN}/matadepera/"}]}
 ]}
 </script>
-<link rel="stylesheet" href="{R}assets/local.css">
 </head>
-<body>
-{> header}
+<body class="z z-over">
+{> header7}
 <main id="main">
-
-<section class="nh nh-s" aria-label="[[La sala del 7vuit7 Matadepera||La sala del 7vuit7 Matadepera]]">
-  <figure class="pic">{ph:llar|100vw|[[La sala del 7vuit7 Matadepera, amb la llar de foc al centre||La sala del 7vuit7 Matadepera, con la chimenea en el centro]]|hero}</figure>
-  <span class="nh-c">[[La sala · Matadepera||La sala · Matadepera]]</span>
-  <a class="nh-d" href="#inici">[[Descobrir||Descubrir]]</a>
-</section>
-
-<section class="ni" id="inici" aria-labelledby="h1">
-  <div class="wrap">
-    <span class="eye">[[Restaurant 7vuit7 · Matadepera · des del 2019||Restaurante 7vuit7 · Matadepera · desde 2019]]</span>
-    <h1 id="h1" class="nd">[[Brasa i arrossos <em>al peu de Sant Llorenç</em>||Brasa y arroces <em>a los pies de Sant Llorenç</em>]]</h1>
-    <p class="ni-p">[[Cuina catalana de proximitat en una sala que gira al voltant de la llar de foc, i una terrassa per als migdies llargs.||Cocina catalana de proximidad en una sala que gira alrededor de la chimenea, y una terraza para los mediodías largos.]]</p>
-    <div class="acts">
-      <a class="btn" href="{L}reservar/">[[Reservar taula||Reservar mesa]]</a>
-      <a class="btn o" href="{L}matadepera/carta/">[[La carta||La carta]]</a>
-      <a class="btn o" href="{L}matadepera/carta-viva/">[[Carta viva||Carta viva]]</a>
-    </div>
-    <dl class="nfacts">
-      <div><dt>[[Avui||Hoy]]</dt><dd class="live" data-live="matadepera"><i></i></dd></div>
-      <div><dt>[[Adreça||Dirección]]</dt><dd><a href="#horari">C/ Sant Llorenç, 91</a></dd></div>
-      <div><dt>[[Telèfon||Teléfono]]</dt><dd><a href="tel:+34937870237">93 787 02 37</a></dd></div>
-    </dl>
-    <p class="nbadge">[[Guanyador de «Joc de cartes» (TV3), 2023||Ganador de «Joc de cartes» (TV3), 2023]]</p>
-  </div>
-</section>
-
-<section class="nsec nsoft" aria-labelledby="hCarta" data-gal>
-  <div class="wrap nhead">
-    <span class="eye">[[La carta||La carta]]</span>
-    <h2 id="hCarta" class="nd">[[Del foc <em>a la taula</em>||Del fuego <em>a la mesa</em>]]</h2>
-    <p class="np">[[Amanides, platets per compartir, carns de vaca madurada i ibèric a la brasa de carbó, peix i els arrossos de migdia. Producte d'origen: tonyina de Balfegó, anxova del Cantàbric, pernil D.O. Jabugo, mongeta del Ganxet.||Ensaladas, platillos para compartir, carnes de vaca madurada e ibérico a la brasa de carbón, pescado y los arroces de mediodía. Producto de origen: atún de Balfegó, anchoa del Cantábrico, jamón D.O. Jabugo, judía del Ganxet.]]</p>
-    <a class="nlk" href="{L}matadepera/carta/">[[Veure tota la carta||Ver toda la carta]]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-  </div>
-  {> ncards}
-</section>
-
-<section class="sec local" id="local" aria-labelledby="hLocal" data-gal>
-  <div class="wrap gal-h">
-    <div><span class="eye">[[El local||El local]]</span><h2 id="hLocal" class="h2">[[Una casa per quedar-s'hi||Una casa para quedarse]]</h2></div>
-    <div class="arr"><button data-dir="-1" aria-label="[[Anterior||Anterior]]"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-dir="1" aria-label="[[Següent||Siguiente]]"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  </div>
-  <div class="gal">
-    <figure class="sp"><div class="pic">{ph:exterior|(min-width:640px) 460px, 80vw|[[La terrassa del 7vuit7 Matadepera i el rètol de l'entrada||La terraza del 7vuit7 Matadepera y el rótulo de la entrada]]}</div><figcaption>[[La terrassa||La terraza]]</figcaption></figure>
-    <figure class="sp"><div class="pic">{ph:entrada|(min-width:640px) 460px, 80vw|[[Una taula al costat de la vidriera, amb el logotip del 7vuit7||Una mesa junto a la cristalera, con el logotipo del 7vuit7]]}</div><figcaption>[[La sala, de dia||La sala, de día]]</figcaption></figure>
-    <figure class="sp"><div class="pic">{ph:llar|(min-width:640px) 460px, 80vw|[[La llar de foc, al centre de la sala||La chimenea, en el centro de la sala]]}</div><figcaption>[[La llar de foc||La chimenea]]</figcaption></figure>
-    <figure class="sp"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption>[[La brasa||La brasa]]</figcaption></figure>
-    <figure class="sp"><div class="pend"><span>[[Foto pendent||Foto pendiente]]</span></div><figcaption>[[La taula parada||La mesa puesta]]</figcaption></figure>
-  </div>
-</section>
-
-<section class="sec wrap" id="horari" aria-labelledby="hHorari">
-  <div class="info">
-    <div>
-      <span class="eye">[[Horari||Horario]]</span>
-      <h2 id="hHorari" class="h2">[[Quan venir||Cuándo venir]]</h2>
-      <div class="hours" data-hours="matadepera" style="margin-top:36px"></div>
-      <p class="cap">[[A l'agost, de dilluns a dissabte, de 19:00 a 00:00.||En agosto, de lunes a sábado, de 19:00 a 00:00.]]</p>
-    </div>
-    <div>
-      <span class="eye">[[Adreça i contacte||Dirección y contacto]]</span>
-      <h2 class="h2">C/ Sant Llorenç, 91</h2>
-      <address class="nap">08230 Matadepera, Barcelona<br><a href="tel:+34937870237">93 787 02 37</a> · <a href="tel:+34642595272">642 595 272</a><br><a href="mailto:7vuit7@gmail.com">7vuit7@gmail.com</a></address>
-      <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=787+Matadepera%2C+Carrer+de+Sant+Lloren%C3%A7+91%2C+Matadepera" rel="noopener">[[Com arribar-hi||Cómo llegar]]</a><a class="btn o" href="{L}reservar/">[[Reservar taula||Reservar mesa]]</a></div>
-      <div class="grp">
-        <h3>[[Grups i celebracions||Grupos y celebraciones]]</h3>
-        <p class="txt">[[Menús de grup a partir de vuit persones, per a aniversaris, sopars d'empresa i trobades familiars.||Menús de grupo a partir de ocho personas, para cumpleaños, cenas de empresa y reuniones familiares.]]</p>
-        <a class="lnk" href="{L}[[grups||grupos]]/">[[Veure els menús de grup||Ver los menús de grupo]]<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </div>
-  <div class="map" data-map="https://www.google.com/maps?q=787+Matadepera%2C+Carrer+de+Sant+Lloren%C3%A7+91%2C+Matadepera&amp;z=16&amp;output=embed" data-title="[[Mapa del 7vuit7 Matadepera||Mapa del 7vuit7 Matadepera]]">
-    <div class="map-ph">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <p class="map-a">C/ Sant Llorenç, 91<br>Matadepera</p>
+<section class="z-hero md" aria-labelledby="h1">
+  <div class="z-hero-m"><video autoplay muted loop playsinline preload="metadata" poster="{R}assets/video/hero.jpg" aria-hidden="true"><source src="{R}assets/video/hero.mp4" type="video/mp4"></video></div>
+  <span class="z-tag">[[Vídeo de referència||Vídeo de referencia]]</span>
+  <div class="z-hero-c">
+    <p class="z-eye">7vuit7 · [[Des del 2019||Desde 2019]]</p>
+    <h1 class="z-h1" id="h1">Matadepera.<br><em>[[On va començar tot.||Donde empezó todo.]]</em></h1>
+    <div class="z-hero-b">
+      <p class="z-lead">[[Llar de foc a dins, terrassa a fora i la brasa encesa. La casa del carrer Sant Llorenç.||Chimenea dentro, terraza fuera y la brasa encendida. La casa de la calle Sant Llorenç.]]</p>
+      <div class="z-acts"><a class="z-b w" href="{L}reservar/">[[Reservar taula||Reservar mesa]]</a><a class="z-b ow" href="{L}matadepera/carta/">[[Carta i menús||Carta y menús]]</a></div>
     </div>
   </div>
 </section>
+<div class="z-info">
+  <div><span class="k">[[Ara||Ahora]]</span><span class="live" data-live="matadepera"><i></i></span></div>
+  <div><span class="k">[[Adreça||Dirección]]</span>C/ Sant Llorenç, 91<br>08230 Matadepera</div>
+  <div><span class="k">[[Telèfon||Teléfono]]</span><a href="tel:+34937870237">93 787 02 37</a><br><a href="https://wa.me/34642595272" rel="noopener">WhatsApp 642 595 272</a></div>
+  <div><span class="k">[[Com arribar-hi||Cómo llegar]]</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=787+Matadepera%2C+Carrer+de+Sant+Lloren%C3%A7+91%2C+Matadepera" rel="noopener">[[Obrir a Google Maps||Abrir en Google Maps]]</a></div>
+</div>
 
-<section class="sec wrap faqs" aria-labelledby="hFaq">
-  <span class="eye">[[Preguntes freqüents||Preguntas frecuentes]]</span>
-  <h2 id="hFaq" class="h2" style="margin-bottom:40px">[[Abans de venir||Antes de venir]]</h2>
-  <div class="faq">
-    <details><summary>[[Cal reservar?||¿Hay que reservar?]]</summary><p>[[És recomanable, sobretot els caps de setmana. Pots reservar des del web o trucant al 93 787 02 37.||Es recomendable, sobre todo los fines de semana. Puedes reservar desde la web o llamando al 93 787 02 37.]]</p></details>
-    <details><summary>[[Els arrossos es poden demanar al vespre?||¿Los arroces se pueden pedir por la noche?]]</summary><p>[[Els arrossos són només a migdia i per a un mínim de dues persones.||Los arroces son solo a mediodía y para un mínimo de dos personas.]]</p></details>
-    <details><summary>[[Teniu informació d'al·lèrgens?||¿Tenéis información de alérgenos?]]</summary><p>[[Sí. Consulta-la a l'equip de sala abans de demanar; a la carta digital hi ha un filtre orientatiu.||Sí. Consúltala al equipo de sala antes de pedir; en la carta digital hay un filtro orientativo.]]</p></details>
-    <details><summary>[[Teniu terrassa?||¿Tenéis terraza?]]</summary><p>[[Sí, una terrassa exterior per als migdies i les nits de bon temps.||Sí, una terraza exterior para los mediodías y las noches de buen tiempo.]]</p></details>
-    <details><summary>[[Feu grups i celebracions?||¿Hacéis grupos y celebraciones?]]</summary><p>[[Sí, amb menús de grup a partir de vuit persones. Cal reservar amb un dia d'antelació com a mínim.||Sí, con menús de grupo a partir de ocho personas. Hay que reservar con un día de antelación como mínimo.]]</p></details>
+<section class="zw zs" id="local" aria-labelledby="hLo">
+  <div class="z-st" style="margin-bottom:clamp(40px,6vw,90px)">
+    <p class="z-eye" data-r>[[La casa||La casa]]</p>
+    <h2 class="z-st-t" id="hLo" data-r>[[A l'hivern, taula a prop del foc. Quan fa bo, a la terrassa. <em>La carta és la mateixa: brasa, arròs i pa per sucar.</em>||En invierno, mesa cerca del fuego. Cuando hace bueno, en la terraza. <em>La carta es la misma: brasa, arroz y pan para mojar.</em>]]</h2>
+  </div>
+  <div class="z-gl">
+    <figure class="z-pic" data-r>{ph:llar|(min-width:900px) 38vw, 100vw|[[Sala del 7vuit7 Matadepera amb la llar de foc||Sala del 7vuit7 Matadepera con la chimenea]]}</figure>
+    <figure class="z-pic" data-r style="--d:.1s">{ph:exterior|(min-width:900px) 30vw, 50vw|[[Terrassa i entrada del 7vuit7 Matadepera||Terraza y entrada del 7vuit7 Matadepera]]}</figure>
+    <figure class="z-pic" data-r style="--d:.2s">{ph:entrada|(min-width:900px) 30vw, 50vw|[[Sala del 7vuit7 Matadepera||Sala del 7vuit7 Matadepera]]}</figure>
   </div>
 </section>
-<section class="sec wrap" aria-labelledby="hNews">
-  <span class="eye">[[Se n'ha parlat||Se ha hablado]]</span>
-  <h2 id="hNews" class="h2">[[El 7vuit7, a la premsa||El 7vuit7, en la prensa]]</h2>
-  <ul class="news">
-    <li><a href="https://www.diarideterrassa.com/terrassa/el-restaurant-7vuit7-de-matadepera-obrira-un-nou-local-al-centre-de-terrassa.html" rel="noopener"><time datetime="2026-10-27">[[Octubre de 2026||Octubre de 2026]]</time><b>[[El 7vuit7 obrirà un nou local al centre de Terrassa||El 7vuit7 abrirá un nuevo local en el centro de Terrassa]]</b><small>Diari de Terrassa</small></a></li>
-    <li><a href="https://www.matadepera.cat/actualitat/noticies/el-restaurant-7vuit7-guanya-el-joc-de-cartes" rel="noopener"><time datetime="2023-11-02">[[Novembre de 2023||Noviembre de 2023]]</time><b>[[Guanyador de «Joc de cartes» (TV3), a la millor mongeta del ganxet del Vallès||Ganador de «Joc de cartes» (TV3), a la mejor judía del ganxet del Vallès]]</b><small>[[Ajuntament de Matadepera||Ayuntamiento de Matadepera]]</small></a></li>
-    <li><a href="https://www.diarideterrassa.com/matadepera/2023/11/02/entrevista-txus-garreta-restaurant-matadepera-7vuit7-guanyador-joc-de-cartes-tv3/" rel="noopener"><time datetime="2023-11-02">[[Novembre de 2023||Noviembre de 2023]]</time><b>[[Entrevista a Txus Garreta, després de guanyar el programa||Entrevista a Txus Garreta, tras ganar el programa]]</b><small>Diari de Terrassa</small></a></li>
-  </ul>
+
+<section class="z-dk zw zs" aria-labelledby="hCa">
+  <div class="z-ck-h">
+    <div><p class="z-eye">[[La carta de Matadepera||La carta de Matadepera]]</p><h2 class="z-h2" id="hCa" style="margin-top:18px">[[Demaneu-ho <em>tot al mig.</em>||Pedidlo <em>todo al centro.</em>]]</h2></div>
+    <a class="z-b w" href="{L}matadepera/carta/">[[Veure la carta amb preus||Ver la carta con precios]]</a>
+  </div>
+  <div class="z-rows" style="border-color:var(--lw)">
+    <a href="{L}matadepera/carta/#classics" style="border-color:var(--lw)"><span>[[Els clàssics del 7vuit7||Los clásicos del 7vuit7]]<small style="color:rgba(255,255,255,.6)">[[Braves a dues coccions, croquetes, steak tàrtar tallat a mà, bikini de tòfona.||Bravas a dos cocciones, croquetas, steak tartar cortado a mano, bikini de trufa.]]</small></span><b>12 [[plats||platos]]</b></a>
+    <a href="{L}matadepera/carta/#platets" style="border-color:var(--lw)"><span>[[Platets per sucar-hi pa||Platillos para mojar pan]]<small style="color:rgba(255,255,255,.6)">[[Raviolis de cua de vedella, vieires amb papada, tàrtar de tonyina de Balfegó.||Raviolis de rabo de ternera, vieiras con papada, tartar de atún de Balfegó.]]</small></span><b>6 [[plats||platos]]</b></a>
+    <a href="{L}matadepera/carta/#carns" style="border-color:var(--lw)"><span>[[Les carns||Las carnes]]<small style="color:rgba(255,255,255,.6)">[[Entrecot de vaca madurada, secret ibèric, magret i tomahawk d'un quilo.||Entrecot de vaca madurada, secreto ibérico, magret y tomahawk de un kilo.]]</small></span><b>5 [[plats||platos]]</b></a>
+    <a href="{L}matadepera/carta/#arrossos" style="border-color:var(--lw)"><span>[[Els arrossos||Los arroces]]<small style="color:rgba(255,255,255,.6)">[[Quatre arrossos i una fideuà, per a dos o més.||Cuatro arroces y una fideuá, para dos o más.]]</small></span><b>[[des de 19 €||desde 19 €]]</b></a>
+  </div>
+  <div class="z-acts"><a class="z-b ow" href="{L}matadepera/carta/#tapes">[[Menú de tapes · 37 €||Menú de tapas · 37 €]]</a><a class="z-b ow" href="{L}matadepera/carta/#grups">[[Menú de grups · 43 €||Menú de grupos · 43 €]]</a><a class="z-b ow" href="{L}matadepera/carta-viva/">[[La carta en vídeo||La carta en vídeo]]</a></div>
 </section>
 
-<section class="res" aria-labelledby="hRes">
-  <div class="wrap res-in">
-    <h2 id="hRes" class="h2">[[Reserva a Matadepera||Reserva en Matadepera]]</h2>
-    <div class="acts" style="margin-top:0">
-      <a class="btn" href="{L}reservar/">[[Reservar||Reservar]]</a>
-      <a class="btn o" href="tel:+34937870237">93 787 02 37</a>
+<section class="zw zs" id="horari" aria-labelledby="hHo">
+  <p class="z-eye" data-r>[[Horari i mapa||Horario y mapa]]</p>
+  <h2 class="z-h2" id="hHo" data-r style="margin:18px 0 clamp(30px,4vw,56px)">[[Veniu <em>quan vulgueu.</em> Dilluns, no.||Venid <em>cuando queráis.</em> Los lunes, no.]]</h2>
+  <div class="z-fd">
+    <div class="z-nap" data-r>
+      <div><span class="k">[[Horari||Horario]]</span><div class="z-hours" data-hours="matadepera"></div></div>
+      <div><span class="k">[[Adreça||Dirección]]</span><span>C/ Sant Llorenç, 91 · 08230 Matadepera</span></div>
+      <div><span class="k">[[Reserves||Reservas]]</span><span><a href="{L}reservar/">[[Reservar per la web||Reservar por la web]]</a> · <a href="tel:+34937870237">93 787 02 37</a></span></div>
+      <div><span class="k">Email</span><span><a href="mailto:7vuit7@gmail.com">7vuit7@gmail.com</a></span></div>
     </div>
+    <div class="map" data-map="https://www.google.com/maps?q=787+Matadepera%2C+Carrer+de+Sant+Lloren%C3%A7+91%2C+Matadepera&amp;z=16&amp;output=embed" data-title="[[Mapa del 7vuit7 Matadepera||Mapa del 7vuit7 Matadepera]]"><div class="map-ph"><p>C/ Sant Llorenç, 91<br>Matadepera</p></div></div>
   </div>
+</section>
+
+<section class="z-cta zw zs" aria-labelledby="hRs">
+  <p class="z-eye" data-r>Reserves</p>
+  <h2 class="z-h1" id="hRs" data-r>[[La taula no es <em>guarda sola.</em>||La mesa no se <em>guarda sola.</em>]]</h2>
+  <div class="z-acts" data-r><a class="z-b" href="{L}reservar/">[[Reservar a Matadepera||Reservar en Matadepera]]</a><a class="z-b o" href="{L}[[grups||grupos]]/">[[Venim en grup||Venimos en grupo]]</a></div>
 </section>
 </main>
-<nav class="mbar" aria-label="[[Accions ràpides||Acciones rápidas]]">
-  <a href="tel:+34937870237">[[Trucar||Llamar]]</a>
-  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=787+Matadepera%2C+Carrer+de+Sant+Lloren%C3%A7+91%2C+Matadepera" rel="noopener">[[Com arribar||Cómo llegar]]</a>
-  <a class="p" href="{L}reservar/">[[Reservar||Reservar]]</a>
-</nav>
-{> footer}
+{> footer7}
 </body>
 </html>
